@@ -1,0 +1,195 @@
+/* HEVAE ML V7.1 — public experience layer
+   Progressive enhancement on top of styles.css. No public functionality is removed.
+*/
+:root{
+  --v71-blue:#0a6cf5;
+  --v71-navy:#06244e;
+  --v71-ink:#10243f;
+  --v71-muted:#6f8198;
+  --v71-line:#dfe8f3;
+  --v71-surface:#ffffff;
+  --v71-surface-2:#f5f8fc;
+  --v71-ease:cubic-bezier(.22,.61,.36,1);
+}
+body{background:#f4f7fb;color:var(--v71-ink)}
+.container{width:min(1240px,calc(100% - 48px))}
+.topbar{font-size:.73rem;background:#041a39}
+.topbar-inner{min-height:34px}
+.topbar-links{gap:22px}
+.site-header{background:rgba(250,252,255,.84);border-bottom-color:rgba(221,231,242,.75);box-shadow:0 8px 32px rgba(8,43,92,.04)}
+.site-header.scrolled{box-shadow:0 14px 36px rgba(8,43,92,.10)}
+.nav-wrap{min-height:74px;gap:20px}
+.brand-logo{width:46px;height:46px;box-shadow:0 10px 24px rgba(8,43,92,.16)}
+.brand-copy strong{font-size:1.02rem}
+.desktop-nav{gap:19px}
+.desktop-nav a{font-size:.72rem;padding:9px 0;color:#435a76}
+.nav-actions .btn{font-size:.72rem;min-height:42px;padding-inline:16px}
+
+/* Header compacts gently on scroll */
+.site-header.scrolled .nav-wrap{min-height:66px}
+.site-header.scrolled .brand-logo{width:42px;height:42px}
+.site-header.scrolled .nav-actions .btn{min-height:40px}
+
+.hero-section{min-height:720px;padding:78px 0 84px;background:#f7faff}
+.hero-section::before{opacity:.32!important;inset:-5% -6% -8% 45%!important}
+.hero-section::after{opacity:.98}
+.hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(480px,.96fr);gap:60px;align-items:center}
+.hero-content{padding-top:8px}
+.hero-mode-switch{margin-bottom:18px;border-color:rgba(132,160,194,.28);box-shadow:0 14px 34px rgba(8,43,92,.07)}
+.hero-mode{font-size:.69rem;padding:10px 15px}
+.hero-content h1{font-size:clamp(3.7rem,6vw,6.2rem);letter-spacing:-.052em;line-height:.9;max-width:800px;margin:22px 0 26px}
+.hero-content h1 em{font-weight:500}
+.hero-lead{max-width:650px;font-size:1.02rem;line-height:1.8;color:#5e728b}
+.hero-actions{margin-top:28px;gap:12px}
+.hero-actions .btn{min-height:54px;padding-inline:22px}
+.hero-meta{gap:18px;font-size:.73rem;margin-top:20px}
+.hero-scroll-cue{margin-top:26px}
+.portal-preview{filter:drop-shadow(0 24px 45px rgba(8,43,92,.08))}
+.portal-window{border-radius:30px;box-shadow:0 35px 90px rgba(8,43,92,.18);transform:rotate(.5deg);transition:transform .6s var(--v71-ease),box-shadow .6s ease}
+.portal-window:hover{transform:translateY(-6px) rotate(.25deg);box-shadow:0 44px 100px rgba(8,43,92,.21)}
+.floating-chip{font-size:.67rem;padding:10px 14px}
+.chip-one{left:-42px}.chip-two{right:-34px}
+
+/* Fast access rail */
+.quick-actions{margin-top:-30px;margin-bottom:22px}
+.quick-actions-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.quick-action{min-height:82px;padding:15px 18px;border-radius:20px;background:rgba(255,255,255,.90);backdrop-filter:blur(15px);box-shadow:0 20px 50px rgba(8,43,92,.09);transition:transform .35s var(--v71-ease),box-shadow .35s ease,border-color .35s ease}
+.quick-action:hover{transform:translateY(-6px);box-shadow:0 28px 64px rgba(8,43,92,.14)}
+.quick-action strong{font-size:.75rem}.quick-action small{font-size:.61rem}
+.quick-action-icon{width:44px;height:44px;border-radius:14px}
+
+.trust-strip{background:rgba(255,255,255,.88)}
+.trust-grid>div{padding:22px 18px}
+.trust-grid strong{font-size:1rem;letter-spacing:-.02em}
+.trust-grid span{font-size:.69rem;line-height:1.45}
+.platform-bar{background:#fff}
+.platform-bar-intro strong{font-size:.84rem}
+.platform-pill{padding:18px 20px}
+.platform-pill strong{font-size:.69rem}.platform-pill small{font-size:.6rem}
+
+.section{padding:118px 0}
+.section-soft{background:#f4f7fb}
+.section-head{max-width:760px;margin-bottom:54px}
+.section-head h2,.feature-copy h2,.visa-main h2,.pricing-copy h2,.partner-copy h2,.faq-intro h2,.cta-copy h2{font-size:clamp(2.75rem,4.2vw,4.45rem);letter-spacing:-.045em}
+.section-head p{font-size:1rem;line-height:1.8;color:#70839a}
+.section-heading p{font-size:.84rem}
+
+/* General card quality */
+.journey-grid,.service-grid,.city-grid,.tourism-grid,.team-grid{gap:16px}
+.journey-card,.service-card,.tourism-card,.team-card{border-radius:23px}
+.journey-card{min-height:250px;padding:26px}
+.journey-card h3,.service-card h3,.tourism-card h3,.team-card h3{font-size:1rem}
+.journey-card p,.service-card p,.tourism-card p,.team-card p{font-size:.68rem;line-height:1.75}
+.journey-card>span{font-size:.58rem}
+.service-card{padding:24px;min-height:230px}
+.service-card>span{width:48px;height:48px;border-radius:15px}
+.service-card a,.tourism-card a{font-size:.61rem}
+.city-card{border-radius:26px}
+.city-content{padding:28px}
+.city-content h3{font-size:clamp(2rem,4vw,3.05rem)}
+.city-content p{font-size:.69rem;max-width:360px}
+
+/* More premium journey */
+.journey-interactive{position:relative}
+.journey-interactive::before{content:"";position:absolute;left:calc(50% - 1px);top:30px;bottom:30px;width:2px;background:linear-gradient(#d7e5f5,rgba(215,229,245,0));opacity:.55;pointer-events:none}
+.journey-card{position:relative;z-index:1;background:rgba(255,255,255,.96);box-shadow:0 12px 32px rgba(8,43,92,.05)}
+.journey-card.is-active{box-shadow:0 22px 52px rgba(10,108,245,.14)!important}
+.journey-icon{box-shadow:0 12px 28px rgba(10,108,245,.10)}
+.journey-inspector{position:relative;background:linear-gradient(135deg,#ffffff,#f0f6ff);border-radius:23px;box-shadow:0 22px 50px rgba(8,43,92,.08)}
+
+/* Dark product area */
+#espace{position:relative;overflow:hidden}
+#espace::before{content:"";position:absolute;inset:auto -20% -50% auto;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(84,162,255,.24),transparent 65%);pointer-events:none}
+#espace>.container{position:relative;z-index:1}
+.dashboard-preview{box-shadow:0 34px 90px rgba(0,0,0,.22)!important;border-color:rgba(255,255,255,.15)!important}
+
+/* Public form */
+.lead-form{border-radius:26px;box-shadow:0 28px 70px rgba(8,43,92,.13)}
+.form-head{padding-bottom:18px;margin-bottom:20px}
+.form-grid label{font-size:.65rem;color:#5c708a}
+.form-grid input,.form-grid select,.form-grid textarea{border-radius:14px;min-height:48px;background:#fbfdff}
+.form-grid textarea{min-height:96px;padding-top:13px}
+.form-note{font-size:.58rem!important}
+
+/* MMD and partner sections */
+.partner-section{padding-top:100px;padding-bottom:100px}
+.partner-card{border-radius:30px;padding:44px;box-shadow:0 28px 80px rgba(8,43,92,.12)}
+.structure-card{border-radius:30px;box-shadow:0 22px 60px rgba(8,43,92,.08)}
+.mmd-logo-wrap{width:192px;height:192px;border-radius:32px}
+.mmd-site-card{border-radius:20px;padding:16px}
+
+/* Team & testimonial */
+.testimonial-shell{border-radius:28px;box-shadow:0 22px 58px rgba(8,43,92,.08)}
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.team-card{padding:28px}
+.team-avatar{width:64px;height:64px;border-radius:20px}
+
+/* Better footer hierarchy */
+.site-footer{background:#04182f}
+.footer-main{padding-top:64px;padding-bottom:12px}
+.footer-main>div>strong{font-size:.72rem;color:#dbe7f8}
+.footer-main>div>a,.footer-main>div>span{font-size:.7rem}
+.footer-main p{font-size:.74rem;line-height:1.8}
+.footer-bottom{font-size:.63rem}
+
+/* Subtle section rhythm */
+.section-light:nth-of-type(even){box-shadow:inset 0 1px 0 rgba(223,232,243,.28)}
+.reveal{transition-duration:.72s}
+
+@media(max-width:1100px){
+  .container{width:min(1240px,calc(100% - 36px))}
+  .desktop-nav{gap:14px}
+  .desktop-nav a{font-size:.67rem}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-content{max-width:900px}
+  .portal-preview{max-width:720px;width:100%;margin:0 auto}
+  .chip-one{left:-20px}.chip-two{right:-20px}
+}
+@media(max-width:760px){
+  .container{width:calc(100% - 28px)}
+  .hero-section{min-height:auto;padding:50px 0 48px}
+  .hero-content h1{font-size:clamp(2.9rem,13vw,4.4rem);line-height:.94;margin-top:19px}
+  .hero-lead{font-size:.91rem;line-height:1.75}
+  .hero-meta{grid-template-columns:1fr;font-size:.65rem;gap:9px}
+  .hero-scroll-cue{font-size:.57rem}
+  .quick-actions{margin-top:0;padding-top:10px}
+  .quick-action{min-height:72px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-grid>div{padding:16px 13px}
+  .trust-grid strong{font-size:.86rem}
+  .trust-grid span{font-size:.62rem}
+  .section{padding:82px 0}
+  .section-head h2,.feature-copy h2,.visa-main h2,.pricing-copy h2,.partner-copy h2,.faq-intro h2,.cta-copy h2{font-size:2.45rem;line-height:1}
+  .section-head p{font-size:.88rem}
+  .journey-interactive::before{display:none}
+  .journey-card,.service-card,.tourism-card,.team-card{border-radius:20px}
+  .journey-card{min-height:205px;padding:22px}
+  .journey-card p,.service-card p,.tourism-card p,.team-card p{font-size:.66rem}
+  .city-card{min-height:230px}
+  .partner-card{padding:28px 20px;border-radius:24px}
+  .structure-card{border-radius:24px}
+  .mmd-logo-wrap{width:148px;height:148px;border-radius:24px}
+  .testimonial-empty{padding:24px}
+  .team-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-window,.quick-action,.journey-card,.service-card,.tourism-card,.team-card,.mmd-logo-wrap{transition:none!important}
+  .portal-window:hover,.quick-action:hover,.journey-card:hover,.service-card:hover,.tourism-card:hover,.team-card:hover,.mmd-logo-wrap:hover{transform:none!important}
+}
+
+/* V7.1 pointer/touch accents */
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .service-card::before,.journey-card::before,.tourism-card::before,.team-card::before,.quick-action::before,.entity-fact::before,.pricing-features>div::before,.info-card::before,.structure-card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(220px circle at var(--v71-x,50%) var(--v71-y,50%),rgba(10,108,245,.10),transparent 65%);
+  }
+  .service-card:hover::before,.journey-card:hover::before,.tourism-card:hover::before,.team-card:hover::before,.quick-action:hover::before,.entity-fact:hover::before,.pricing-features>div:hover::before,.info-card:hover::before,.structure-card:hover::before{opacity:1}
+  .site-header.is-compact .nav-wrap{min-height:64px}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  .v71-touch{transform:scale(.985)!important;filter:saturate(.96)}
+}
+
+/* V7.1 positioning for pointer spotlight layers */
+.service-card,.info-card,.pricing-features>div,.quick-action,.entity-fact{position:relative;overflow:hidden}

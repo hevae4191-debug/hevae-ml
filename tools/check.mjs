@@ -3,12 +3,12 @@ import path from 'node:path';
 
 const root = process.cwd();
 const htmlFiles = ['index.html', 'a-propos.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html', 'mentions-legales.html'];
-const jsFiles = ['heva-extras.js', 'app.js', 'admin.js'];
+const jsFiles = ['heva-extras.js', 'public-v71.js', 'public-v72.js', 'app.js', 'admin.js'];
 
 const required = [
   'index.html', 'a-propos.html', 'app.html', 'admin.html',
-  'styles.css', 'app.css', 'app-theme.css', 'admin.css',
-  'heva-extras.js', 'app.js', 'admin.js', 'supabase-config.js',
+  'styles.css', 'public-v72.css', 'app.css', 'app-theme.css', 'admin.css',
+  'heva-extras.js', 'public-v71.js', 'public-v72.js', 'app.js', 'admin.js', 'supabase-config.js',
   'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'Image/logo.JPG', 'Image/MMD.png'
 ];
 

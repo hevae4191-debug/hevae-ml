@@ -35,3 +35,6 @@ Ajoute ensuite le remote GitHub de ton projet avant de faire `git push`.
 ## Production Netlify
 
 La configuration `netlify.toml` utilise Node pour construire le dossier `dist`. Le runtime reste statique et compatible avec l'architecture actuelle.
+
+## V7.1
+La refonte publique est isolée dans `public-v71.css` et `public-v71.js` afin de ne pas toucher à la logique métier de l'espace étudiant ou du back-office.
