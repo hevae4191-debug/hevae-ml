@@ -1,0 +1,41 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+
+const files = [
+  'index.html',
+  'a-propos.html',
+  'app.html',
+  'admin.html',
+  'cgu.html',
+  'confidentialite.html',
+  'mentions-legales.html',
+  'styles.css',
+  'app.css',
+  'app-theme.css',
+  'admin.css',
+  'heva-extras.js',
+  'app.js',
+  'admin.js',
+  'supabase-config.js',
+  'manifest.json',
+  'robots.txt',
+  'sitemap.xml',
+  '_headers',
+  'VERSION'
+];
+
+await fs.rm(dist, { recursive: true, force: true });
+await fs.mkdir(dist, { recursive: true });
+
+for (const rel of files) {
+  await fs.copyFile(path.join(root, rel), path.join(dist, rel));
+}
+
+for (const dir of ['Image']) {
+  await fs.cp(path.join(root, dir), path.join(dist, dir), { recursive: true });
+}
+
+console.log(`HEVAE build complete → ${path.relative(root, dist)}`);

@@ -1,0 +1,6 @@
+
+/* HEVAE Portail v5 — couche visuelle */
+::selection{background:#cfe3ff;color:#082b5c}
+.app-btn-primary,.btn-primary{font-weight:800}
+.fa-spin{animation:fa-spin 1s linear infinite}
+@keyframes fa-spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}

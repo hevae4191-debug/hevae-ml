@@ -1,0 +1,11 @@
+services:
+  hevae:
+    build: .
+    container_name: hevae-ml-dev
+    ports:
+      - "4173:4173"
+    environment:
+      PORT: "4173"
+    volumes:
+      - .:/app
+    restart: unless-stopped

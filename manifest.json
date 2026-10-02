@@ -1,0 +1,39 @@
+{
+  "name": "HEVAE ML — Espace Étudiant",
+  "short_name": "HEVAE",
+  "description": "Suivez votre dossier d'études, vos documents, les opportunités et les informations utiles.",
+  "start_url": "/app.html",
+  "scope": "/",
+  "id": "/app.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04122b",
+  "theme_color": "#082b5c",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "Image/logo.JPG",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "Image/logo.JPG",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mon dossier",
+      "short_name": "Dossier",
+      "url": "/app.html"
+    },
+    {
+      "name": "Contact HEVAE",
+      "short_name": "Support",
+      "url": "https://wa.me/22368818082"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082b5c">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>HEVAE — Back-office conseiller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css?v=7.0.0">
+</head>
+<body>
+  <a class="skip-link" href="#adminMain">Aller au contenu principal</a>
+  <div id="networkStatus" class="network-status" role="status" aria-live="polite" hidden><i class="fa-solid fa-wifi"></i><span>Connexion internet indisponible. Certaines données ne pourront pas être actualisées.</span></div>
+  <div id="adminAuth" class="admin-auth-shell">
+    <div class="admin-auth-card">
+      <div class="admin-brand"><div class="admin-brand-mark">H</div><div><strong>HEVAE</strong><span>Back-office conseiller</span></div></div>
+      <div class="admin-auth-copy"><span class="admin-eyebrow">ACCÈS PROFESSIONNEL</span><h1>Espace conseiller</h1><p>Connectez-vous avec votre compte HEVAE autorisé. L'accès est contrôlé par Supabase et le rôle de votre compte.</p></div>
+      <form id="adminLoginForm" class="admin-form">
+        <label>Email<input id="adminEmail" type="email" autocomplete="username" required></label>
+        <label>Mot de passe<div class="admin-password"><input id="adminPassword" type="password" autocomplete="current-password" required><button type="button" data-toggle-admin-password aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div></label>
+        <button class="admin-primary" type="submit"><i class="fa-solid fa-right-to-bracket"></i><span>Se connecter</span></button>
+        <div id="adminLoginStatus" class="admin-status" role="status" aria-live="polite" hidden></div>
+      </form>
+      <a class="admin-back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Retour au site public</a>
+    </div>
+  </div>
+
+  <div id="adminShell" class="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-left"><button id="adminMobileNav" class="admin-icon-btn" type="button" aria-controls="adminSidebar" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div><span class="admin-eyebrow">HEVAE · OPERATIONS</span><h1 id="adminPageTitle">Vue d’ensemble</h1></div></div>
+      <div class="admin-user"><a class="admin-topbar-link" href="index.html"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Voir le site</span></a><span class="admin-user-avatar" id="adminUserAvatar">H</span><div><strong id="adminUserName">Conseiller</strong><small id="adminUserRole">Conseiller</small></div><button id="adminLogout" class="admin-icon-btn" type="button" aria-label="Se déconnecter"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></div>
+    </header>
+
+    <div class="admin-layout">
+      <aside id="adminSidebar" class="admin-sidebar">
+        <nav class="admin-nav" aria-label="Navigation du back-office">
+          <button class="admin-nav-btn is-active" type="button" data-admin-view="overview"><i class="fa-solid fa-chart-pie"></i><span>Vue d’ensemble</span><b class="nav-badge" aria-hidden="true">⌂</b></button>
+          <button class="admin-nav-btn" type="button" data-admin-view="students"><i class="fa-solid fa-user-graduate"></i><span>Étudiants</span><b id="studentCountBadge">0</b></button>
+          <button class="admin-nav-btn" type="button" data-admin-view="tickets"><i class="fa-solid fa-headset"></i><span>Tickets</span><b id="ticketCountBadge">0</b></button>
+        </nav>
+        <div class="admin-nav-section-label">PILOTAGE</div>
+        <div class="admin-shortcuts">
+          <button type="button" class="admin-shortcut" data-admin-view="students" data-admin-action="filter-active"><i class="fa-solid fa-folder-open"></i><span>Dossiers actifs</span></button>
+          <button type="button" class="admin-shortcut" data-admin-view="documents"><i class="fa-solid fa-file-circle-check"></i><span>Documents</span></button>
+          <button type="button" class="admin-shortcut" data-admin-view="parcours"><i class="fa-solid fa-route"></i><span>Parcours</span></button>
+          <button type="button" class="admin-shortcut" data-admin-view="tickets" data-admin-action="filter-open"><i class="fa-solid fa-circle-exclamation"></i><span>Tickets à traiter</span></button>
+          <button type="button" class="admin-shortcut" data-admin-view="deadlines"><i class="fa-solid fa-calendar-days"></i><span>Échéances</span></button>
+        </div>
+        <div class="admin-nav-section-label">ÉQUIPE</div>
+        <div class="admin-shortcuts">
+          <button type="button" class="admin-shortcut" data-admin-view="team"><i class="fa-solid fa-users"></i><span>Conseillers</span></button>
+        </div>
+        <div class="admin-sidebar-footer"><i class="fa-solid fa-shield-halved"></i><span>Accès protégé par Supabase Auth + contrôle du rôle conseiller.</span></div>
+      </aside>
+
+      <main id="adminMain" class="admin-content">
+        <section id="adminViewOverview" class="admin-view is-active">
+          <div class="overview-hero">
+            <div>
+              <span class="admin-eyebrow">CENTRE DE PILOTAGE</span>
+              <h2>Bonjour, <span id="overviewStaffName">Administrateur</span> 👋</h2>
+              <p>Voici ce qui mérite votre attention aujourd’hui. Les chiffres affichés proviennent des données réellement disponibles dans Supabase.</p>
+            </div>
+            <div class="overview-hero-actions">
+              <button id="overviewRefresh" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button>
+              <span id="overviewLastSync" class="sync-chip"><i class="fa-solid fa-circle-check"></i> Données en direct</span>
+            </div>
+          </div>
+
+          <div class="overview-metrics" aria-label="Indicateurs clés">
+            <button class="overview-metric" type="button" data-admin-view="students">
+              <span class="metric-icon blue"><i class="fa-solid fa-user-graduate"></i></span>
+              <span><small>Étudiants</small><strong id="overviewStudentsCount">—</strong><em id="overviewStudentsMeta">Profils accessibles</em></span>
+              <i class="fa-solid fa-arrow-up-right-from-square metric-arrow"></i>
+            </button>
+            <button class="overview-metric" type="button" data-admin-view="students">
+              <span class="metric-icon indigo"><i class="fa-solid fa-folder-open"></i></span>
+              <span><small>Dossiers suivis</small><strong id="overviewActiveDossiers">—</strong><em id="overviewDossiersMeta">À suivre</em></span>
+              <i class="fa-solid fa-arrow-up-right-from-square metric-arrow"></i>
+            </button>
+            <button class="overview-metric" type="button" data-admin-view="students">
+              <span class="metric-icon orange"><i class="fa-solid fa-file-circle-check"></i></span>
+              <span><small>Documents à traiter</small><strong id="overviewPendingDocs">—</strong><em id="overviewDocsMeta">Relecture / correction</em></span>
+              <i class="fa-solid fa-arrow-up-right-from-square metric-arrow"></i>
+            </button>
+            <button class="overview-metric" type="button" data-admin-view="tickets">
+              <span class="metric-icon red"><i class="fa-solid fa-headset"></i></span>
+              <span><small>Tickets ouverts</small><strong id="overviewOpenTickets">—</strong><em id="overviewTicketsMeta">À prendre en charge</em></span>
+              <i class="fa-solid fa-arrow-up-right-from-square metric-arrow"></i>
+            </button>
+          </div>
+
+          <div class="overview-grid">
+            <section class="admin-panel overview-focus-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">À TRAITER</span><h3>Priorités opérationnelles</h3></div>
+                <span class="overview-panel-caption">Basé sur les données disponibles</span>
+              </div>
+              <div id="overviewFocusList" class="overview-focus-list"></div>
+              <div id="overviewFocusEmpty" class="overview-empty" hidden><i class="fa-regular fa-circle-check"></i><strong>Rien d’urgent à signaler</strong><p>Les principaux flux visibles dans Supabase ne signalent aucune action prioritaire.</p></div>
+            </section>
+
+            <section class="admin-panel overview-stage-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">PARCOURS</span><h3>Répartition des 9 étapes</h3></div>
+                <button type="button" class="panel-link" data-admin-view="students">Voir les dossiers <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="overviewStageDistribution" class="stage-distribution"></div>
+              <div id="overviewStageEmpty" class="overview-empty" hidden><i class="fa-regular fa-folder-open"></i><strong>Pas encore de parcours</strong><p>Les étapes apparaîtront ici dès que des dossiers seront accessibles.</p></div>
+            </section>
+          </div>
+
+          <div class="overview-grid overview-grid-bottom">
+            <section class="admin-panel overview-recent-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">DOSSIERS</span><h3>Étudiants récemment mis à jour</h3></div>
+                <button type="button" class="panel-link" data-admin-view="students">Tout voir <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="overviewRecentStudents" class="overview-recent-list"></div>
+              <div id="overviewRecentStudentsEmpty" class="overview-empty compact" hidden><i class="fa-regular fa-user"></i><p>Aucun étudiant accessible.</p></div>
+            </section>
+
+            <section class="admin-panel overview-tickets-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">SUPPORT</span><h3>Derniers tickets</h3></div>
+                <button type="button" class="panel-link" data-admin-view="tickets">Ouvrir le support <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="overviewRecentTickets" class="overview-recent-list"></div>
+              <div id="overviewRecentTicketsEmpty" class="overview-empty compact" hidden><i class="fa-regular fa-comments"></i><p>Aucun ticket accessible.</p></div>
+            </section>
+          </div>
+
+          <div class="overview-grid overview-ops-grid">
+            <section class="admin-panel overview-activity-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">ACTIVITÉ</span><h3>Activité récente</h3></div>
+                <span class="overview-panel-caption">Derniers événements visibles</span>
+              </div>
+              <div id="overviewActivityFeed" class="activity-feed"></div>
+              <div id="overviewActivityEmpty" class="overview-empty compact" hidden><i class="fa-regular fa-clock"></i><p>Aucune activité récente disponible.</p></div>
+            </section>
+            <section class="admin-panel overview-today-panel">
+              <div class="overview-panel-head">
+                <div><span class="admin-eyebrow">AUJOURD’HUI</span><h3>À traiter aujourd’hui</h3></div>
+                <button type="button" class="panel-link" data-admin-view="deadlines">Voir les échéances <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+              <div id="overviewTodayGrid" class="today-action-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="adminViewStudents" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">PARC ÉTUDIANTS</span><h2>Suivi des étudiants</h2><p>Recherchez un dossier, consultez sa progression et intervenez sans quitter le back-office.</p></div><div class="admin-toolbar-actions"><div class="admin-toolbar-pills" aria-label="Filtres rapides"><button type="button" class="filter-pill is-active" data-admin-view="students" data-student-mode="all">Tous</button><button type="button" class="filter-pill" data-admin-view="students" data-student-mode="dossiers">Dossiers actifs</button><button type="button" class="filter-pill" data-admin-view="students" data-student-mode="deadlines">À surveiller</button></div><button id="refreshStudents" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div></div>
+          <div class="admin-grid-main">
+            <section class="admin-panel student-list-panel">
+              <div class="admin-panel-head"><div><strong>Liste des étudiants</strong><small id="studentListMeta">Chargement…</small></div></div>
+              <div class="admin-filters"><label class="admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="studentSearch" type="search" placeholder="Nom, email, filière…"></label><label class="admin-select-wrap"><select id="studentStepFilter"><option value="all">Toutes les étapes</option><option value="1">1 · Orientation</option><option value="2">2 · Choix de filière</option><option value="3">3 · Préparation du dossier</option><option value="4">4 · Admission</option><option value="5">5 · Visa & formalités</option><option value="6">6 · Préparation du voyage</option><option value="7">7 · Départ</option><option value="8">8 · Arrivée en Russie</option><option value="9">9 · Installation</option></select></label></div>
+              <div id="studentsList" class="students-list"></div>
+              <div id="studentsEmpty" class="admin-empty" hidden><i class="fa-regular fa-folder-open"></i><strong>Aucun étudiant trouvé</strong><p>Modifiez vos filtres ou rechargez les dossiers.</p></div>
+              <div id="studentsError" class="admin-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger les étudiants.</strong><p>La source des profils et des dossiers ne répond pas. Consultez la console pour le détail technique.</p></div></div>
+            </section>
+
+            <section class="admin-panel student-detail-panel">
+              <div id="studentDetailEmpty" class="admin-detail-placeholder"><i class="fa-solid fa-arrow-left"></i><strong>Sélectionnez un étudiant</strong><p>Le dossier détaillé, les documents, les demandes, les notes et les actions de suivi apparaîtront ici.</p></div>
+              <div id="studentDetail" hidden>
+                <div class="student-detail-head student-detail-hero"><div class="student-detail-identity"><span class="student-detail-avatar" id="detailAvatar">É</span><div><span class="admin-eyebrow">DOSSIER ÉTUDIANT · VUE 360°</span><h3 id="detailName">Étudiant</h3><p id="detailEmail">—</p><div id="detailHeroMeta" class="detail-hero-meta"></div></div></div><div class="detail-hero-side"><span id="detailStageBadge" class="stage-badge">Étape 1</span><button type="button" class="admin-secondary small-btn" id="detailOpenTickets"><i class="fa-solid fa-headset"></i> Tickets</button></div></div>
+                <div class="detail-profile-head"><div><span class="admin-eyebrow">IDENTITÉ</span><h4>Profil étudiant</h4></div><button type="button" class="admin-secondary small-btn" id="toggleProfileEdit"><i class="fa-solid fa-pen"></i> Modifier</button></div>
+                <div class="detail-profile-grid" id="detailProfileGrid"></div>
+                <form id="studentProfileForm" class="detail-profile-form" hidden>
+                  <div class="profile-form-grid">
+                    <label>Nom complet<input id="profileFullName" maxlength="160" autocomplete="name"></label>
+                    <label>Téléphone<input id="profilePhone" maxlength="40" autocomplete="tel"></label>
+                    <label>Filière<input id="profileField" maxlength="120"></label>
+                    <label>Niveau<input id="profileLevel" maxlength="80"></label>
+                    <label>Pays<input id="profileCountry" maxlength="80"></label>
+                    <label>Ville universitaire<input id="profileUniversityCity" maxlength="120"></label>
+                  </div>
+                  <div class="detail-form-actions"><button type="submit" class="admin-primary"><i class="fa-solid fa-floppy-disk"></i> Enregistrer le profil</button><button type="button" class="admin-secondary" id="cancelProfileEdit">Annuler</button><div id="profileStatus" class="admin-status" role="status" aria-live="polite" hidden></div></div>
+                </form>
+                <div id="detailQuickActions" class="detail-quick-actions">
+                  <button type="button" class="detail-action-card" data-detail-scroll="stageForm"><span class="detail-action-icon blue"><i class="fa-solid fa-route"></i></span><span><strong>Mettre à jour le parcours</strong><small>Étape actuelle et prochaine action</small></span></button>
+                  <button type="button" class="detail-action-card" data-detail-scroll="requestDocumentForm"><span class="detail-action-icon orange"><i class="fa-solid fa-file-circle-plus"></i></span><span><strong>Demander un document</strong><small>Ajouter une pièce au dossier</small></span></button>
+                  <button type="button" class="detail-action-card" data-detail-scroll="notificationForm"><span class="detail-action-icon indigo"><i class="fa-solid fa-bell"></i></span><span><strong>Informer l’étudiant</strong><small>Envoyer une notification</small></span></button>
+                  <button type="button" class="detail-action-card" data-detail-scroll="noteForm"><span class="detail-action-icon slate"><i class="fa-solid fa-note-sticky"></i></span><span><strong>Ajouter une note</strong><small>Suivi interne conseiller</small></span></button>
+                </div>
+                <div id="detailKpis" class="detail-kpis"></div>
+
+                <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">PARCOURS</span><h4>Les 9 étapes persistées</h4></div><span id="detailProgressText">0 %</span></div><div id="detailSteps" class="admin-steps"></div><form id="stageForm" class="admin-inline-form"><label>Étape actuelle<select id="detailCurrentStep"><option value="1">1 · Orientation</option><option value="2">2 · Choix de filière</option><option value="3">3 · Préparation du dossier</option><option value="4">4 · Admission</option><option value="5">5 · Visa & formalités</option><option value="6">6 · Préparation du voyage</option><option value="7">7 · Départ</option><option value="8">8 · Arrivée en Russie</option><option value="9">9 · Installation</option></select></label><label>Prochaine action<input id="detailNextAction" maxlength="500" placeholder="Ex. Envoyer les relevés traduits"></label><label>Échéance<input id="detailDueDate" type="date"></label><button class="admin-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button><div id="stageStatus" class="admin-status" role="status" aria-live="polite" hidden></div></form></div>
+
+                <div class="detail-columns">
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">DOCUMENTS</span><h4>Coffre documentaire</h4></div></div><div id="detailDocuments" class="admin-documents"></div><div id="detailDocumentsEmpty" class="admin-empty small" hidden><i class="fa-regular fa-file-lines"></i><p>Aucun document déposé.</p></div></div>
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">DEMANDES</span><h4>Pièces demandées</h4></div></div><div id="detailRequests" class="admin-requests"></div><div id="detailRequestsEmpty" class="admin-empty small" hidden><i class="fa-regular fa-circle-check"></i><p>Aucune demande.</p></div><form id="requestDocumentForm" class="admin-mini-form"><label>Titre<input id="requestTitle" maxlength="160" placeholder="Ex. Relevés de notes"></label><label>Description<textarea id="requestDescription" maxlength="500" rows="3" placeholder="Précisez ce qui est attendu."></textarea></label><label>Date limite<input id="requestDueDate" type="date"></label><button class="admin-secondary" type="submit"><i class="fa-solid fa-plus"></i> Demander la pièce</button><div id="requestStatus" class="admin-status" hidden></div></form></div>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">NOTIFICATION</span><h4>Informer l'étudiant</h4></div></div><form id="notificationForm" class="admin-mini-form"><label>Titre<input id="notificationTitle" maxlength="180" placeholder="Ex. Document à compléter"></label><label>Message<textarea id="notificationMessage" maxlength="1200" rows="4" placeholder="Écrivez une information factuelle et utile."></textarea></label><label>Catégorie<select id="notificationCategory"><option value="message">HEVAE</option><option value="document">Document</option><option value="dossier">Dossier</option><option value="reminder">Rappel</option><option value="information">Information</option></select></label><button class="admin-primary" type="submit"><i class="fa-solid fa-bell"></i> Envoyer</button><div id="notificationStatus" class="admin-status" hidden></div></form></div>
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">NOTES INTERNES</span><h4>Suivi conseiller</h4></div></div><div id="detailNotes" class="admin-notes"></div><form id="noteForm" class="admin-mini-form"><label>Nouvelle note<textarea id="noteContent" maxlength="4000" rows="4" placeholder="Note visible uniquement aux conseillers autorisés."></textarea></label><button class="admin-secondary" type="submit"><i class="fa-solid fa-note-sticky"></i> Ajouter la note</button><div id="noteStatus" class="admin-status" hidden></div></form></div>
+                </div>
+
+                <div class="detail-columns detail-columns-wide">
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">SUPPORT</span><h4>Tickets de l’étudiant</h4></div><button type="button" class="panel-link" id="detailAllTickets">Voir tous les tickets <i class="fa-solid fa-arrow-right"></i></button></div><div id="detailTickets" class="detail-ticket-list"></div><div id="detailTicketsEmpty" class="admin-empty small" hidden><i class="fa-regular fa-circle-check"></i><p>Aucun ticket pour ce dossier.</p></div><div id="detailTicketConversation" class="detail-ticket-conversation" hidden><div class="conversation-head"><div><span class="admin-eyebrow">CONVERSATION</span><h5 id="detailConversationSubject">—</h5></div><button type="button" class="panel-link" id="detailConversationToSupport">Ouvrir dans Support <i class="fa-solid fa-arrow-right"></i></button></div><div id="detailConversationThread" class="detail-conversation-thread"></div><form id="detailConversationForm" class="admin-mini-form"><label>Répondre<textarea id="detailConversationReply" maxlength="4000" rows="3" placeholder="Réponse au client…"></textarea></label><button type="submit" class="admin-primary"><i class="fa-solid fa-paper-plane"></i> Envoyer</button><div id="detailConversationStatus" class="admin-status" role="status" aria-live="polite" hidden></div></form></div></div>
+                  <div class="detail-section"><div class="detail-section-head"><div><span class="admin-eyebrow">ACTIVITÉ</span><h4>Historique du dossier</h4></div><span class="detail-history-caption">Actions conseillers et mises à jour disponibles</span></div><div id="detailActivity" class="detail-activity"></div><div id="detailActivityEmpty" class="admin-empty small" hidden><i class="fa-regular fa-clock"></i><p>Aucune activité récente.</p></div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="adminViewTickets" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">SUPPORT</span><h2>Tickets étudiants</h2><p>Centralisez les demandes, prenez en charge les conversations et laissez une trace du traitement.</p></div><button id="refreshTickets" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
+          <div class="admin-grid-tickets">
+            <section class="admin-panel student-list-panel"><div class="admin-panel-head"><div><strong>Demandes ouvertes</strong><small id="ticketListMeta">Chargement…</small></div></div><div class="admin-filters"><label class="admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="ticketSearch" type="search" placeholder="Sujet, étudiant…"></label><label class="admin-select-wrap"><select id="ticketStatusFilter"><option value="all">Tous les statuts</option><option value="open">Ouvert</option><option value="in_progress">En cours</option><option value="waiting_student">En attente étudiant</option><option value="resolved">Résolu</option><option value="closed">Fermé</option></select></label></div><div id="adminTicketsList" class="ticket-admin-list"></div><div id="adminTicketsEmpty" class="admin-empty" hidden><i class="fa-regular fa-comments"></i><strong>Aucun ticket</strong><p>Les nouvelles demandes apparaîtront ici.</p></div><div id="adminTicketsError" class="admin-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger les tickets.</strong><p>Vérifiez la migration Supabase et les policies.</p></div></div></section>
+            <section class="admin-panel ticket-detail-panel"><div id="ticketDetailEmpty" class="admin-detail-placeholder"><i class="fa-solid fa-headset"></i><strong>Sélectionnez une demande</strong><p>Vous pourrez suivre la conversation, prendre en charge le ticket et mettre à jour son statut.</p></div><div id="ticketDetail" hidden><div class="ticket-detail-head"><div><span class="admin-eyebrow">DEMANDE SUPPORT</span><h3 id="adminTicketSubject">—</h3><p id="adminTicketStudent">—</p></div><span id="adminTicketStatusBadge" class="ticket-status-badge">Ouvert</span></div><div class="ticket-controls"><label>Statut<select id="adminTicketStatus"><option value="open">Ouvert</option><option value="in_progress">En cours</option><option value="waiting_student">En attente de l’étudiant</option><option value="resolved">Résolu</option><option value="closed">Fermé</option></select></label><label>Assigné à<select id="adminTicketAssignee"></select></label><button id="takeTicket" class="admin-secondary" type="button"><i class="fa-solid fa-hand"></i> Prendre en charge</button><button id="saveTicketControl" class="admin-primary" type="button"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button><div id="ticketControlStatus" class="admin-status" hidden></div></div><div id="adminTicketThread" class="admin-ticket-thread"></div><form id="advisorReplyForm" class="admin-reply-form"><label>Répondre<textarea id="advisorReply" rows="4" maxlength="4000" placeholder="Votre réponse au client…"></textarea></label><button class="admin-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Envoyer la réponse</button><div id="advisorReplyStatus" class="admin-status" hidden></div></form></div></section>
+          </div>
+        </section>
+
+        <section id="adminViewDocuments" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">DOCUMENTS</span><h2>Coffre documentaire</h2><p>Suivez les pièces déposées et traitez les statuts sans ouvrir chaque dossier.</p></div><button id="refreshDocuments" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
+          <section class="admin-panel">
+            <div class="admin-panel-head admin-global-head"><div><strong>Pièces visibles</strong><small id="documentListMeta">Chargement…</small></div><div class="global-filter-row"><label class="admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="documentSearch" type="search" placeholder="Document, étudiant…"></label><label class="admin-select-wrap"><select id="documentStatusFilter"><option value="all">Tous les statuts</option><option value="pending_review">En attente</option><option value="in_review">En vérification</option><option value="validated">Validé</option><option value="needs_correction">À corriger</option></select></label></div></div>
+            <div id="documentsGlobalList" class="global-list"></div>
+            <div id="documentsGlobalEmpty" class="admin-empty" hidden><i class="fa-regular fa-file-lines"></i><strong>Aucun document trouvé</strong><p>Les pièces disponibles apparaîtront ici.</p></div>
+            <div id="documentsGlobalError" class="admin-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger le coffre documentaire.</strong><p>Réessayez ou ouvrez le dossier d’un étudiant pour un diagnostic plus précis.</p></div></div>
+          </section>
+        </section>
+
+        <section id="adminViewParcours" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">PARCOURS</span><h2>Parcours des étudiants</h2><p>Une lecture opérationnelle des 9 étapes persistées et des dossiers à surveiller.</p></div><button id="refreshParcours" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
+          <div class="parcours-board">
+            <section class="admin-panel parcours-distribution-panel"><div class="overview-panel-head"><div><span class="admin-eyebrow">RÉPARTITION</span><h3>Étudiants par étape</h3></div><span class="overview-panel-caption">Données réellement disponibles</span></div><div id="parcoursDistribution" class="parcours-distribution"></div></section>
+            <section class="admin-panel parcours-watch-panel"><div class="overview-panel-head"><div><span class="admin-eyebrow">SURVEILLANCE</span><h3>Étudiants à surveiller</h3></div><button type="button" class="panel-link" data-admin-view="deadlines">Échéances <i class="fa-solid fa-arrow-right"></i></button></div><div id="parcoursWatchList" class="watch-list"></div><div id="parcoursWatchEmpty" class="overview-empty compact" hidden><i class="fa-regular fa-circle-check"></i><p>Aucun cas particulier détecté avec les données accessibles.</p></div></section>
+          </div>
+          <section class="admin-panel parcours-step-table"><div class="admin-panel-head"><div><strong>Les 9 étapes</strong><small>Chaque étape peut être ouverte dans le parc étudiant.</small></div></div><div id="parcoursStepTable" class="stage-table"></div></section>
+        </section>
+
+        <section id="adminViewDeadlines" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">ÉCHÉANCES</span><h2>À traiter par date</h2><p>Retrouvez les étapes qui arrivent à échéance ou sont déjà en retard.</p></div><button id="refreshDeadlines" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
+          <section class="admin-panel">
+            <div class="admin-panel-head admin-global-head"><div><strong>Calendrier opérationnel</strong><small id="deadlineListMeta">Chargement…</small></div><div class="deadline-filter-row"><button type="button" class="filter-pill is-active" data-deadline-filter="all">Toutes</button><button type="button" class="filter-pill" data-deadline-filter="overdue">En retard</button><button type="button" class="filter-pill" data-deadline-filter="today">Aujourd’hui</button><button type="button" class="filter-pill" data-deadline-filter="week">7 jours</button></div></div>
+            <div id="deadlinesList" class="deadline-list"></div>
+            <div id="deadlinesEmpty" class="admin-empty" hidden><i class="fa-regular fa-calendar-check"></i><strong>Aucune échéance</strong><p>Aucune étape avec une date limite active n’est disponible.</p></div>
+          </section>
+        </section>
+
+        <section id="adminViewTeam" class="admin-view" hidden>
+          <div class="admin-toolbar"><div><span class="admin-eyebrow">ÉQUIPE</span><h2>Conseillers HEVAE</h2><p>Annuaire opérationnel de l’équipe autorisée à traiter les dossiers et les tickets.</p></div><button id="refreshTeam" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
+          <div class="team-metrics" id="teamMetrics"></div>
+          <section class="admin-panel"><div class="admin-panel-head admin-global-head"><div><strong>Membres actifs</strong><small id="teamListMeta">Chargement…</small></div><label class="admin-search team-search"><i class="fa-solid fa-magnifying-glass"></i><input id="teamSearch" type="search" placeholder="Nom ou rôle…"></label></div><div id="teamList" class="team-list"></div><div id="teamEmpty" class="admin-empty" hidden><i class="fa-regular fa-user"></i><strong>Aucun membre trouvé</strong><p>Modifiez votre recherche.</p></div></section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js?v=7.0.0"></script>
+  <script src="admin.js?v=7.0.0"></script>
+</body>
+</html>

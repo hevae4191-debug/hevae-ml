@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#082b5c">
+  <meta name="description" content="Espace Étudiant HEVAE ML — suivi de dossier, documents, checklist, notifications et assistance.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Espace Étudiant — HEVAE ML</title>
+  <link rel="icon" href="Image/logo.JPG">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://vdfqqzzfgqazajumccdu.supabase.co">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="app.css?v=7.0.0">
+  <link rel="stylesheet" href="app-theme.css?v=7.0.0">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#appContent">Aller au contenu principal</a>
+  <div id="networkStatus" class="network-status" role="status" aria-live="polite" hidden><i class="fa-solid fa-wifi"></i><span>Connexion internet indisponible. Certaines données ne pourront pas être actualisées.</span></div>
+  <main id="screen-login" class="login-screen">
+    <div class="login-shell">
+      <section class="login-story">
+        <a href="index.html" class="app-brand"><img src="Image/logo.JPG" alt="HEVAE ML"><span><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span></a>
+        <span class="login-eyebrow"><span></span> Portail étudiant</span>
+        <h1>Votre dossier,<br><em>enfin lisible.</em></h1>
+        <p>Retrouvez l'avancement de votre procédure, vos documents, les prochaines actions et les informations utiles au même endroit.</p>
+        <div class="login-benefits">
+          <div><i class="fa-solid fa-chart-simple"></i><span><strong>Vue d'ensemble</strong><small>Votre progression et votre prochaine action.</small></span></div>
+          <div><i class="fa-solid fa-file-shield"></i><span><strong>Documents centralisés</strong><small>Ajoutez et consultez vos pièces en un seul espace.</small></span></div>
+          <div><i class="fa-regular fa-bell"></i><span><strong>Notifications</strong><small>Restez informé des mises à jour importantes.</small></span></div>
+        </div>
+        <div class="login-trust"><span><i class="fa-solid fa-lock"></i> Connexion sécurisée</span><span><i class="fa-solid fa-circle-check"></i> Suivi personnalisé</span></div>
+      </section>
+
+      <section class="login-card-wrap">
+        <div class="login-card">
+          <div class="auth-tabs" role="tablist" aria-label="Connexion ou création">
+            <button class="auth-tab is-active" data-goto="login" type="button">Se connecter</button>
+            <button class="auth-tab" data-goto="signup" type="button">Créer un compte</button>
+          </div>
+          <div class="login-intro"><span class="mobile-brand"><img src="Image/logo.JPG" alt="HEVAE ML"></span><h2 id="authTitle">Espace Étudiant</h2><p id="authLead">Suivez l'avancement de votre dossier, retrouvez vos documents et contactez votre conseiller.</p></div>
+
+          <div class="auth-step is-active" data-step="login">
+            <form id="loginForm" class="login-form">
+              <label for="loginEmail">Adresse email<input id="loginEmail" type="email" autocomplete="email" placeholder="vous@exemple.com" required></label>
+              <label for="loginPassword">Mot de passe<div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required><button class="eye-btn" type="button" data-toggle-password="loginPassword" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div></label>
+              <button class="btn app-btn-primary login-submit" type="submit"><span class="login-submit-label">Se connecter</span><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <button class="link-btn" type="button" data-goto="forgot-email">Mot de passe oublié ?</button>
+          </div>
+
+          <div class="auth-step" data-step="signup">
+            <p class="step-lead">Créez votre accès personnel. Utilisez l'email communiqué à votre conseiller HEVAE.</p>
+            <form id="signupForm" class="login-form">
+              <label for="signupName">Nom complet<input id="signupName" type="text" autocomplete="name" placeholder="Ex. Aïssata Diallo" required></label>
+              <label for="signupEmail">Adresse email<input id="signupEmail" type="email" autocomplete="email" placeholder="vous@exemple.com" required></label>
+              <label for="signupPassword">Mot de passe<div class="password-wrap"><input id="signupPassword" type="password" autocomplete="new-password" placeholder="6 caractères minimum" minlength="6" required><button class="eye-btn" type="button" data-toggle-password="signupPassword" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div></label>
+              <label for="signupFiliere">Filière d’études<select id="signupFiliere" required>
+                <option value="" selected disabled>Sélectionnez votre filière</option>
+                <option>Médecine générale</option><option>Médecine dentaire / Odontologie</option><option>Pharmacie</option>
+                <option>Informatique</option><option>Ingénierie / Génie civil</option><option>Génie électrique / Électronique</option>
+                <option>Architecture</option><option>Économie / Gestion</option><option>Finance / Comptabilité</option>
+                <option>Droit</option><option>Relations internationales</option><option>Sciences politiques</option>
+                <option>Sciences / Mathématiques</option><option>Agronomie / Agroalimentaire</option><option>Transport / Logistique</option>
+                <option>Tourisme / Hôtellerie</option><option>Langues / Linguistique</option><option>Éducation / Pédagogie</option>
+                <option>Autre</option>
+              </select></label>
+              <p class="field-helper"><i class="fa-solid fa-sparkles"></i> Cette information apparaîtra dans votre profil et pourra être modifiée plus tard.</p>
+              <button class="btn app-btn-primary login-submit" type="submit"><span class="login-submit-label">Continuer</span><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+          </div>
+
+          <div class="auth-step" data-step="verify">
+            <p class="step-lead">Un email de confirmation a été envoyé à <strong id="verifyEmailLabel"></strong>.<br><span class="verify-helper">Selon la configuration, vous pouvez cliquer sur le lien de confirmation ou saisir le code reçu.</span></p>
+            <form id="verifyForm" class="login-form">
+              <label for="verifyCode">Code reçu par email<input id="verifyCode" class="otp-single" inputmode="numeric" autocomplete="one-time-code" placeholder="12345678" required></label>
+              <button class="btn app-btn-primary login-submit" type="submit"><span class="login-submit-label">Vérifier</span><i class="fa-solid fa-check"></i></button>
+            </form>
+            <div class="verify-actions"><button class="link-btn" id="resendCodeBtn" type="button">Renvoyer le code</button><button class="link-btn muted-link" id="changeVerifyEmailBtn" type="button">Changer d’email</button></div>
+            <button class="link-btn muted-link" type="button" data-goto="signup">Modifier mes informations</button>
+          </div>
+
+          <div class="auth-step" data-step="forgot-email">
+            <p class="step-lead">Entrez votre email. Nous vous enverrons un code de réinitialisation.</p>
+            <form id="forgotEmailForm" class="login-form">
+              <label for="forgotEmail">Adresse email<input id="forgotEmail" type="email" autocomplete="email" placeholder="vous@exemple.com" required></label>
+              <button class="btn app-btn-primary login-submit" type="submit"><span class="login-submit-label">Envoyer le code</span><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+            <button class="link-btn" type="button" data-goto="login">Retour à la connexion</button>
+          </div>
+
+          <div class="auth-step" data-step="forgot-reset">
+            <p class="step-lead">Saisissez le code reçu, ou utilisez le lien de réinitialisation, puis choisissez un nouveau mot de passe.</p>
+            <form id="forgotResetForm" class="login-form">
+              <label for="resetCode">Code reçu par email <span style="font-weight:500;color:#9aa8b7">(facultatif si vous avez cliqué sur le lien)</span><input id="resetCode" class="otp-single" inputmode="numeric" autocomplete="one-time-code" placeholder="12345678"></label>
+              <label for="newPassword">Nouveau mot de passe<div class="password-wrap"><input id="newPassword" type="password" autocomplete="new-password" placeholder="6 caractères minimum" minlength="6" required><button class="eye-btn" type="button" data-toggle-password="newPassword" aria-label="Afficher le mot de passe"><i class="fa-regular fa-eye"></i></button></div></label>
+              <button class="btn app-btn-primary login-submit" type="submit"><span class="login-submit-label">Réinitialiser</span><i class="fa-solid fa-check"></i></button>
+            </form>
+            <button class="link-btn" type="button" data-goto="login">Retour à la connexion</button>
+          </div>
+
+          <div id="loginError" class="login-message error" hidden></div>
+          <div id="loginSuccess" class="login-message success" hidden></div>
+          <p class="login-note" id="loginNote"><i class="fa-solid fa-circle-info"></i> Besoin d'aide ? Contactez votre conseiller HEVAE sur WhatsApp.</p>
+          <p class="login-legal">En continuant, vous acceptez les <a href="cgu.html">CGU</a> et la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="appShell" class="app-shell" hidden>
+    <aside id="appSidebar" class="app-sidebar">
+      <a href="index.html" class="sidebar-brand"><img src="Image/logo.JPG" alt="HEVAE ML"><span><strong>HEVAE</strong><small>Portail Étudiant</small></span></a>
+      <div class="sidebar-profile"><span id="sidebarAvatar">É</span><div><strong id="sidebarName">Étudiant</strong><small id="sidebarEmail">—</small></div></div>
+      <nav class="app-nav" aria-label="Espace étudiant">
+        <button class="nav-btn is-active" data-view="dashboard" type="button"><i class="fa-solid fa-grid-2"></i><span>Vue d'ensemble</span></button>
+        <button class="nav-btn" data-view="dossier" type="button"><i class="fa-regular fa-folder-open"></i><span>Mon dossier</span></button>
+        <button class="nav-btn" data-view="documents" type="button"><i class="fa-regular fa-file-lines"></i><span>Documents</span></button>
+        <button class="nav-btn" data-view="notifications" type="button"><i class="fa-regular fa-bell"></i><span>Notifications</span><b class="nav-unread-badge" id="notificationsNavBadge" hidden></b></button>
+        <button class="nav-btn" data-view="opportunities" type="button"><i class="fa-solid fa-award"></i><span>Opportunités</span></button>
+        <button class="nav-btn" data-view="guide" type="button"><i class="fa-regular fa-circle-question"></i><span>Guide</span></button>
+        <button class="nav-btn" data-view="support" type="button"><i class="fa-regular fa-comments"></i><span>Support</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-btn" data-view="profile" type="button"><i class="fa-regular fa-user"></i><span>Mon profil</span></button>
+        <small>HEVAE · Portail v6.5.0</small>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-title"><button class="mobile-menu-app" id="mobileAppMenu" aria-controls="appSidebar" type="button" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button><div><small id="currentViewEyebrow">VUE D'ENSEMBLE</small><strong id="currentViewTitle">Bonjour 👋</strong></div></div>
+        <div class="topbar-actions"><span class="sync-status" id="syncStatus"><i class="fa-solid fa-circle"></i><span>À jour</span></span><button class="topbar-refresh" id="refreshDataBtn" type="button" title="Actualiser les données"><i class="fa-solid fa-rotate"></i><span>Actualiser</span></button><a class="topbar-help" href="https://wa.me/22368818082" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>Assistance</span></a><span class="topbar-avatar" id="topbarAvatar">É</span></div>
+      </header>
+
+      <div id="appContent" class="app-content">
+        <section id="view-dashboard" class="app-view is-active dashboard-view">
+          <div class="view-hero dashboard-hero">
+            <div><span class="view-eyebrow">VOTRE PARCOURS</span><h2>Bonjour <span id="studentNameDisplay">Étudiant</span> 👋</h2><p>Voici ce qui se passe sur votre dossier aujourd'hui.</p></div>
+            <a href="https://wa.me/22368818082" class="btn app-btn-outline" target="_blank" rel="noopener"><i class="fa-regular fa-message"></i> Contacter HEVAE</a>
+          </div>
+
+          <div class="overview-grid dashboard-stagger">
+            <article class="overview-status">
+              <div class="status-head"><div><small>AVANCEMENT</small><strong id="dashboardStepLabel">Chargement…</strong></div><div class="progress-ring" id="progressRing"><span id="dashboardPercent">—</span></div></div>
+              <div class="progress-track"><span id="dashboardProgressFill"></span></div>
+              <div class="status-footer"><span id="dashboardFiliere"><i class="fa-solid fa-graduation-cap"></i> —</span><span id="dashboardDestination"><i class="fa-solid fa-location-dot"></i> —</span></div>
+            </article>
+            <article class="overview-action"><span class="action-icon"><i class="fa-solid fa-bolt"></i></span><div><small>PROCHAINE ACTION</small><strong id="dashboardNextAction">Chargement de votre dossier…</strong><p>Une seule action à la fois. Commencez par celle-ci.</p></div><button class="arrow-btn" data-view="documents" type="button" aria-label="Voir les documents"><i class="fa-solid fa-arrow-right"></i></button></article>
+          </div>
+
+          <div class="student-focus dashboard-stagger" id="studentFocusCard">
+            <div class="student-focus-main">
+              <div class="focus-orb"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <small class="focus-eyebrow">VOTRE PROJET</small>
+                <h3 id="dashboardStudyTitle">Votre filière d’études</h3>
+                <p id="dashboardPersonalTip">Votre tableau de bord se personnalise selon votre filière et l’étape de votre dossier.</p>
+                <div class="student-focus-tags"><span id="dashboardFocusField">Filière —</span><span id="dashboardFocusPhase">Phase —</span></div>
+              </div>
+            </div>
+            <button class="focus-link" id="dashboardGuideFocus" type="button" data-view="guide"><span>Repère conseillé</span><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <article class="student-checklist dashboard-stagger" id="studentChecklistCard">
+            <div class="student-checklist-head">
+              <div>
+                <small>VOTRE PRÉPARATION</small>
+                <h3 id="checklistTitle">Checklist de votre étape</h3>
+                <p id="checklistSubtitle">Quelques actions ciblées pour avancer sereinement.</p>
+              </div>
+              <div class="checklist-score"><strong id="checklistProgress">0%</strong><span>préparé</span></div>
+            </div>
+            <div class="checklist-progress"><span id="checklistProgressFill"></span></div>
+            <div class="student-checklist-list" id="dashboardChecklistList"></div>
+            <div class="student-checklist-footer">
+              <span id="checklistScope"><i class="fa-solid fa-circle-info"></i> Repères indicatifs · votre dossier HEVAE reste la référence.</span>
+              <button class="text-btn" type="button" data-view="documents">Voir mes documents <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+
+          <div class="dashboard-metrics dashboard-stagger" aria-label="Repères rapides">
+            <button class="metric-card" type="button" data-view="documents">
+              <span class="metric-icon"><i class="fa-regular fa-file-lines"></i></span>
+              <span class="metric-copy"><small>DOCUMENTS</small><strong id="metricDocuments">—</strong><em>déposés</em></span>
+              <i class="fa-solid fa-chevron-right metric-arrow"></i>
+            </button>
+            <button class="metric-card" type="button" data-view="notifications">
+              <span class="metric-icon"><i class="fa-regular fa-bell"></i></span>
+              <span class="metric-copy"><small>NOTIFICATIONS</small><strong id="metricNotifications">—</strong><em>non lues</em></span>
+              <i class="fa-solid fa-chevron-right metric-arrow"></i>
+            </button>
+            <button class="metric-card" type="button" data-view="dossier">
+              <span class="metric-icon"><i class="fa-solid fa-route"></i></span>
+              <span class="metric-copy"><small>PARCOURS</small><strong id="metricStep">—</strong><em>étape en cours</em></span>
+              <i class="fa-solid fa-chevron-right metric-arrow"></i>
+            </button>
+          </div>
+
+          <article class="panel dashboard-deadlines dashboard-stagger" id="dashboardDeadlinesCard">
+            <div class="panel-head"><div><small>À VENIR</small><h3>Vos prochaines échéances</h3></div><button class="text-btn" data-view="dossier" type="button">Voir mon dossier <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div id="dashboardDeadlinesList" class="dashboard-deadlines-list"></div>
+            <div id="dashboardDeadlinesEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-calendar-check"></i><p>Aucune échéance active n'est actuellement affichée.</p></div>
+            <div id="dashboardDeadlinesError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Les échéances ne peuvent pas être actualisées.</strong><p>Votre dossier reste accessible.</p></div><button class="text-btn" type="button" data-retry-deadlines>Réessayer</button></div>
+          </article>
+
+          <div class="dashboard-grid dashboard-stagger">
+            <div class="dashboard-main-column">
+              <article class="panel dossier-panel">
+                <div class="panel-head"><div><small>MON PARCOURS</small><h3>Les étapes de votre dossier</h3></div><button class="text-btn" data-view="dossier" type="button">Voir le détail <i class="fa-solid fa-arrow-right"></i></button></div>
+                <div class="timeline" id="dashboardTimeline"></div>
+              </article>
+              <article class="panel"><div class="panel-head"><div><small>ACTUALITÉS</small><h3>Dernières notifications</h3></div><button class="text-btn" data-view="notifications" type="button">Voir tout</button></div><div id="feedList" class="notification-list"></div><div id="feedEmpty" class="empty-state" hidden><i class="fa-regular fa-bell-slash"></i><p>Aucune notification récente.</p></div><div id="feedError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger les notifications.</strong><p>Votre espace reste accessible. Réessayez pour récupérer les dernières informations.</p></div><button class="text-btn" type="button" data-retry-notifications>Réessayer</button></div></article>
+            </div>
+            <aside class="dashboard-side-column">
+              <article class="panel mini-profile"><div class="mini-profile-head"><span id="dashboardAvatar">É</span><div><strong id="dashboardProfileName">Étudiant</strong><small id="dashboardProfileEmail">—</small></div></div><div class="mini-profile-row"><span>Filière</span><strong id="dashboardProfileField">—</strong></div><div class="mini-profile-row"><span>Destination</span><strong id="dashboardProfileDestination">—</strong></div><button class="text-btn full-btn" data-view="profile" type="button">Gérer mon profil <i class="fa-solid fa-arrow-right"></i></button></article>
+              <article class="panel quick-panel"><small>ACCÈS RAPIDES</small><button data-view="documents" type="button"><i class="fa-regular fa-file-lines"></i> Mes documents <i class="fa-solid fa-chevron-right"></i></button><button data-view="opportunities" type="button"><i class="fa-solid fa-award"></i> Bourses &amp; opportunités <i class="fa-solid fa-chevron-right"></i></button><button data-view="guide" type="button"><i class="fa-solid fa-book-open"></i> Guide Russie <i class="fa-solid fa-chevron-right"></i></button></article>
+              <article class="panel travel-status-card"><div class="panel-head"><div><small>VOTRE VOYAGE</small><h3>Un espace prêt pour votre trajet</h3></div><span class="travel-status-badge"><i class="fa-solid fa-link"></i> API à connecter</span></div><p>HEVAE ne simule aucune réservation. Lorsqu’une intégration réelle sera disponible, cette zone pourra afficher votre date de départ, votre trajet et votre billet.</p><a class="text-btn" href="https://heva-billets.com" target="_blank" rel="noopener">Gérer mon voyage sur Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-dossier" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">MON DOSSIER</span><h2>Une vue claire, étape par étape.</h2><p>Retrouvez votre situation, votre progression et la prochaine action.</p></div>
+          <div id="dossierLoading" class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i><p>Chargement de votre dossier…</p></div>
+          <div id="dossierError" class="data-error data-error-large" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Votre dossier n’a pas pu être chargé.</strong><p>Il s’agit d’un problème de synchronisation, pas d’une suppression de votre dossier.</p></div><button class="btn app-btn-outline" type="button" data-retry-dossier>Réessayer</button></div>
+          <div id="dossierEmpty" class="empty-card" hidden><span><i class="fa-solid fa-folder-open"></i></span><h3>Votre dossier n'est pas encore activé</h3><p>Votre accès existe, mais aucune fiche de dossier n'est encore liée à ce compte.</p><a href="https://wa.me/22368818082" class="btn app-btn-primary" target="_blank" rel="noopener">Contacter HEVAE <i class="fa-brands fa-whatsapp"></i></a></div>
+          <div id="dossierContent" hidden>
+            <div class="dossier-hero-card"><div><small>AVANCEMENT GLOBAL</small><strong id="dossierProgressLabel">Étape 1 sur 9</strong><p><span id="dossierFiliereHero">—</span> · <span id="dossierDestinationHero">—</span></p></div><div class="dossier-big-progress"><span id="dossierProgressFill"></span></div></div>
+            <div class="detail-columns"><article class="panel"><div class="panel-head"><div><small>PARCOURS</small><h3>Les 9 étapes</h3></div></div><div class="detail-timeline" id="detailTimeline"></div></article><article class="next-card"><small>À FAIRE MAINTENANT</small><i class="fa-solid fa-bolt"></i><strong id="dossierNextAction">Aucune action en attente.</strong><p>Votre prochaine action est affichée ici pour éviter de vous disperser.</p><a class="btn app-btn-primary full" href="https://wa.me/22368818082" target="_blank" rel="noopener">Demander de l'aide <i class="fa-brands fa-whatsapp"></i></a></article></div>
+            <div class="disclaimer"><i class="fa-solid fa-circle-info"></i><span>Les dates et exigences peuvent évoluer selon l'établissement, les autorités et la campagne en cours. Votre conseiller HEVAE reste la référence pour votre dossier.</span></div>
+          </div>
+        </section>
+
+        <section id="view-documents" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">DOCUMENTS</span><h2>Votre coffre de pièces.</h2><p>Déposez vos documents depuis votre téléphone et retrouvez-les au même endroit.</p></div>
+          <div class="documents-layout">
+            <div>
+              <div class="upload-card" id="uploadDropzone"><div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div><strong>Ajouter un document</strong><p>PDF, JPG ou PNG · 10 Mo maximum · glisser-déposer accepté</p></div><div class="upload-request-row"><label for="documentRequestSelect">Associer à une demande (facultatif)</label><select id="documentRequestSelect"><option value="">Aucune demande sélectionnée</option></select></div><label class="btn app-btn-primary upload-btn" for="documentInput">Choisir un fichier<input id="documentInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden></label><div id="uploadStatus" class="upload-status" hidden></div></div>
+              <article class="panel"><div class="panel-head"><div><small>MES FICHIERS</small><h3>Documents déposés</h3></div><span class="live-label"><i class="fa-solid fa-circle"></i> synchronisé</span></div><div id="documentsList" class="documents-list"></div><div id="documentsEmpty" class="empty-state"><i class="fa-regular fa-folder-open"></i><p>Aucun document pour le moment.</p></div><div id="documentsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Le coffre de documents est temporairement indisponible.</strong><p>Vérifiez votre connexion et réessayez. Aucun document n’a été supprimé par cet état.</p></div><button class="text-btn" type="button" data-retry-documents>Réessayer</button></div></article>
+            </div>
+            <aside class="documents-side-column"><article class="panel checklist-card"><div class="checklist-card-head"><div><small>VOTRE CHECKLIST</small><h3 id="documentsChecklistTitle">Repères pour votre étape</h3></div><span class="checklist-mini-badge" id="documentsChecklistBadge">0 / 0</span></div><p id="documentsChecklistSubtitle">Les actions sont adaptées à votre phase et à votre filière.</p><div id="documentsChecklistList" class="documents-checklist-list"></div><div class="checklist-reset-row"><span><i class="fa-regular fa-circle-check"></i> Progression personnelle</span><button id="resetChecklistBtn" type="button">Réinitialiser</button></div><div class="disclaimer compact-disclaimer"><i class="fa-solid fa-circle-info"></i><span>Ces coches sont un repère personnel. Elles ne valident pas officiellement votre dossier.</span></div></article><article class="panel document-requests-card"><div class="panel-head"><div><small>DEMANDES HEVAE</small><h3>Pièces demandées</h3></div><span class="live-label"><i class="fa-solid fa-circle"></i> suivi</span></div><div id="documentRequestsList" class="document-requests-list"></div><div id="documentRequestsEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-circle-check"></i><p>Aucune demande de document en attente.</p></div><div id="documentRequestsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Les demandes ne sont pas disponibles.</strong><p>Réessayez pour récupérer les demandes envoyées par HEVAE.</p></div></div></article></aside>
+          </div>
+        </section>
+
+        <section id="view-notifications" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">MES NOTIFICATIONS</span><h2>Les informations qui comptent.</h2><p>Retrouvez les dernières mises à jour de votre espace. La lecture est mémorisée sur cet appareil.</p></div>
+          <div class="notification-toolbar">
+            <label for="notificationFilter"><span>Afficher</span><select id="notificationFilter"><option value="all">Toutes les catégories</option><option value="document">Documents</option><option value="dossier">Dossier</option><option value="reminder">Rappels</option><option value="message">Messages HEVAE</option><option value="information">Informations</option></select></label>
+            <button class="btn app-btn-outline" id="markAllNotificationsRead" type="button"><i class="fa-solid fa-check-double"></i> Tout marquer comme lu</button>
+          </div>
+          <article class="panel notifications-page-card">
+            <div class="panel-head"><div><small>HISTORIQUE RÉCENT</small><h3 id="notificationsHistoryTitle">Dernières notifications</h3></div><span class="live-label"><i class="fa-solid fa-circle"></i> synchronisé</span></div>
+            <div id="notificationsHistoryLoading" class="loading-inline" hidden><i class="fa-solid fa-circle-notch fa-spin"></i><span>Chargement…</span></div>
+            <div id="notificationsHistoryList" class="notification-list"></div>
+            <div id="notificationsHistoryEmpty" class="empty-state" hidden><i class="fa-regular fa-bell-slash"></i><p>Aucune notification dans cette catégorie.</p></div>
+            <div id="notificationsHistoryError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger l’historique.</strong><p>Réessayez depuis le bouton Actualiser.</p></div></div>
+            <p class="local-state-note"><i class="fa-solid fa-mobile-screen-button"></i> La lecture/non-lecture est enregistrée localement sur cet appareil jusqu’à une future synchronisation serveur.</p>
+          </article>
+        </section>
+
+        <section id="view-opportunities" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">OPPORTUNITÉS</span><h2>Bourses &amp; pistes de financement.</h2><p>Explorez les options qui peuvent correspondre à votre profil. Les conditions doivent être vérifiées sur les sources officielles.</p></div>
+          <div class="opportunity-banner"><div><span class="eyebrow-mini">À SURVEILLER</span><h3>Les campagnes de bourses évoluent chaque année.</h3><p>Conservez cette page comme point de départ et vérifiez toujours les dates, quotas et critères sur les portails officiels.</p></div><i class="fa-solid fa-award"></i></div>
+          <div class="opportunity-grid">
+            <article class="opportunity-card"><span class="country-dot">RU</span><small>RUSSIE</small><h3>Bourses d'État</h3><p>Consultez les campagnes officielles, les critères, les dates et le portail de candidature.</p><a href="https://education-in-russia.com" target="_blank" rel="noopener">Portail officiel <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+            <article class="opportunity-card"><span class="country-dot">FR</span><small>FRANCE</small><h3>Programme Eiffel</h3><p>Une piste à regarder pour les niveaux concernés, selon les conditions du programme.</p><a href="https://www.campusfrance.org/fr/france-excellence-eiffel-programme-bourse" target="_blank" rel="noopener">Campus France <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+            <article class="opportunity-card"><span class="country-dot">TR</span><small>TURQUIE</small><h3>Türkiye Scholarships</h3><p>Programme national à consulter selon les niveaux, domaines et périodes de candidature.</p><a href="https://turkiyeburslari.gov.tr" target="_blank" rel="noopener">Site officiel <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+            <article class="opportunity-card"><span class="country-dot">CN</span><small>CHINE</small><h3>Chinese Government Scholarships</h3><p>Une autre source d'opportunités à explorer en fonction de votre projet.</p><a href="https://www.campuschina.org" target="_blank" rel="noopener">Campus China <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+          </div>
+        </section>
+
+        <section id="view-guide" class="app-view">
+          <div class="view-header">
+            <span class="view-eyebrow">GUIDE RUSSIE</span>
+            <h2>Un vrai guide pour préparer votre départ.</h2>
+            <p>Des repères pratiques, organisés par moment du parcours. Le guide est général : les exigences peuvent varier selon votre établissement, votre visa et votre situation.</p>
+          </div>
+          <div class="guide-tools">
+            <label class="guide-search"><i class="fa-solid fa-magnifying-glass"></i><input id="guideSearch" type="search" placeholder="Rechercher : visa, logement, transport…" autocomplete="off"><button id="clearGuideSearch" type="button" aria-label="Effacer la recherche"><i class="fa-solid fa-xmark"></i></button></label>
+            <div class="guide-tools-note"><i class="fa-solid fa-circle-info"></i><span>Pour une démarche officielle, vérifiez toujours la source indiquée par votre conseiller ou l’autorité compétente.</span></div>
+          </div>
+          <div class="guide-context" id="guideContextCard">
+            <div class="guide-context-icon"><i class="fa-solid fa-compass"></i></div>
+            <div><small id="guideContextEyebrow">VOTRE REPÈRE DU MOMENT</small><strong id="guideContextTitle">Préparez votre parcours</strong><p id="guideContextText">Votre guide se mettra à jour avec votre étape et votre filière.</p></div>
+            <button class="focus-link" id="guideContextBtn" type="button" data-view="guide"><span id="guideContextBtnLabel">Ouvrir le repère</span><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="guide-grid" id="guideGrid">
+            <article class="guide-item" data-guide-key="documents">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-file-circle-check"></i> Documents &amp; traductions</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Préparez un dossier numérique et papier avec les pièces réellement demandées pour votre procédure.</p>
+                <div class="guide-columns"><div><strong>À préparer</strong><ul><li>Passeport en cours de validité et copies.</li><li>Diplômes, relevés et attestations utiles.</li><li>Traductions certifiées lorsque la procédure les exige.</li><li>Versions PDF lisibles, nommées clairement et sauvegardées dans votre espace.</li></ul></div><div><strong>Bon réflexe</strong><ul><li>Gardez une copie hors ligne sur votre téléphone.</li><li>Ne transmettez pas vos documents à n'importe qui.</li><li>Demandez à HEVAE quelles pièces sont réellement prioritaires pour votre dossier.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="visa">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-passport"></i> Visa &amp; formalités</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Le visa étudiant et les formalités associées dépendent de votre situation et des instructions applicables au moment du dépôt.</p>
+                <div class="guide-columns"><div><strong>Avant le dépôt</strong><ul><li>Vérifiez la cohérence de vos informations personnelles.</li><li>Préparez les pièces dans l'ordre demandé.</li><li>Gardez les originaux et des copies séparées.</li><li>Ne voyagez pas avant d'avoir vérifié que votre autorisation de voyage est valable.</li></ul></div><div><strong>Source officielle</strong><ul><li>Suivez les indications du service consulaire compétent.</li><li>Le MAE russe publie les informations consulaires et les bureaux à contacter.</li><li>HEVAE peut vous aider à organiser les pièces, mais l'autorité compétente reste la référence pour la décision.</li></ul></div></div>
+                <a class="guide-source" href="https://mid.ru/ru/foreign_policy/official_documents/" target="_blank" rel="noopener">Informations du MAE russe <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="budget">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-wallet"></i> Budget &amp; paiements</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Le coût réel du départ ne se limite pas aux frais d'études : anticipez également logement, alimentation, transport, démarches et marge de sécurité.</p>
+                <div class="guide-columns"><div><strong>Votre budget de base</strong><ul><li>Frais d'études et éventuels frais administratifs.</li><li>Logement et caution éventuelle.</li><li>Alimentation et transport local.</li><li>Voyage aller, bagages et déplacements de correspondance.</li></ul></div><div><strong>Organisation</strong><ul><li>Préparez un budget mensuel simple.</li><li>Prévoyez une réserve pour les premiers jours.</li><li>Conservez vos justificatifs lorsque la procédure l'exige.</li><li>Demandez avant le départ quels moyens de paiement sont réellement pratiques pour votre situation.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="logement">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-house"></i> Logement &amp; campus</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Un logement bien préparé évite beaucoup de stress à l'arrivée. Vérifiez l'adresse, les règles et le trajet avant de confirmer.</p>
+                <div class="guide-columns"><div><strong>À vérifier</strong><ul><li>Adresse exacte et coordonnées du responsable.</li><li>Conditions d'entrée, caution et documents demandés.</li><li>Distance et trajet vers le campus.</li><li>Accès aux transports et commerces de première nécessité.</li></ul></div><div><strong>Pour le premier jour</strong><ul><li>Conservez l'adresse en russe et en français/anglais.</li><li>Notez le numéro d'une personne de contact.</li><li>Gardez une solution de repli pour votre première nuit si nécessaire.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="sante">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-kit-medical"></i> Santé &amp; assurance</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Préparez vos documents de santé et les informations utiles avant le départ, sans supposer que toutes les exigences sont identiques pour tous les étudiants.</p>
+                <div class="guide-columns"><div><strong>Dans votre dossier</strong><ul><li>Assurance et justificatifs demandés.</li><li>Copies de documents médicaux utiles.</li><li>Ordonnances si vous prenez un traitement habituel.</li><li>Coordonnées d'urgence et de votre référent.</li></ul></div><div><strong>À l'arrivée</strong><ul><li>Repérez un établissement de santé proche.</li><li>Gardez vos documents accessibles hors ligne.</li><li>En cas d'urgence, utilisez immédiatement les services locaux adaptés.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="transport">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-plane-departure"></i> Voyage &amp; bagages</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Préparez un trajet simple à comprendre, avec vos documents de voyage accessibles et un petit sac de première nécessité.</p>
+                <div class="guide-columns"><div><strong>Avant le départ</strong><ul><li>Vérifiez billet, horaires, escales et franchise bagages.</li><li>Gardez passeport, visa et documents essentiels dans votre bagage cabine.</li><li>Notez les coordonnées du logement et du contact d'arrivée.</li><li>Préparez une copie hors ligne du billet.</li></ul></div><div><strong>Avec Heva Billets</strong><ul><li>Pour les trajets couverts par son réseau, vous pouvez consulter les options de réservation.</li><li>Gardez votre référence de billet accessible jusqu'à la fin du trajet.</li></ul></div></div>
+                <a class="guide-source" href="https://heva-billets.com" target="_blank" rel="noopener">Découvrir Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="quotidien">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-cloud-sun"></i> Climat &amp; vie quotidienne</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Le climat, les habitudes et les rythmes peuvent être très différents. Préparez-vous surtout à être autonome dès les premiers jours.</p>
+                <div class="guide-columns"><div><strong>À emporter</strong><ul><li>Vêtements adaptés à la saison et à votre ville.</li><li>Chaussures adaptées à la météo.</li><li>Produits personnels difficiles à remplacer rapidement.</li></ul></div><div><strong>À apprendre</strong><ul><li>Quelques mots utiles en russe.</li><li>Comment rejoindre campus, logement et points essentiels.</li><li>Les règles de résidence et de vie collective.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="etudes">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-graduation-cap"></i> Études &amp; adaptation</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Les premières semaines servent aussi à comprendre votre établissement, vos cours et les outils utilisés au quotidien.</p>
+                <div class="guide-columns"><div><strong>Première semaine</strong><ul><li>Confirmez votre inscription et votre groupe.</li><li>Repérez les bâtiments essentiels.</li><li>Notez les contacts de l'administration et de votre référent.</li><li>Enregistrez les horaires et règles utiles.</li></ul></div><div><strong>Pour votre filière</strong><ul><li>Utilisez votre filière affichée dans le profil comme repère.</li><li>Demandez à votre conseiller si des documents ou démarches sont spécifiques à votre programme.</li></ul></div></div>
+              </div>
+            </article>
+
+            <article class="guide-item" data-guide-key="arrivee">
+              <button type="button" class="guide-trigger" aria-expanded="false"><span><i class="fa-solid fa-door-open"></i> Les 72 premières heures</span><i class="fa-solid fa-plus"></i></button>
+              <div class="guide-answer">
+                <p>Une fois arrivé, votre priorité est de sécuriser votre installation et de confirmer les premières formalités demandées par votre établissement.</p>
+                <div class="guide-columns"><div><strong>Dans l'ordre</strong><ul><li>Rejoindre le logement prévu et garder l'adresse disponible.</li><li>Informer votre référent de votre arrivée si cela fait partie du dispositif.</li><li>Suivre les indications de l'établissement pour les formalités locales.</li><li>Vérifier l'accès au campus et aux services essentiels.</li></ul></div><div><strong>À ne pas faire</strong><ul><li>Ne remettez pas vos documents originaux à une personne non identifiée.</li><li>Ne négligez pas une formalité dont l'établissement vous rappelle l'échéance.</li><li>Ne laissez pas vos contacts d'urgence uniquement sur WhatsApp : gardez-les aussi hors ligne.</li></ul></div></div>
+              </div>
+            </article>
+          </div>
+          <div id="guideEmpty" class="guide-empty" hidden><i class="fa-solid fa-magnifying-glass"></i><strong>Aucun repère trouvé.</strong><span>Essayez « visa », « logement », « budget » ou « transport ».</span></div>
+          <div class="guide-sources">
+            <div><small>SOURCES UTILES</small><h3>Vérifiez toujours la dernière information.</h3><p>Le guide HEVAE sert à vous préparer. Pour une règle officielle ou une échéance, consultez la source indiquée par HEVAE ou l'autorité compétente.</p></div>
+            <a class="guide-source-card" href="https://education-in-russia.com" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns"></i><span><strong>Education in Russia</strong><small>Portail officiel de sélection des candidats étrangers</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <a class="guide-source-card" href="https://rusembmali.mid.ru/" target="_blank" rel="noopener"><i class="fa-solid fa-landmark"></i><span><strong>Ambassade de Russie au Mali</strong><small>Consultez les informations et contacts publiés par la mission diplomatique.</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </section>
+
+        <section id="view-support" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">SUPPORT</span><h2>Une demande, un suivi, un historique.</h2><p>Créez une demande de support et retrouvez vos échanges avec HEVAE au même endroit.</p></div>
+          <div class="support-hero"><div><small>RÉPONSE RAPIDE</small><h3>Besoin d'une réponse maintenant ?</h3><p>Pour un blocage urgent ou une question qui doit être traitée rapidement, WhatsApp reste disponible.</p><a class="btn app-btn-primary" href="https://wa.me/22368818082" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Ouvrir WhatsApp</a></div><i class="fa-brands fa-whatsapp support-big"></i></div>
+          <div class="support-layout">
+            <article class="panel support-new-ticket">
+              <div class="panel-head"><div><small>NOUVELLE DEMANDE</small><h3>Contacter le support</h3></div></div>
+              <form id="supportCreateForm" class="support-form">
+                <label>Catégorie<select id="ticketCategory"><option value="dossier">Dossier</option><option value="document">Documents</option><option value="visa">Visa</option><option value="travel">Voyage</option><option value="account">Compte</option><option value="other">Autre</option></select></label>
+                <label>Priorité<select id="ticketPriority"><option value="normal">Normale</option><option value="urgent">Urgente</option></select></label>
+                <label class="full">Objet<input id="ticketSubject" type="text" maxlength="140" placeholder="Ex. Mon document a été refusé" required></label>
+                <label class="full">Votre message<textarea id="ticketMessage" rows="6" maxlength="4000" placeholder="Expliquez simplement ce qui vous bloque…" required></textarea></label>
+                <div class="support-form-footer"><span>Ne partagez pas votre mot de passe.</span><button class="btn app-btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Envoyer la demande</button></div>
+                <div id="supportCreateStatus" class="profile-edit-status" hidden></div>
+              </form>
+            </article>
+            <article class="panel support-tickets-panel">
+              <div class="panel-head"><div><small>MES DEMANDES</small><h3>Historique du support</h3></div></div>
+              <div class="support-ticket-browser">
+                <div class="ticket-list-column"><div id="ticketsList" class="ticket-list"></div><div id="ticketsEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-comments"></i><p>Vous n’avez encore créé aucune demande.</p></div><div id="ticketsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Le support avancé n’est pas disponible.</strong><p>La messagerie WhatsApp reste accessible.</p></div></div></div>
+                <div class="ticket-thread-column">
+                  <div class="ticket-thread-head"><div><small>ÉCHANGE</small><h3 id="supportTicketSubject">Sélectionnez une demande</h3><p id="supportTicketMeta">—</p></div></div>
+                  <div id="ticketThreadLoading" class="loading-inline" hidden><i class="fa-solid fa-circle-notch fa-spin"></i> Chargement…</div>
+                  <div id="ticketThread" class="ticket-thread"></div>
+                  <div id="ticketThreadEmpty" class="empty-state compact-empty"><i class="fa-regular fa-message"></i><p>Les messages de la demande sélectionnée apparaîtront ici.</p></div>
+                  <form id="ticketReplyForm" class="ticket-reply-form"><label for="ticketReply" class="sr-only">Répondre</label><textarea id="ticketReply" rows="3" maxlength="4000" placeholder="Répondre à HEVAE…"></textarea><div><span id="ticketReplyStatus"></span><button class="btn app-btn-primary" type="submit"><i class="fa-solid fa-reply"></i> Répondre</button></div></form>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="support-grid"><a class="support-card" href="tel:+22368818082"><span><i class="fa-solid fa-phone"></i></span><div><small>TÉLÉPHONE</small><strong>+223 68 81 80 82</strong><p>Pour un échange direct.</p></div><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="support-card" href="mailto:hevae4191@gmail.com"><span><i class="fa-regular fa-envelope"></i></span><div><small>EMAIL</small><strong>hevae4191@gmail.com</strong><p>Pour les demandes détaillées.</p></div><i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="support-card" href="https://hevamaliprocedure.netlify.app/#contact"><span><i class="fa-solid fa-location-dot"></i></span><div><small>BUREAU</small><strong>Faladié, Bamako</strong><p>Près de la gendarmerie et de la Tour d'Afrique.</p></div><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        </section>
+
+        <section id="view-profile" class="app-view">
+          <div class="view-header"><span class="view-eyebrow">MON PROFIL</span><h2>Vos informations de compte.</h2><p>Vérifiez les informations utilisées pour votre espace étudiant.</p></div>
+          <div class="profile-layout"><article class="panel profile-main"><div class="profile-hero"><div class="profile-avatar-wrap"><span class="profile-avatar" id="profileAvatar">É</span><div class="profile-avatar-actions"><label class="btn avatar-action-btn" for="avatarInput"><i class="fa-solid fa-camera"></i> Changer la photo</label><input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="removeAvatarBtn" class="text-btn avatar-remove-btn" type="button">Retirer</button></div><div id="avatarStatus" class="profile-avatar-status" hidden></div></div><div><h3 id="profileName">Étudiant</h3><p id="profileEmail">—</p></div></div><div class="profile-list"><div><span>Filière choisie</span><strong id="profileFiliere">—</strong></div><div><span>Destination</span><strong id="profileDestination">—</strong></div><div><span>Conseiller</span><strong id="profileConseiller">—</strong></div><div><span>Inscription</span><strong id="profileCreatedAt">—</strong></div></div><div class="profile-edit-card" id="profileEditCard"><div><small>PERSONNALISATION</small><h4>Votre projet d’études</h4><p>Choisissez ou mettez à jour votre filière. Elle sera visible dans votre profil et servira de repère pour votre accompagnement.</p></div><div class="profile-edit-row"><label for="profileFiliereInput" class="sr-only">Filière d’études</label><select id="profileFiliereInput">
+                  <option value="">Sélectionner une filière</option>
+                  <option>Médecine générale</option><option>Médecine dentaire / Odontologie</option><option>Pharmacie</option>
+                  <option>Informatique</option><option>Ingénierie / Génie civil</option><option>Génie électrique / Électronique</option>
+                  <option>Architecture</option><option>Économie / Gestion</option><option>Finance / Comptabilité</option>
+                  <option>Droit</option><option>Relations internationales</option><option>Sciences politiques</option>
+                  <option>Sciences / Mathématiques</option><option>Agronomie / Agroalimentaire</option><option>Transport / Logistique</option>
+                  <option>Tourisme / Hôtellerie</option><option>Langues / Linguistique</option><option>Éducation / Pédagogie</option>
+                  <option>Autre</option>
+                </select><button class="btn text-save-btn" id="saveProfileFiliere" type="button"><i class="fa-solid fa-check"></i> Enregistrer</button></div><div class="profile-edit-status" id="profileEditStatus" hidden></div></div><a class="profile-action" href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><strong>Demander une modification</strong><small>Écrivez à HEVAE si une information doit être corrigée.</small></span><i class="fa-solid fa-chevron-right"></i></a></article><aside class="panel security-card"><small>SÉCURITÉ</small><h3>Gardez votre accès personnel.</h3><p>Ne partagez jamais votre mot de passe ni les liens temporaires de consultation de vos documents.</p><div class="security-badge"><i class="fa-solid fa-shield-halved"></i> Session authentifiée</div><button class="btn logout-btn" id="logoutBtn" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter</button></aside></div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="mobile-bottom-nav" aria-label="Navigation mobile">
+      <button class="nav-btn is-active" data-view="dashboard" type="button"><i class="fa-solid fa-grid-2"></i><span>Accueil</span></button>
+      <button class="nav-btn" data-view="dossier" type="button"><i class="fa-regular fa-folder-open"></i><span>Dossier</span></button>
+      <button class="nav-btn" data-view="documents" type="button"><i class="fa-regular fa-file-lines"></i><span>Documents</span></button>
+      <button class="nav-btn" data-view="support" type="button"><i class="fa-regular fa-comments"></i><span>Support</span></button>
+      <button class="nav-btn" data-view="profile" type="button"><i class="fa-regular fa-user"></i><span>Profil</span></button>
+    </nav>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js?v=7.0.0"></script>
+  <script src="app.js?v=7.0.0"></script>
+</body>
+</html>
