@@ -1,7 +1,7 @@
 {
   "name": "hevae-ml",
   "private": true,
-  "version": "7.4.5",
+  "version": "7.4.6",
   "description": "HEVAE ML — site public, espace étudiant et back-office conseiller",
   "type": "module",
   "scripts": {

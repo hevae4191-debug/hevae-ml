@@ -951,3 +951,34 @@ section[id]{scroll-margin-top:108px}
   #partenaire .partner-points{align-items:flex-start}
   #partenaire .partner-points span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+
+
+/* V7.4.6 — partner section narrow-mobile correction
+   V7.2 sets white-space: nowrap on all heading <em> accents.
+   At 372px this can force the Heva Billets line beyond the content box.
+   Restore natural wrapping only inside the partner section on narrow screens. */
+@media (max-width:390px){
+  #partenaire .partner-copy h2,
+  #partenaire .partner-copy h2 em{
+    max-width:100%;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+  }
+  #partenaire .partner-copy p{
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  #partenaire .partner-points{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:7px;
+  }
+  #partenaire .partner-points span{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    justify-content:flex-start;
+    box-sizing:border-box;
+    border-radius:14px;
+  }
+}
