@@ -1,0 +1,1156 @@
+--- a/index.html	2026-10-02 23:38:45.845529956 +0000
++++ b/index.html	2026-10-02 23:44:00.441299579 +0000
+@@ -3,28 +3,26 @@
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <meta name="theme-color" content="#082b5c">
+-  <meta name="description" content="HEVAE ML est une agence de voyage et d’accompagnement étudiant au Mali, filiale de MMD FARAFINNA YIRIWA. Études en Russie, tourisme, voyage, suivi de dossier et accompagnement structuré.">
++  <meta name="theme-color" content="#071f45">
++  <meta name="description" content="HEVAE ML est une agence de voyage et d’accompagnement étudiant au Mali, filiale de MMD FARAFINNA YIRIWA. Études en Russie, tourisme, voyage et suivi de projet.">
+   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+-  <title>HEVAE ML — Études en Russie, tourisme &amp; voyage au Mali</title>
++  <title>HEVAE ML — Étudier, voyager et préparer votre projet depuis le Mali</title>
+   <link rel="canonical" href="https://hevamaliprocedure.netlify.app/">
+   <meta property="og:type" content="website">
+   <meta property="og:site_name" content="HEVAE ML">
+-  <meta property="og:title" content="HEVAE ML — Études en Russie, tourisme &amp; voyage au Mali">
+-  <meta property="og:description" content="HEVAE ML accompagne les projets d’études en Russie et les projets de tourisme &amp; voyage. HEVAE ML est l’une des filiales de MMD FARAFINNA YIRIWA.">
++  <meta property="og:title" content="HEVAE ML — Étudier, voyager et préparer votre projet depuis le Mali">
++  <meta property="og:description" content="HEVAE ML accompagne les projets d’études en Russie, de tourisme et de voyage. Une filiale de MMD FARAFINNA YIRIWA.">
+   <meta property="og:url" content="https://hevamaliprocedure.netlify.app/">
+   <meta property="og:image" content="https://hevamaliprocedure.netlify.app/Image/logo.JPG">
+   <meta name="twitter:card" content="summary_large_image">
+   <link rel="icon" href="Image/logo.JPG">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+-  <link rel="preconnect" href="https://vdfqqzzfgqazajumccdu.supabase.co">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
++  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+   <script>document.documentElement.classList.add('js-enabled');</script>
+-  <link rel="stylesheet" href="styles.css?v=7.1.0">
+-  <link rel="stylesheet" href="public-v71.css?v=7.1.0">
+-  <link rel="stylesheet" href="public-v72.css?v=7.2.0">
++  <link rel="stylesheet" href="styles.css?v=7.3.0">
++  <link rel="stylesheet" href="public-v73.css?v=7.3.0">
+   <script type="application/ld+json">
+   {
+     "@context":"https://schema.org",
+@@ -36,16 +34,9 @@
+         "url":"https://mmd-farafinna.com/",
+         "legalName":"MMD FARAFINNA YIRIWA",
+         "logo":"https://hevamaliprocedure.netlify.app/Image/MMD.png",
+-        "description":"Entreprise individuelle malienne spécialisée dans la digitalisation, l'agro-business, le tracking et le commerce général.",
+-        "telephone":"+22390523478",
+-        "email":"contact@mmd-farafinna.com",
+-        "address":{
+-          "@type":"PostalAddress",
+-          "addressLocality":"Faladié, Bamako",
+-          "addressCountry":"ML"
+-        },
+-        "taxID":"031008067F",
++        "description":"Entreprise malienne dont HEVAE ML est l'une des filiales.",
+         "identifier":"MA.SIK.2025.1.459",
++        "taxID":"031008067F",
+         "sameAs":["https://mmd-farafinna.com/"]
+       },
+       {
+@@ -55,17 +46,12 @@
+         "alternateName":["HEVAE","Hevae Mali"],
+         "url":"https://hevamaliprocedure.netlify.app/",
+         "logo":"https://hevamaliprocedure.netlify.app/Image/logo.JPG",
+-        "description":"HEVAE ML est une agence de voyage et d'accompagnement étudiant au Mali, spécialisée dans l'accompagnement des projets d'études en Russie et proposant également des services liés au tourisme et au voyage.",
++        "description":"Agence de voyage et d'accompagnement étudiant au Mali, spécialisée dans les projets d'études en Russie, le tourisme et le voyage.",
+         "telephone":"+22368818082",
+         "email":"hevae4191@gmail.com",
+         "areaServed":["ML","RU"],
+         "parentOrganization":{"@id":"https://mmd-farafinna.com/#organization"},
+-        "sameAs":[
+-          "https://mmd-farafinna.com/",
+-          "https://heva-billets.com",
+-          "https://www.facebook.com/share/1Aoi2EZNyU/?mibextid=wwXIfr",
+-          "https://www.instagram.com/hevae__community?stkn=MW1wdmxoN2tiZ2o1ag=="
+-        ]
++        "sameAs":["https://mmd-farafinna.com/","https://heva-billets.com","https://www.facebook.com/share/1Aoi2EZNyU/?mibextid=wwXIfr","https://www.instagram.com/hevae__community?stkn=MW1wdmxoN2tiZ2o1ag=="]
+       },
+       {
+         "@type":"WebSite",
+@@ -79,512 +65,287 @@
+   }
+   </script>
+ </head>
+-<body>
++<body class="v73-page">
+   <div class="scroll-progress" id="scrollProgress"></div>
+ 
+-  <div class="topbar">
+-    <div class="container topbar-inner">
++  <div class="v73-topbar">
++    <div class="container v73-topbar-inner">
+       <span><i class="fa-solid fa-sparkles"></i> Campagne 2026–2027 ouverte</span>
+-      <div class="topbar-links">
++      <div class="v73-topbar-links">
+         <a href="tel:+22368818082"><i class="fa-solid fa-phone"></i> +223 68 81 80 82</a>
+         <a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i> hevae4191@gmail.com</a>
+       </div>
+     </div>
+   </div>
+ 
+-  <header class="site-header" id="siteHeader">
+-    <div class="container nav-wrap">
+-      <a class="brand" href="#accueil" aria-label="HEVAE ML - Accueil">
+-        <img loading="eager" decoding="async" width="1227" height="864" src="Image/logo.JPG" class="brand-logo" alt="Logo HEVAE ML">
+-        <span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span>
++  <header class="v73-header" id="siteHeader">
++    <div class="container v73-nav">
++      <a class="v73-brand" href="#accueil" aria-label="HEVAE ML, accueil">
++        <img src="Image/logo.JPG" width="1227" height="864" alt="Logo HEVAE ML" class="v73-brand-logo" loading="eager" decoding="async">
++        <span><strong>HEVAE ML</strong><small>Travel · Education · Experience</small></span>
+       </a>
+-
+-      <nav class="desktop-nav" aria-label="Navigation principale">
++      <nav class="desktop-nav v73-nav-links" aria-label="Navigation principale">
+         <a href="#parcours">Parcours</a>
+         <a href="#services">Services</a>
+-        <a href="#a-propos">À propos</a>
+         <a href="#tourisme">Tourisme</a>
+         <a href="#destinations">Destinations</a>
+-        <a href="#espace">Espace Étudiant</a>
+-        <a href="#partenaire">Heva Billets</a>
+-        <a href="#equipe">Équipe</a>
+-        <a href="#temoignages">Témoignages</a>
+-        <a href="#mmd">Notre structure</a>
++        <a href="#mmd">MMD</a>
++        <a href="#contact">Contact</a>
+       </nav>
+-
+-      <div class="nav-actions">
+-        <a class="btn btn-light desktop-only" href="app.html"><i class="fa-regular fa-user"></i> Espace Étudiant</a>
+-        <a class="btn btn-primary desktop-only" href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a>
+-        <button type="button" class="menu-btn" id="menuBtn" aria-controls="mobilePanel" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
++      <div class="v73-nav-actions">
++        <a class="btn btn-light desktop-only" href="app.html"><i class="fa-regular fa-user"></i> Espace</a>
++        <a class="btn btn-primary desktop-only" href="#contact">Démarrer <i class="fa-solid fa-arrow-right"></i></a>
++        <button type="button" class="menu-btn v73-menu" id="menuBtn" aria-controls="mobilePanel" aria-expanded="false" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button>
+       </div>
+     </div>
+-    <div class="mobile-panel" id="mobilePanel">
++    <div class="mobile-panel v73-mobile-panel" id="mobilePanel">
+       <a href="#parcours">Parcours</a>
+       <a href="#services">Services</a>
+-      <a href="#a-propos">À propos</a>
+       <a href="#tourisme">Tourisme</a>
+       <a href="#destinations">Destinations</a>
+-      <a href="#espace">Espace Étudiant</a>
+-      <a href="#partenaire">Heva Billets</a>
+       <a href="#mmd">Notre structure</a>
+-      <a class="btn btn-primary" href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a>
++      <a href="#equipe">Équipe</a>
++      <a href="#temoignages">Témoignages</a>
++      <a href="#faq">FAQ</a>
++      <a class="btn btn-primary" href="#contact">Démarrer mon projet <i class="fa-solid fa-arrow-right"></i></a>
+       <a class="btn btn-light" href="app.html"><i class="fa-regular fa-user"></i> Ouvrir l'Espace Étudiant</a>
+     </div>
+   </header>
+ 
+   <main id="accueil">
+-    <section class="hero-section">
+-      <div class="hero-photo-bg" aria-hidden="true"><img class="site-photo" width="1600" height="900" data-fallback="https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&w=1600&q=82" src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" alt="" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+-      <div class="hero-glow hero-glow-a"></div>
+-      <div class="hero-glow hero-glow-b"></div>
+-      <div class="hero-grid container">
+-        <div class="hero-content reveal">
+-          <div class="hero-mode-switch" role="tablist" aria-label="Choisir votre projet">
++    <section class="v73-hero hero-section">
++      <div class="v73-hero-noise" aria-hidden="true"></div>
++      <div class="container v73-hero-grid">
++        <div class="v73-hero-copy reveal">
++          <div class="hero-mode-switch v73-switch" role="tablist" aria-label="Choisir votre projet">
+             <button class="hero-mode active" type="button" role="tab" aria-selected="true" data-mode="study"><i class="fa-solid fa-graduation-cap"></i> Études en Russie</button>
+             <button class="hero-mode" type="button" role="tab" aria-selected="false" data-mode="tourism"><i class="fa-solid fa-earth-africa"></i> Tourisme &amp; voyage</button>
+           </div>
+-          <span class="eyebrow" id="heroEyebrow"><span class="status-dot"></span> Mali → Russie · accompagnement structuré</span>
+-          <h1 id="heroTitle">Votre projet d'études.<br><em>Un parcours</em> géré de bout en bout.</h1>
+-          <p class="hero-lead" id="heroLead">HEVAE ML transforme une démarche complexe en un parcours lisible : orientation, dossier, admission, visa, départ et suivi étudiant.</p>
+-          <div class="hero-actions">
++          <div class="v73-live-pill"><span></span> Accompagnement depuis le Mali</div>
++          <p class="v73-kicker" id="heroEyebrow">MALI → RUSSIE · PARCOURS STRUCTURÉ</p>
++          <h1 id="heroTitle">Votre projet d'études.<br><span>Une route claire.</span></h1>
++          <p id="heroLead" class="v73-hero-lead">De l’orientation à l’installation, HEVAE transforme une démarche complexe en un parcours lisible, suivi et humain.</p>
++          <div class="hero-actions v73-hero-actions">
+             <a class="btn btn-primary btn-lg" id="heroPrimaryCta" href="#contact">Construire mon dossier <i class="fa-solid fa-arrow-right"></i></a>
+-            <a class="btn btn-outline btn-lg" id="heroSecondaryCta" href="#parcours"><i class="fa-regular fa-circle-play"></i> Voir comment ça marche</a>
++            <a class="btn btn-white btn-lg" id="heroSecondaryCta" href="#parcours"><i class="fa-regular fa-circle-play"></i> Voir le parcours</a>
+           </div>
+-          <div class="hero-meta" id="heroMeta">
+-            <span><i class="fa-solid fa-check"></i> Un interlocuteur</span>
+-            <span><i class="fa-solid fa-check"></i> Une feuille de route</span>
+-            <span><i class="fa-solid fa-check"></i> Un espace de suivi</span>
++          <div class="hero-meta v73-hero-meta" id="heroMeta">
++            <span><i class="fa-solid fa-circle-check"></i> 9 étapes persistées</span>
++            <span><i class="fa-solid fa-circle-check"></i> Espace étudiant</span>
++            <span><i class="fa-solid fa-circle-check"></i> Suivi documentaire</span>
+           </div>
+-          <div class="hero-scroll-cue"><span>Découvrir l’expérience</span><i class="fa-solid fa-arrow-down"></i></div>
+         </div>
+ 
+-        <div class="portal-preview reveal delay-1" aria-label="Aperçu de l'Espace Étudiant">
+-          <div class="portal-window">
+-            <div class="portal-top">
+-              <div class="portal-brand"><img loading="lazy" decoding="async" src="Image/logo.JPG" alt=""><span>HEVAE <b>PORTAIL</b></span></div>
+-              <span class="online-dot"><i class="fa-solid fa-circle"></i> connecté</span>
+-            </div>
+-            <div class="portal-body">
+-              <div class="portal-welcome">
+-                <div><small>ESPACE ÉTUDIANT</small><h3>Bonjour, Aïssata 👋</h3><p>Voici ce qui se passe sur votre dossier.</p></div>
+-                <span class="mini-avatar">AD</span>
+-              </div>
+-              <div class="portal-status-card">
+-                <div class="status-card-head"><span>Votre parcours</span><b>Étape en cours</b></div>
+-                <div class="progress"><span style="width:58%"></span></div>
+-                <div class="status-tags"><span><i class="fa-solid fa-location-dot"></i> Krasnodar</span><span><i class="fa-solid fa-graduation-cap"></i> Médecine</span></div>
+-              </div>
+-              <div class="portal-grid">
+-                <div class="portal-panel">
+-                  <div class="panel-title">Prochaine action <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+-                  <strong>Voir votre prochaine action</strong><small>Depuis votre espace étudiant</small>
+-                </div>
+-                <div class="portal-panel">
+-                  <div class="panel-title">Documents <span class="count-badge">Exemple</span></div>
+-                  <div class="doc-mini-list"><span><i class="fa-solid fa-circle-check"></i> Passeport</span><span><i class="fa-solid fa-circle-check"></i> Diplômes</span><span><i class="fa-regular fa-circle"></i> Pièce à fournir</span></div>
+-                </div>
+-              </div>
+-              <div class="timeline-mini">
+-                <span class="done"><i class="fa-solid fa-check"></i></span><span class="line done"></span>
+-                <span class="done"><i class="fa-solid fa-check"></i></span><span class="line done"></span>
+-                <span class="active"><i class="fa-solid fa-hourglass-half"></i></span><span class="line"></span>
+-                <span><i class="fa-regular fa-circle"></i></span><span class="line"></span>
+-                <span><i class="fa-regular fa-circle"></i></span>
+-              </div>
+-              <div class="timeline-labels"><span>Orientation</span><span>Admission</span><span class="current">Visa</span><span>Voyage</span><span>Arrivée</span></div>
+-            </div>
++        <div class="v73-start-card reveal delay-1" aria-label="Démarrer un projet">
++          <div class="v73-start-head">
++            <div><span>HEVAE START</span><strong>Votre projet, en quelques choix.</strong></div>
++            <span class="v73-mini-live"><i class="fa-solid fa-bolt"></i> Rapide</span>
+           </div>
+-          <div class="floating-chip chip-one"><i class="fa-solid fa-shield-heart"></i> Dossier sécurisé</div>
+-          <div class="floating-chip chip-two"><i class="fa-regular fa-bell"></i> Suivi de votre dossier</div>
++          <form id="heroStartForm" class="v73-start-form">
++            <label>Je veux <select id="heroType"><option value="study">Étudier en Russie</option><option value="tourism">Voyager / faire du tourisme</option></select></label>
++            <label id="heroLevelWrap">Mon niveau <select id="heroLevel"><option value="">Choisir</option><option>Baccalauréat</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Autre</option></select></label>
++            <label id="heroFieldWrap">Ma filière <select id="heroField"><option value="">Choisir</option><option>Médecine</option><option>Pharmacie</option><option>Informatique</option><option>Ingénierie</option><option>Architecture</option><option>Économie / Gestion</option><option>Autre</option></select></label>
++            <label id="heroDestinationWrap">Ville souhaitée <select id="heroDestination"><option value="">Je ne sais pas encore</option><option>Moscou</option><option>Saint-Pétersbourg</option><option>Krasnodar</option><option>Sotchi</option><option>Autre</option></select></label>
++            <label id="heroTourismWrap" hidden>Type de voyage <select id="heroTourism"><option value="">Choisir</option><option>Découverte / visite</option><option>Séjour sur mesure</option><option>Voyage en groupe</option><option>Transport / mobilité</option><option>Autre</option></select></label>
++            <button type="submit" class="btn btn-dark full">Commencer avec ces informations <i class="fa-solid fa-arrow-right"></i></button>
++          </form>
++          <div class="v73-start-foot"><span><i class="fa-solid fa-shield-heart"></i> Premier échange humain</span><span><i class="fa-solid fa-clock"></i> 2 min</span></div>
+         </div>
+       </div>
++      <div class="v73-hero-orbit orbit-a" aria-hidden="true"></div>
++      <div class="v73-hero-orbit orbit-b" aria-hidden="true"></div>
+     </section>
+ 
+-    <section class="quick-actions" aria-label="Accès rapide">
+-      <div class="container quick-actions-grid">
+-        <a class="quick-action reveal" href="#parcours"><span class="quick-action-icon"><i class="fa-solid fa-route"></i></span><span><strong>Voir le parcours</strong><small>Les 9 étapes, en un coup d'œil</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
+-        <a class="quick-action reveal delay-1" href="#tourisme"><span class="quick-action-icon"><i class="fa-solid fa-earth-africa"></i></span><span><strong>Préparer un voyage</strong><small>Tourisme, séjour et mobilité</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
+-        <a class="quick-action reveal delay-2" href="app.html"><span class="quick-action-icon"><i class="fa-regular fa-user"></i></span><span><strong>Ouvrir mon espace</strong><small>Suivre un dossier ou un ticket</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
++    <section class="v73-trustbar" aria-label="Ce que propose HEVAE">
++      <div class="container v73-trust-grid">
++        <div><strong>9 étapes</strong><span>du projet étudiant à l’installation</span></div>
++        <div><strong>Espace personnel</strong><span>documents, notifications et progression</span></div>
++        <div><strong>Support direct</strong><span>un canal clair pour vos questions</span></div>
++        <div><strong>Mobilité</strong><span>tourisme, voyage et relais billetterie</span></div>
+       </div>
+     </section>
+ 
+-    <section class="trust-strip">
+-      <div class="container trust-grid">
+-        <div><strong>Depuis 2022</strong><span>Accompagnement au départ de Bamako</span></div>
+-        <div><strong>9 étapes</strong><span>De l’orientation à l’installation</span></div>
+-        <div><strong>1 espace</strong><span>Pour suivre votre dossier en ligne</span></div>
+-        <div><strong>1 réseau</strong><span>HEVAE + Heva Billets</span></div>
++    <section class="v73-quickline" aria-label="Accès rapides">
++      <div class="container v73-quick-grid">
++        <a class="v73-quick" href="#parcours"><span>01</span><div><strong>Comprendre le parcours</strong><small>Voir les 9 étapes</small></div><i class="fa-solid fa-arrow-right"></i></a>
++        <a class="v73-quick" href="#tourisme"><span>02</span><div><strong>Préparer un voyage</strong><small>Découvrir l'offre tourisme</small></div><i class="fa-solid fa-arrow-right"></i></a>
++        <a class="v73-quick" href="app.html"><span>03</span><div><strong>Ouvrir mon espace</strong><small>Suivre mon dossier</small></div><i class="fa-solid fa-arrow-right"></i></a>
+       </div>
+     </section>
+ 
+-    <section class="platform-bar" aria-label="Les briques du parcours HEVAE">
+-      <div class="container platform-bar-grid">
+-        <div class="platform-bar-intro"><span class="eyebrow">UNE EXPÉRIENCE PLUS SIMPLE</span><strong>Tout le parcours, sans multiplier les échanges.</strong></div>
+-        <div class="platform-pill"><i class="fa-solid fa-route"></i><span><strong>Parcours structuré</strong><small>Une étape à la fois</small></span></div>
+-        <div class="platform-pill"><i class="fa-solid fa-folder-closed"></i><span><strong>Documents centralisés</strong><small>Dans votre espace étudiant</small></span></div>
+-        <div class="platform-pill"><i class="fa-solid fa-ticket"></i><span><strong>Voyage connecté</strong><small>Avec Heva Billets</small></span></div>
+-      </div>
+-    </section>
+-
+-    <section class="section section-white entity-section" id="a-propos" aria-labelledby="a-propos-title">
+-      <div class="container entity-grid">
+-        <div class="entity-copy reveal">
+-          <span class="eyebrow">HEVAE ML EN BREF</span>
+-          <h2 id="a-propos-title">Une agence de voyage et d’accompagnement étudiant <em>au départ du Mali.</em></h2>
+-          <p>HEVAE ML accompagne les étudiants dans leurs projets d’études en Russie et accueille aussi les projets de tourisme, de séjour et de voyage. L’expérience est organisée autour d’un parcours clair, d’un contact direct et d’un espace de suivi en ligne.</p>
+-          <p><strong>HEVAE ML est l’une des filiales de MMD FARAFINNA YIRIWA</strong>, entreprise individuelle malienne. HEVAE conserve son identité et son activité propres tout en s’inscrivant dans la structure MMD.</p>
+-          <div class="entity-tags" aria-label="Identité HEVAE ML">
+-            <span><i class="fa-solid fa-graduation-cap"></i> Études en Russie</span>
+-            <span><i class="fa-solid fa-earth-africa"></i> Tourisme &amp; voyage</span>
+-            <span><i class="fa-solid fa-location-dot"></i> Bamako, Mali</span>
+-          </div>
+-        </div>
+-        <div class="entity-facts reveal delay-1">
+-          <div class="entity-fact"><small>STRUCTURE</small><strong>HEVAE ML</strong><span>Une des filiales de MMD FARAFINNA YIRIWA</span></div>
+-          <div class="entity-fact"><small>ACTIVITÉS</small><strong>Travel &amp; Education</strong><span>Accompagnement étudiant, tourisme et mobilité</span></div>
+-          <div class="entity-fact"><small>PARCOURS</small><strong>9 étapes</strong><span>Orientation → installation</span></div>
+-          <div class="entity-fact"><small>EN LIGNE</small><strong>Plateforme HEVAE</strong><span>Site public + espace étudiant + espace conseiller</span></div>
++    <section class="v73-section" id="parcours">
++      <div class="container">
++        <div class="v73-section-head reveal">
++          <div><p class="v73-kicker">LE CŒUR D’HEVAE</p><h2>Pas une procédure.<br><span>Un parcours qui avance.</span></h2></div>
++          <p>Chaque étape a un objectif, une action suivante et un historique. Le parcours est pensé pour rester compréhensible du premier échange jusqu’aux premiers repères en Russie.</p>
++        </div>
++        <div class="v73-journey-shell">
++          <div class="v73-journey-list">
++            <button class="v73-journey-row is-active" type="button" data-step="1"><span>01</span><div><strong>Orientation</strong><small>Clarifier le projet</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="2"><span>02</span><div><strong>Choix de filière</strong><small>Structurer l’objectif</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="3"><span>03</span><div><strong>Préparation du dossier</strong><small>Organiser les pièces</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="4"><span>04</span><div><strong>Admission</strong><small>Suivre la candidature</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="5"><span>05</span><div><strong>Visa &amp; formalités</strong><small>Préparer les démarches</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="6"><span>06</span><div><strong>Préparation du voyage</strong><small>Organiser le départ</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="7"><span>07</span><div><strong>Départ</strong><small>Partir avec repères</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="8"><span>08</span><div><strong>Arrivée en Russie</strong><small>Sécuriser les premières heures</small></div><i class="fa-solid fa-arrow-right"></i></button>
++            <button class="v73-journey-row" type="button" data-step="9"><span>09</span><div><strong>Installation</strong><small>Finaliser les premiers repères</small></div><i class="fa-solid fa-arrow-right"></i></button>
++          </div>
++          <article class="v73-journey-detail reveal delay-1">
++            <div class="v73-detail-top"><span class="v73-step-label">ÉTAPE 01</span><span class="v73-step-state"><i></i> Repère essentiel</span></div>
++            <div class="v73-detail-icon"><i class="fa-solid fa-compass"></i></div>
++            <h3 id="journeyV73Title">Orientation</h3>
++            <p id="journeyV73Text">Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.</p>
++            <div class="v73-detail-list" id="journeyV73List">
++              <div><i class="fa-solid fa-check"></i><span>Un premier diagnostic du projet</span></div>
++              <div><i class="fa-solid fa-check"></i><span>Les informations utiles à réunir</span></div>
++              <div><i class="fa-solid fa-check"></i><span>Une prochaine action claire</span></div>
++            </div>
++            <a class="v73-detail-link" href="#contact">Parler à HEVAE <i class="fa-solid fa-arrow-right"></i></a>
++          </article>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-light" id="parcours">
++    <section class="v73-section v73-section-soft" id="services">
+       <div class="container">
+-        <div class="section-head reveal">
+-          <span class="eyebrow">LE PARCOURS HEVAE</span>
+-          <h2>Plus qu'une procédure.<br><em>Un véritable parcours.</em></h2>
+-          <p>Chaque étape a son objectif, ses documents et sa prochaine action. Vous savez où vous en êtes sans avoir à relancer plusieurs personnes.</p>
+-        </div>
+-
+-        <div class="journey-grid journey-interactive">
+-          <article class="journey-card journey-feature reveal" data-step="1" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Orientation"><div class="journey-number">01</div><div class="journey-icon"><i class="fa-solid fa-compass"></i></div><h3>Orientation</h3><p>Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.</p><span>Diagnostic du projet</span></article>
+-          <article class="journey-card reveal delay-1" data-step="2" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Choix de filière"><div class="journey-number">02</div><div class="journey-icon"><i class="fa-solid fa-graduation-cap"></i></div><h3>Choix de filière</h3><p>Structurer le choix de filière et conserver cette information comme repère du dossier.</p><span>Projet · filière</span></article>
+-          <article class="journey-card reveal delay-2" data-step="3" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Préparation du dossier"><div class="journey-number">03</div><div class="journey-icon"><i class="fa-solid fa-folder-tree"></i></div><h3>Préparation du dossier</h3><p>Rassembler, organiser et suivre les pièces nécessaires à la candidature.</p><span>Pièces · préparation</span></article>
+-          <article class="journey-card reveal" data-step="4" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Admission"><div class="journey-number">04</div><div class="journey-icon"><i class="fa-solid fa-paper-plane"></i></div><h3>Admission</h3><p>Suivre la candidature et les éventuelles demandes complémentaires de l’établissement.</p><span>Candidature · réponse</span></article>
+-          <article class="journey-card reveal delay-1" data-step="5" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Visa et formalités"><div class="journey-number">05</div><div class="journey-icon"><i class="fa-solid fa-passport"></i></div><h3>Visa &amp; formalités</h3><p>Organiser les pièces et les démarches liées au visa selon les consignes applicables.</p><span>Formalités · contrôle</span></article>
+-          <article class="journey-card reveal delay-2" data-step="6" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Préparation du voyage"><div class="journey-number">06</div><div class="journey-icon"><i class="fa-solid fa-suitcase-rolling"></i></div><h3>Préparation du voyage</h3><p>Préparer le billet, les bagages, l’adresse d’arrivée et les contacts utiles.</p><span>Logistique · voyage</span></article>
+-          <article class="journey-card reveal" data-step="7" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Départ"><div class="journey-number">07</div><div class="journey-icon"><i class="fa-solid fa-plane-departure"></i></div><h3>Départ</h3><p>Partir avec les documents essentiels accessibles et une feuille de route claire.</p><span>Embarquement · départ</span></article>
+-          <article class="journey-card reveal delay-1" data-step="8" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Arrivée en Russie"><div class="journey-number">08</div><div class="journey-icon"><i class="fa-solid fa-location-dot"></i></div><h3>Arrivée en Russie</h3><p>Sécuriser les premières heures, rejoindre le logement et retrouver les bons repères.</p><span>Arrivée · premiers jours</span></article>
+-          <article class="journey-card reveal delay-2" data-step="9" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Installation"><div class="journey-number">09</div><div class="journey-icon"><i class="fa-solid fa-house-circle-check"></i></div><h3>Installation</h3><p>Finaliser l’installation et conserver un canal de suivi pour les dernières actions.</p><span>Installation · suivi</span></article>
+-        </div>
+-        <div class="journey-inspector reveal" id="journeyInspector" aria-live="polite">
+-          <div class="journey-inspector-kicker"><span id="journeyInspectorStep">01</span><span>ÉTAPE DU PARCOURS</span></div>
+-          <div><h3 id="journeyInspectorTitle">Orientation</h3><p id="journeyInspectorText">Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.</p></div>
+-          <span class="journey-inspector-tag" id="journeyInspectorTag">Diagnostic du projet</span>
++        <div class="v73-section-head reveal">
++          <div><p class="v73-kicker">SERVICES</p><h2>Tout ce qui rend le projet<br><span>plus simple à piloter.</span></h2></div>
++          <p>HEVAE ne se limite pas à une liste de formalités. Chaque service répond à un moment précis du parcours.</p>
++        </div>
++        <div class="v73-service-grid">
++          <article class="v73-service-card reveal"><span>01</span><div class="v73-service-icon"><i class="fa-solid fa-compass"></i></div><h3>Orientation</h3><p>Qualifier le projet et poser les bons repères dès le premier échange.</p><a href="#contact">Commencer <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-service-card reveal"><span>02</span><div class="v73-service-icon"><i class="fa-solid fa-folder-open"></i></div><h3>Dossier</h3><p>Organiser les pièces, suivre leur statut et visualiser ce qu'il reste à faire.</p><a href="#contact">Démarrer <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-service-card reveal"><span>03</span><div class="v73-service-icon"><i class="fa-solid fa-passport"></i></div><h3>Visa &amp; formalités</h3><p>Centraliser les repères liés aux démarches sans promettre une décision consulaire.</p><a href="#visa">Voir les repères <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-service-card reveal"><span>04</span><div class="v73-service-icon"><i class="fa-solid fa-plane-departure"></i></div><h3>Pré-départ</h3><p>Anticiper bagages, billet, arrivée et premiers contacts utiles.</p><a href="#partenaire">Préparer le voyage <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-service-card reveal"><span>05</span><div class="v73-service-icon"><i class="fa-solid fa-house"></i></div><h3>Installation</h3><p>Conserver des repères après l’arrivée et poursuivre le suivi du projet.</p><a href="#contact">Être accompagné <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-service-card v73-service-featured reveal"><span>06</span><div class="v73-service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><h3>Espace étudiant</h3><p>Votre tableau de bord personnel avec progression, documents, notifications et support.</p><a href="app.html">Ouvrir mon espace <i class="fa-solid fa-arrow-right"></i></a></article>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-dark" id="espace">
+-      <div class="container feature-split">
+-        <div class="feature-copy reveal">
+-          <span class="eyebrow eyebrow-dark">ESPACE ÉTUDIANT</span>
+-          <h2>Votre dossier ne devrait jamais être une boîte noire.</h2>
+-          <p>Le portail HEVAE donne à l'étudiant une vue claire sur son parcours et à l'équipe un cadre de suivi plus rigoureux.</p>
+-          <div class="feature-list">
+-            <div><span class="feature-icon"><i class="fa-solid fa-chart-line"></i></span><div><strong>Progression du dossier</strong><p>Voir l'étape actuelle et la prochaine action.</p></div></div>
+-            <div><span class="feature-icon"><i class="fa-solid fa-file-shield"></i></span><div><strong>Documents centralisés</strong><p>Déposer et consulter ses pièces depuis le même espace.</p></div></div>
+-            <div><span class="feature-icon"><i class="fa-regular fa-bell"></i></span><div><strong>Notifications</strong><p>Recevoir les mises à jour importantes sans perdre le fil.</p></div></div>
+-          </div>
+-          <a class="btn btn-white" href="app.html">Ouvrir mon espace <i class="fa-solid fa-arrow-right"></i></a>
+-        </div>
+-        <div class="dashboard-preview reveal delay-1">
+-          <div class="dashboard-sidebar">
+-            <div class="dash-logo"><img loading="lazy" decoding="async" src="Image/logo.JPG" alt="">HEVAE</div>
+-            <span class="active"><i class="fa-solid fa-grid-2"></i> Vue d'ensemble</span>
+-            <span><i class="fa-regular fa-folder"></i> Mon dossier</span>
+-            <span><i class="fa-regular fa-file-lines"></i> Documents</span>
+-            <span><i class="fa-solid fa-award"></i> Opportunités</span>
+-            <span><i class="fa-regular fa-circle-question"></i> Guide</span>
+-            <span><i class="fa-regular fa-comment"></i> Support</span>
+-            <div class="dash-side-bottom"><span><i class="fa-regular fa-user"></i> Mon profil</span><small>v5.0</small></div>
+-          </div>
+-          <div class="dashboard-content">
+-            <div class="dash-head"><div><small>VUE D'ENSEMBLE</small><h3>Bonjour, Aïssata</h3></div><span class="dash-notif"><i class="fa-regular fa-bell"></i></span></div>
+-            <div class="dash-progress"><div><span>Avancement de votre dossier</span><strong>Étape en cours</strong></div><div class="progress light"><span style="width:58%"></span></div><p><i class="fa-solid fa-bolt"></i> Votre prochaine action s’affichera dans votre espace.</p></div>
+-            <div class="dash-cards"><div><small>Destination</small><strong>Krasnodar</strong></div><div><small>Filière</small><strong>Médecine</strong></div><div><small>Conseiller</small><strong>HEVAE</strong></div></div>
+-            <div class="dash-block"><div class="dash-block-head"><strong>Votre parcours</strong><span>9 étapes · aperçu</span></div><div class="dash-timeline"><span class="done"></span><i></i><span class="done"></span><i></i><span class="current"></span><i></i><span></span><i></i><span></span></div><div class="dash-timeline-labels"><small>Orientation</small><small>Admission</small><small class="current">Visa</small><small>Voyage</small><small>Arrivée</small></div></div>
++    <section class="v73-product-section" id="espace">
++      <div class="container v73-product-grid">
++        <div class="v73-product-copy reveal">
++          <p class="v73-kicker v73-kicker-light">L’ESPACE ÉTUDIANT</p>
++          <h2>Votre dossier ne devrait jamais être <span>une boîte noire.</span></h2>
++          <p>Une interface personnelle pour comprendre votre progression, retrouver vos documents, recevoir les bonnes notifications et savoir quelle action vient ensuite.</p>
++          <div class="v73-product-features">
++            <div><i class="fa-solid fa-route"></i><div><strong>Parcours 9 étapes</strong><small>Une progression persistée et lisible</small></div></div>
++            <div><i class="fa-regular fa-file-lines"></i><div><strong>Coffre documentaire</strong><small>À fournir · vérification · validé · à corriger</small></div></div>
++            <div><i class="fa-regular fa-bell"></i><div><strong>Notifications</strong><small>Les changements importants au bon endroit</small></div></div>
++            <div><i class="fa-regular fa-comments"></i><div><strong>Support</strong><small>Un ticket sans quitter la plateforme</small></div></div>
++          </div>
++          <a class="btn btn-white btn-lg" href="app.html">Découvrir l’espace étudiant <i class="fa-solid fa-arrow-right"></i></a>
++        </div>
++        <div class="v73-browser reveal delay-1" aria-label="Aperçu de l'espace étudiant">
++          <div class="v73-browser-top"><div class="v73-dots"><span></span><span></span><span></span></div><small>app.hevae.ml / dashboard</small><i class="fa-solid fa-ellipsis"></i></div>
++          <div class="v73-browser-body">
++            <aside class="v73-app-side"><strong>HEVAE</strong><span class="active">Vue d’ensemble</span><span>Mon dossier</span><span>Documents</span><span>Checklist</span><span>Notifications</span><span>Support</span></aside>
++            <div class="v73-app-main">
++              <div class="v73-app-head"><div><small>ESPACE ÉTUDIANT</small><h3>Bonjour, Aïssata 👋</h3></div><span class="v73-avatar">AD</span></div>
++              <div class="v73-app-progress"><span>Votre parcours</span><strong>Étape 5 / 9</strong><div><i style="width:58%"></i></div><small>Visa &amp; formalités · prochaine action : vérifier le dossier</small></div>
++              <div class="v73-app-cards"><div><small>DOCUMENTS</small><strong>2 à revoir</strong><em>Mettre à jour</em></div><div><small>NOTIFICATIONS</small><strong>3 nouvelles</strong><em>Voir tout</em></div><div><small>SUPPORT</small><strong>1 ticket</strong><em>Ouvrir</em></div></div>
++              <div class="v73-app-timeline"><small>PROGRESSION</small><div><span class="done"></span><i></i><span class="done"></span><i></i><span class="done"></span><i></i><span class="active"></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span><i></i><span></span></div><div class="v73-timeline-labels"><span>Orientation</span><span>Filière</span><span>Dossier</span><span>Admission</span><span>Visa</span></div></div>
++            </div>
+           </div>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-light" id="services">
++    <section class="v73-section v73-section-soft" id="tourisme">
+       <div class="container">
+-        <div class="section-head section-head-row reveal">
+-          <div><span class="eyebrow">UNE OFFRE PLUS CLAIRE</span><h2>Des services pensés autour du <em>parcours.</em></h2></div>
+-          <p>Au lieu d'une longue liste de prestations, HEVAE structure l'accompagnement autour des moments qui comptent vraiment.</p>
+-        </div>
+-        <div class="service-grid">
+-          <article class="service-card reveal"><span><i class="fa-solid fa-compass"></i></span><small>01</small><h3>Orientation</h3><p>Choisir le niveau, la filière et la destination en fonction du projet.</p><a href="#contact">Parler à un conseiller <i class="fa-solid fa-arrow-right"></i></a></article>
+-          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-folder-tree"></i></span><small>02</small><h3>Dossier</h3><p>Organiser les pièces et suivre les étapes d'admission.</p><a href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a></article>
+-          <article class="service-card reveal delay-2"><span><i class="fa-solid fa-stamp"></i></span><small>03</small><h3>Visa</h3><p>Préparer le dossier de visa et les formalités associées.</p><a href="#visa">Voir les repères <i class="fa-solid fa-arrow-right"></i></a></article>
+-          <article class="service-card reveal"><span><i class="fa-solid fa-suitcase-rolling"></i></span><small>04</small><h3>Pré-départ</h3><p>Checklist pratique, organisation du voyage et préparation personnelle.</p><a href="#contact">Obtenir ma checklist <i class="fa-solid fa-arrow-right"></i></a></article>
+-          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-house-user"></i></span><small>05</small><h3>Arrivée</h3><p>Repères de première installation et démarches post-arrivée.</p><a href="#contact">Voir l'accompagnement <i class="fa-solid fa-arrow-right"></i></a></article>
+-          <article class="service-card service-card-accent reveal delay-2"><span><i class="fa-solid fa-laptop"></i></span><small>06</small><h3>Portail étudiant</h3><p>Un espace personnel pour suivre le dossier, les documents et les notifications.</p><a href="app.html">Ouvrir l'espace <i class="fa-solid fa-arrow-right"></i></a></article>
++        <div class="v73-section-head reveal">
++          <div><p class="v73-kicker">POUR LES VOYAGEURS AUSSI</p><h2>Un autre projet ?<br><span>On prépare le voyage.</span></h2></div>
++          <p>HEVAE accueille également les clients qui ne viennent pas pour les études : découverte, séjour, mobilité ou voyage en groupe.</p>
+         </div>
+-      </div>
+-    </section>
+-
+-    <section class="section section-soft tourism-section" id="tourisme">
+-      <div class="container">
+-        <div class="section-head section-head-row reveal">
+-          <div><span class="eyebrow">VOUS NE VENEZ PAS POUR LES ÉTUDES ?</span><h2>HEVAE accompagne aussi vos projets de <em>tourisme &amp; voyage.</em></h2></div>
+-          <p>Notre activité ne s’arrête pas à l’accompagnement étudiant. Pour les voyageurs et clients particuliers, HEVAE peut étudier un projet de séjour, de découverte ou de mobilité selon votre besoin.</p>
+-        </div>
+-        <div class="tourism-layout">
+-          <div class="tourism-intro reveal">
+-            <div class="tourism-badge"><i class="fa-solid fa-earth-africa"></i><span>Une offre séparée de l’espace étudiant</span></div>
+-            <h3>Une porte d’entrée pour les clients voyageurs.</h3>
+-            <p>Vous êtes particulier, visiteur, famille ou groupe et votre projet n’est pas lié aux études ? Décrivez votre besoin : HEVAE peut étudier une demande de découverte, de séjour ou de mobilité et confirmer les possibilités disponibles.</p>
+-            <div class="tourism-actions"><a class="btn btn-primary" href="https://wa.me/22368818082?text=Bonjour%20HEVAE%2C%20je%20souhaite%20me%20renseigner%20sur%20une%20offre%20tourisme%20ou%20voyage."><i class="fa-brands fa-whatsapp"></i> Parler de mon projet</a><a class="btn btn-outline" href="mailto:hevae4191@gmail.com?subject=Demande%20tourisme%20HEVAE"><i class="fa-regular fa-envelope"></i> Envoyer une demande</a></div>
+-          </div>
+-          <div class="tourism-grid">
+-            <article class="tourism-card reveal"><span><i class="fa-solid fa-map-location-dot"></i></span><small>01</small><h3>Découvrir le Mali</h3><p>Un espace pour présenter un projet de découverte du Mali et construire le séjour autour de vos priorités.</p></article>
+-            <article class="tourism-card reveal delay-1"><span><i class="fa-solid fa-route"></i></span><small>02</small><h3>Séjour sur mesure</h3><p>Dates, destination, rythme et besoins pratiques : décrivez ce que vous recherchez, puis échangeons sur les possibilités.</p></article>
+-            <article class="tourism-card reveal delay-2"><span><i class="fa-solid fa-ticket"></i></span><small>03</small><h3>Mobilité &amp; billetterie</h3><p>Pour le transport, HEVAE peut s’appuyer sur l’écosystème Heva Billets lorsque le trajet et le service recherché sont couverts.</p><a href="https://heva-billets.com" target="_blank" rel="noopener">Voir Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+-            <article class="tourism-card tourism-card-note reveal"><span><i class="fa-solid fa-people-group"></i></span><small>04</small><h3>Familles &amp; groupes</h3><p>Une demande collective peut être étudiée autour des dates, du nombre de voyageurs et des besoins pratiques à confirmer.</p></article>
++        <div class="v73-tourism-grid">
++          <div class="v73-tourism-main reveal"><div class="v73-tourism-mark"><i class="fa-solid fa-earth-africa"></i></div><small>TOURISME &amp; VOYAGE</small><h3>Un espace pensé pour les demandes non étudiantes.</h3><p>Décrivez votre idée, vos dates et ce dont vous avez besoin. L’équipe HEVAE revient avec un premier cadrage et les possibilités à étudier.</p><a class="btn btn-dark" href="#contact">Parler de mon voyage <i class="fa-solid fa-arrow-right"></i></a></div>
++          <div class="v73-tourism-stack">
++            <article class="v73-tourism-card reveal"><span>01</span><div><strong>Découverte</strong><p>Créer un projet autour d'une destination ou d'un lieu précis.</p></div><i class="fa-solid fa-arrow-right"></i></article>
++            <article class="v73-tourism-card reveal"><span>02</span><div><strong>Séjour sur mesure</strong><p>Dates, rythme, besoins pratiques et organisation à définir ensemble.</p></div><i class="fa-solid fa-arrow-right"></i></article>
++            <article class="v73-tourism-card reveal"><span>03</span><div><strong>Familles &amp; groupes</strong><p>Centraliser les informations utiles avant de construire la demande.</p></div><i class="fa-solid fa-arrow-right"></i></article>
++            <article class="v73-tourism-card reveal"><span>04</span><div><strong>Mobilité</strong><p>Pour certains trajets, HEVAE peut s'appuyer sur Heva Billets.</p></div><i class="fa-solid fa-arrow-right"></i></article>
+           </div>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-blue" id="destinations">
+-      <div class="section-photo-bg" aria-hidden="true"><img class="site-photo" width="1600" height="900" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1600&q=82" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
++    <section class="v73-section v73-destinations" id="destinations">
+       <div class="container">
+-        <div class="section-head light-head reveal">
+-          <span class="eyebrow eyebrow-light">DESTINATIONS</span>
+-          <h2>Choisir une ville, c'est aussi choisir un <em>quotidien.</em></h2>
+-          <p>L'orientation ne se limite pas au nom de l'université. Nous mettons en regard votre formation, votre budget, vos objectifs et la ville visée.</p>
+-        </div>
+-        <div class="city-grid">
+-          <article class="city-card city-card-wide reveal">
+-            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1200&q=82" alt="Moscou, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+-            <div class="city-overlay"></div>
+-            <div class="city-content"><span>CAPITALE</span><h3>Moscou</h3><p>Grand écosystème universitaire et vie métropolitaine.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+-          </article>
+-          <article class="city-card city-spb reveal delay-1">
+-            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/35505-StPetersburg.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=1200&q=82" alt="Saint-Pétersbourg, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+-            <div class="city-overlay"></div>
+-            <div class="city-content"><span>VILLE UNIVERSITAIRE</span><h3>Saint-Pétersbourg</h3><p>Un cadre d'études avec une forte identité culturelle.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+-          </article>
+-          <article class="city-card city-krasnodar reveal delay-2">
+-            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Krasnodar.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1494522358652-f30e61a60313?auto=format&fit=crop&w=1200&q=82" alt="Krasnodar, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+-            <div class="city-overlay"></div>
+-            <div class="city-content"><span>DESTINATION ÉTUDIANTE</span><h3>Krasnodar</h3><p>Une option souvent étudiée pour son environnement étudiant.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+-          </article>
+-          <article class="city-card city-sochi reveal">
+-            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=82" alt="Sotchi, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+-            <div class="city-overlay"></div>
+-            <div class="city-content"><span>AUTRE OPTION</span><h3>Sotchi</h3><p>Une autre ville à envisager selon votre projet.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+-          </article>
++        <div class="v73-section-head v73-dark-head reveal">
++          <div><p class="v73-kicker v73-kicker-light">DESTINATIONS</p><h2>Une ville, c’est aussi <span>un quotidien.</span></h2></div>
++          <p>Quelques repères pour commencer. Le choix final dépend du projet, de la formation, du budget et des possibilités réellement disponibles.</p>
+         </div>
+-        <p class="photo-credits">Photos : <a href="https://commons.wikimedia.org/wiki/File:Moscow_Skyline.jpg" target="_blank" rel="noopener">Moscou</a> · <a href="https://commons.wikimedia.org/wiki/File:35505-StPetersburg.jpg" target="_blank" rel="noopener">Saint-Pétersbourg</a> · <a href="https://commons.wikimedia.org/wiki/File:Krasnodar.jpg" target="_blank" rel="noopener">Krasnodar</a> · <a href="https://commons.wikimedia.org/wiki/File:Sochi_view.jpg" target="_blank" rel="noopener">Sotchi</a> — licences indiquées sur leurs pages source.</p>
+-      </div>
+-    </section>
+-
+-    <section class="section section-light" id="visa">
+-      <div class="container visa-layout">
+-        <div class="visa-main reveal">
+-          <span class="eyebrow">VISA &amp; FORMALITÉS</span>
+-          <h2>Une checklist lisible.<br><em>Des pièces contrôlées.</em></h2>
+-          <p>Les exigences peuvent évoluer. HEVAE organise le dossier autour des pièces généralement demandées et vous invite à vérifier les modalités applicables au moment du dépôt.</p>
+-          <div class="checklist">
+-            <div class="check-item"><span><i class="fa-solid fa-envelope-open-text"></i></span><div><strong>Lettre d'invitation</strong><small>Selon l'établissement et l'admission obtenue.</small></div><b>01</b></div>
+-            <div class="check-item"><span><i class="fa-solid fa-passport"></i></span><div><strong>Passeport</strong><small>Validité et pages disponibles à contrôler.</small></div><b>02</b></div>
+-            <div class="check-item"><span><i class="fa-solid fa-vial-circle-check"></i></span><div><strong>Certificat médical / test requis</strong><small>Selon les exigences applicables au dossier.</small></div><b>03</b></div>
+-            <div class="check-item"><span><i class="fa-solid fa-shield-heart"></i></span><div><strong>Assurance médicale</strong><small>Préparée pour la période et la destination concernées.</small></div><b>04</b></div>
+-            <div class="check-item"><span><i class="fa-solid fa-money-check-dollar"></i></span><div><strong>Justificatifs financiers</strong><small>Pièces permettant de documenter les ressources.</small></div><b>05</b></div>
+-            <div class="check-item"><span><i class="fa-solid fa-language"></i></span><div><strong>Diplômes &amp; traductions</strong><small>Selon l'établissement et la procédure suivie.</small></div><b>06</b></div>
+-          </div>
++        <div class="v73-city-grid">
++          <article class="v73-city-card v73-city-feature reveal"><div class="v73-city-number">01</div><small>CAPITALE</small><h3>Moscou</h3><p>Un environnement universitaire et métropolitain à envisager selon votre projet.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-city-card reveal"><div class="v73-city-number">02</div><small>VILLE UNIVERSITAIRE</small><h3>Saint-Pétersbourg</h3><p>Un cadre d'études à forte identité culturelle.</p><a href="#contact">Évaluer <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-city-card reveal"><div class="v73-city-number">03</div><small>RÉGION DU SUD</small><h3>Krasnodar</h3><p>Une option à examiner en fonction de votre formation et de votre projet.</p><a href="#contact">Évaluer <i class="fa-solid fa-arrow-right"></i></a></article>
++          <article class="v73-city-card reveal"><div class="v73-city-number">04</div><small>AUTRE OPTION</small><h3>Sotchi</h3><p>À étudier lorsque le projet et les possibilités le justifient.</p><a href="#contact">Évaluer <i class="fa-solid fa-arrow-right"></i></a></article>
+         </div>
+-        <aside class="visa-aside reveal delay-1">
+-          <div class="info-card">
+-            <span class="info-label">POINT IMPORTANT</span>
+-            <h3>Aucune décision consulaire ne peut être garantie.</h3>
+-            <p>Le rôle de HEVAE est de vous aider à préparer un dossier complet, cohérent et documenté.</p>
+-          </div>
+-          <div class="info-card compact"><i class="fa-regular fa-clock"></i><div><strong>Un calendrier dès le départ</strong><p>Les étapes et délais sont expliqués au début de l'accompagnement.</p></div></div>
+-          <a class="btn btn-primary full" href="#contact">Demander la checklist adaptée <i class="fa-solid fa-arrow-right"></i></a>
+-        </aside>
+       </div>
+     </section>
+ 
+-    <section class="section section-soft" id="tarifs">
+-      <div class="container pricing-layout">
+-        <div class="pricing-copy reveal">
+-          <span class="eyebrow">INVESTISSEMENT</span>
+-          <h2>Un accompagnement avec un périmètre <em>clair.</em></h2>
+-          <p>La présentation de l'offre doit permettre de comprendre ce qui est inclus, ce qui reste externe et à quel moment l'engagement intervient.</p>
+-          <div class="price-box"><small>OFFRE D'ACCOMPAGNEMENT</small><strong>2 500 000 <span>F CFA</span></strong><p>Tarif global communiqué avant engagement.</p></div>
+-        </div>
+-        <div class="pricing-features reveal delay-1">
+-          <div><i class="fa-solid fa-circle-check"></i><span><strong>Orientation personnalisée</strong><small>Filière · niveau · ville · projet</small></span></div>
+-          <div><i class="fa-solid fa-circle-check"></i><span><strong>Dossier &amp; admission</strong><small>Préparation et suivi des principales démarches</small></span></div>
+-          <div><i class="fa-solid fa-circle-check"></i><span><strong>Visa &amp; formalités</strong><small>Organisation des pièces nécessaires</small></span></div>
+-          <div><i class="fa-solid fa-circle-check"></i><span><strong>Préparation au départ</strong><small>Repères pratiques et organisation du voyage</small></span></div>
+-          <div><i class="fa-solid fa-circle-check"></i><span><strong>Assistance à l'arrivée</strong><small>Premiers repères selon le dispositif prévu</small></span></div>
+-          <a class="btn btn-dark" href="#contact">Parler de l'offre <i class="fa-solid fa-arrow-right"></i></a>
+-          <small class="pricing-note">Les frais d'études, de voyage, de logement et autres frais externes restent distincts de l'accompagnement HEVAE.</small>
+-        </div>
++    <section class="v73-section" id="visa">
++      <div class="container v73-visa-grid">
++        <div class="reveal"><p class="v73-kicker">REPÈRES ADMINISTRATIFS</p><h2>Préparer mieux.<br><span>Promettre moins.</span></h2><p class="v73-lead-text">HEVAE peut accompagner la préparation du dossier et l’organisation des pièces. Les décisions officielles restent celles des établissements et autorités compétentes.</p><div class="v73-note"><i class="fa-solid fa-circle-info"></i><div><strong>Les règles peuvent évoluer.</strong><span>Vérifiez toujours les exigences actuelles auprès des sources officielles concernées.</span></div></div></div>
++        <div class="v73-checklist-card reveal delay-1"><div class="v73-check-head"><span>CHECKLIST DE REPÈRE</span><small>Exemples</small></div><div class="v73-check"><i class="fa-solid fa-passport"></i><div><strong>Passeport</strong><small>Pièce à prévoir</small></div><b>À préparer</b></div><div class="v73-check"><i class="fa-solid fa-file-lines"></i><div><strong>Diplôme / relevés</strong><small>Selon le dossier</small></div><b>À vérifier</b></div><div class="v73-check"><i class="fa-solid fa-language"></i><div><strong>Traduction</strong><small>Selon la demande</small></div><b>À confirmer</b></div><div class="v73-check"><i class="fa-solid fa-stamp"></i><div><strong>Dossier visa</strong><small>Consignes officielles</small></div><b>À préparer</b></div></div>
+       </div>
+     </section>
+ 
+-    <section class="section partner-section" id="partenaire">
+-      <div class="container partner-card reveal">
+-        <div class="partner-copy">
+-          <span class="eyebrow">PARTENAIRE VOYAGE</span>
+-          <h2>HEVAE accompagne le projet.<br><em>Heva Billets simplifie le trajet.</em></h2>
+-          <p>Pour les besoins de transport au départ ou au retour, le parcours HEVAE peut s'appuyer sur <strong>Heva Billets</strong>, la plateforme de réservation de MMD Farafinna Yiriwa, avec billets électroniques et réservation de transport.</p>
+-          <div class="partner-points"><span><i class="fa-solid fa-ticket"></i> Réservation de billets</span><span><i class="fa-solid fa-qrcode"></i> E-billet QR code</span><span><i class="fa-solid fa-mobile-screen"></i> Paiement mobile</span></div>
+-          <div class="hero-actions"><a class="btn btn-primary" href="https://heva-billets.com" target="_blank" rel="noopener">Découvrir Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="store-link" href="https://play.google.com/store/apps/details?id=com.diaby.heva_billets" target="_blank" rel="noopener">Google Play</a><a class="store-link" href="https://apps.apple.com/us/app/heva-billets/id6756827313" target="_blank" rel="noopener">App Store</a></div>
+-        </div>
+-        <div class="partner-visual">
+-          <div class="heva-mark-card"><img loading="lazy" decoding="async" src="Image/heva.JPG" alt="Heva Billets"></div>
+-          <div class="phone-ticket">
+-            <div class="ticket-top"><span>HEVA BILLETS</span><i class="fa-solid fa-qrcode"></i></div>
+-            <div class="ticket-route"><strong>BKO</strong><span><i class="fa-solid fa-arrow-right"></i></span><strong>---</strong></div>
+-            <div class="ticket-bottom"><small>e-billet · prêt pour le voyage</small><b>QR</b></div>
+-          </div>
+-        </div>
++    <section class="v73-partner" id="partenaire">
++      <div class="container v73-partner-grid">
++        <div class="v73-partner-copy reveal"><p class="v73-kicker v73-kicker-light">ÉCOSYSTÈME DE VOYAGE</p><h2>HEVAE prépare le projet.<br><span>Heva Billets simplifie le trajet.</span></h2><p>Les deux services restent distincts, mais complémentaires. Quand le trajet recherché est couvert, HEVAE peut orienter le client vers la plateforme de réservation Heva Billets.</p><div class="v73-partner-points"><span><i class="fa-solid fa-ticket"></i> Billetterie</span><span><i class="fa-solid fa-qrcode"></i> E-billet QR</span><span><i class="fa-solid fa-mobile-screen"></i> Application</span></div><a class="btn btn-white btn-lg" href="https://heva-billets.com" target="_blank" rel="noopener noreferrer">Visiter Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
++        <div class="v73-ticket reveal delay-1" aria-hidden="true"><div class="v73-ticket-brand"><img src="Image/heva.JPG" alt=""><span>HEVA BILLETS</span><i class="fa-solid fa-qrcode"></i></div><div class="v73-ticket-route"><div><small>DÉPART</small><strong>BAMAKO</strong></div><i class="fa-solid fa-arrow-right"></i><div><small>DESTINATION</small><strong>SÉGOU</strong></div></div><div class="v73-ticket-meta"><span>Billet digital</span><span>QR code</span><span>Réservation via l’app</span></div><div class="v73-ticket-stub"><div></div><strong>HEVAE ↔ HEVA BILLETS</strong><div></div></div></div>
+       </div>
+     </section>
+ 
+-    <section class="section section-soft structure-section" id="mmd">
+-      <div class="container structure-card reveal">
+-        <div class="structure-brand-panel">
+-          <div class="mmd-logo-wrap" aria-label="Logo officiel MMD FARAFINNA YIRIWA">
+-            <img class="mmd-logo" src="Image/MMD.png" alt="Logo officiel MMD FARAFINNA YIRIWA" width="1814" height="1841" loading="lazy" decoding="async">
+-          </div>
+-          <span class="eyebrow">NOTRE STRUCTURE</span>
+-          <h2>HEVAE ML est l’une des filiales de <em>MMD FARAFINNA YIRIWA.</em></h2>
+-          <p>HEVAE ML conserve sa propre identité et son activité d’accompagnement des étudiants, de voyage et de tourisme, tout en faisant partie des filiales de <strong>MMD FARAFINNA YIRIWA</strong>.</p>
+-          <div class="mmd-site-card">
+-            <div class="mmd-site-icon"><i class="fa-solid fa-globe"></i></div>
+-            <div><small>SITE OFFICIEL</small><strong>mmd-farafinna.com</strong><span>Digitalisation · Agro Business · Tracking · Commerce Général</span></div>
+-            <a class="icon-link" href="https://mmd-farafinna.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site officiel de MMD FARAFINNA YIRIWA"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+-          </div>
+-          <div class="mmd-actions"><a class="btn btn-outline" href="https://mmd-farafinna.com/" target="_blank" rel="noopener noreferrer">Visiter le site de MMD <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="text-btn" href="mentions-legales.html">Informations légales <i class="fa-solid fa-arrow-right"></i></a></div>
+-        </div>
+-        <div class="structure-details">
+-          <div class="structure-detail-head"><span>REPÈRES ADMINISTRATIFS</span><i class="fa-solid fa-building-columns"></i></div>
+-          <div class="structure-grid">
+-            <div><small>ENTREPRISE</small><strong>MMD FARAFINNA YIRIWA</strong><span>Entreprise individuelle</span></div>
+-            <div><small>RCCM</small><strong>MA.SIK.2025.1.459</strong><span>Immatriculation communiquée</span></div>
+-            <div><small>NIF</small><strong>031008067F</strong><span>Identifiant fiscal</span></div>
+-            <div><small>DIRIGEANT</small><strong>Moustapha Massar Dicko</strong><span>Dirigeant de l’entreprise</span></div>
+-            <div><small>AGENCE HEVAE</small><strong>M. Traore</strong><span>Chef de l’agence HEVAE</span></div>
+-            <div><small>IMPLANTATION</small><strong>Faladié · Bamako, Mali</strong><span>Bureau indiqué sur le site</span></div>
++    <section class="v73-section v73-mmd-section" id="mmd">
++      <div class="container">
++        <div class="v73-mmd-grid">
++          <div class="v73-mmd-logo-card reveal" aria-label="Logo officiel MMD FARAFINNA YIRIWA">
++            <img src="Image/MMD.png" alt="Logo officiel MMD FARAFINNA YIRIWA" width="1814" height="1841" loading="lazy" decoding="async" class="mmd-logo">
+           </div>
+-          <div class="structure-note"><i class="fa-solid fa-link"></i><span>HEVAE reste l’espace dédié à l’accompagnement des projets d’études et au parcours étudiant ; les prestations de transport de <strong>Heva Billets</strong> restent encadrées par les conditions propres à cette plateforme.</span></div>
++          <div class="v73-mmd-copy reveal delay-1"><p class="v73-kicker">NOTRE STRUCTURE</p><h2>HEVAE ML est l’une des filiales de <span>MMD FARAFINNA YIRIWA.</span></h2><p>HEVAE conserve son identité et son activité propres tout en faisant partie des filiales de MMD FARAFINNA YIRIWA.</p><div class="v73-mmd-facts"><div><small>ENTREPRISE</small><strong>MMD FARAFINNA YIRIWA</strong><span>Entreprise individuelle</span></div><div><small>RCCM</small><strong>MA.SIK.2025.1.459</strong><span>Référence actuelle</span></div><div><small>NIF</small><strong>031008067F</strong><span>Référence actuelle</span></div><div><small>DIRECTION</small><strong>Moustapha Massar Dicko</strong><span>Dirigeant</span></div></div><div class="v73-mmd-actions"><a class="btn btn-dark btn-lg" href="https://mmd-farafinna.com/" target="_blank" rel="noopener noreferrer">Visiter mmd-farafinna.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="v73-text-link" href="a-propos.html">En savoir plus sur HEVAE <i class="fa-solid fa-arrow-right"></i></a></div></div>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-light social-proof-section" id="temoignages" aria-labelledby="temoignages-title">
+-      <div class="container">
+-        <div class="section-heading split-heading reveal">
+-          <div>
+-            <span class="eyebrow">TÉMOIGNAGES</span>
+-            <h2 id="temoignages-title">Des expériences réelles.<br><em>Des retours vérifiés.</em></h2>
+-          </div>
+-          <p>HEVAE publiera ici les retours d’expérience de clients ayant accepté de les partager. Aucun témoignage n’est inventé ou présenté sans l’accord de son auteur.</p>
+-        </div>
+-
+-        <div class="testimonial-shell reveal delay-1">
+-          <div class="testimonial-empty">
+-            <div class="testimonial-quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+-            <div>
+-              <span class="testimonial-status"><i class="fa-solid fa-circle-check"></i> Collection en cours</span>
+-              <h3>Votre expérience peut aider un futur client à se décider.</h3>
+-              <p>Vous avez été accompagné par HEVAE pour vos études, votre voyage ou un projet de mobilité ? Partagez votre expérience. Après validation, votre témoignage pourra être publié ici.</p>
+-              <div class="testimonial-actions">
+-                <a class="btn btn-primary" href="https://wa.me/22368818082?text=Bonjour%20HEVAE%2C%20je%20souhaite%20partager%20mon%20témoignage%20sur%20mon%20expérience%20avec%20vous." target="_blank" rel="noopener">Partager mon témoignage <i class="fa-brands fa-whatsapp"></i></a>
+-                <span class="testimonial-note"><i class="fa-solid fa-shield-halved"></i> Publication uniquement avec accord</span>
+-              </div>
+-            </div>
+-          </div>
+-          <div class="testimonial-coming-grid" aria-label="Formats de témoignages à venir">
+-            <article class="testimonial-placeholder">
+-              <span><i class="fa-solid fa-graduation-cap"></i></span>
+-              <small>ÉTUDES</small>
+-              <strong>Projet étudiant</strong>
+-              <p>Retour d’expérience sur l’orientation, le dossier et le départ.</p>
+-            </article>
+-            <article class="testimonial-placeholder">
+-              <span><i class="fa-solid fa-plane-departure"></i></span>
+-              <small>VOYAGE</small>
+-              <strong>Projet de mobilité</strong>
+-              <p>Retour d’expérience sur la préparation d’un voyage ou séjour.</p>
+-            </article>
+-            <article class="testimonial-placeholder">
+-              <span><i class="fa-solid fa-comments"></i></span>
+-              <small>ACCOMPAGNEMENT</small>
+-              <strong>Relation avec HEVAE</strong>
+-              <p>Retour sur la clarté des échanges et le suivi du projet.</p>
+-            </article>
+-          </div>
+-        </div>
++    <section class="v73-section v73-social" id="temoignages">
++      <div class="container v73-social-grid">
++        <div class="v73-testimonial-intro reveal"><p class="v73-kicker">TÉMOIGNAGES</p><h2>La confiance se construit avec <span>de vraies expériences.</span></h2><p>Nous préférons publier des retours vérifiés plutôt que d’inventer des avis. Cette section est prête à accueillir les expériences de nos étudiants et clients.</p><a class="btn btn-outline" href="https://wa.me/22368818082?text=Bonjour%20HEVAE,%20je%20souhaite%20partager%20mon%20exp%C3%A9rience." target="_blank" rel="noopener">Partager mon expérience <i class="fa-brands fa-whatsapp"></i></a></div>
++        <div class="v73-testimonial-board reveal delay-1"><div class="v73-testimonial-state"><span><i class="fa-solid fa-shield-check"></i> Retours vérifiés</span><small>Publication progressive</small></div><div class="v73-testimonial-quote"><i class="fa-solid fa-quote-left"></i><p>Votre expérience peut aider un futur étudiant ou voyageur à mieux comprendre le parcours et les services proposés par HEVAE.</p></div><div class="v73-testimonial-footer"><span>HEVAE ML</span><span>Études · Tourisme · Voyage</span></div></div>
+       </div>
+     </section>
+ 
+-    <section class="section section-soft team-section" id="equipe" aria-labelledby="equipe-title">
++    <section class="v73-section v73-section-soft" id="equipe">
+       <div class="container">
+-        <div class="section-heading split-heading reveal">
+-          <div>
+-            <span class="eyebrow">ÉQUIPE &amp; DIRECTION</span>
+-            <h2 id="equipe-title">Les personnes derrière <em>HEVAE.</em></h2>
+-          </div>
+-          <p>Une équipe présentée avec des fonctions clairement identifiées. Les nouveaux membres pourront être ajoutés au fur et à mesure que l’équipe HEVAE s’étoffe.</p>
+-        </div>
+-
+-        <div class="team-grid">
+-          <article class="team-card reveal">
+-            <div class="team-avatar" aria-hidden="true">MD</div>
+-            <div class="team-meta"><span>DIRECTION DE LA STRUCTURE</span><i class="fa-solid fa-building"></i></div>
+-            <h3>Moustapha Massar Dicko</h3>
+-            <p class="team-role">Dirigeant — MMD FARAFINNA YIRIWA</p>
+-            <p>Direction de l’entreprise individuelle qui porte HEVAE et l’écosystème associé.</p>
+-          </article>
+-          <article class="team-card team-card-featured reveal delay-1">
+-            <div class="team-avatar" aria-hidden="true">MT</div>
+-            <div class="team-meta"><span>AGENCE HEVAE</span><i class="fa-solid fa-user-tie"></i></div>
+-            <h3>M. Traore</h3>
+-            <p class="team-role">Chef de l’agence HEVAE</p>
+-            <p>Coordination de l’agence et suivi des projets accompagnés par HEVAE.</p>
+-          </article>
+-          <div class="team-future reveal delay-2">
+-            <span><i class="fa-solid fa-users"></i></span>
+-            <div><strong>Une équipe qui grandit</strong><p>Les conseillers et collaborateurs pourront être présentés ici au fur et à mesure de leur intégration dans l’équipe.</p></div>
+-          </div>
++        <div class="v73-section-head reveal"><div><p class="v73-kicker">ÉQUIPE &amp; DIRECTION</p><h2>Les personnes derrière <span>HEVAE.</span></h2></div><p>La structure actuelle est présentée avec les fonctions dont nous disposons réellement. Les autres profils pourront être ajoutés depuis le back-office à mesure que l’équipe grandit.</p></div>
++        <div class="v73-team-grid">
++          <article class="v73-team-card reveal"><div class="v73-team-avatar"><span>MD</span></div><small>MMD FARAFINNA YIRIWA</small><h3>Moustapha Massar Dicko</h3><p>Dirigeant de l’entreprise individuelle qui porte HEVAE ML.</p></article>
++          <article class="v73-team-card v73-team-featured reveal delay-1"><div class="v73-team-avatar"><span>MT</span></div><small>AGENCE HEVAE</small><h3>M. Traore</h3><p>Chef de l’agence HEVAE et coordination des projets accompagnés.</p></article>
++          <article class="v73-team-card v73-team-open reveal delay-2"><div class="v73-team-open-icon"><i class="fa-solid fa-users"></i></div><small>ÉVOLUTION</small><h3>Une équipe qui grandit</h3><p>Les conseillers et collaborateurs pourront être présentés ici au fur et à mesure.</p></article>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section section-light" id="faq">
+-      <div class="container faq-layout">
+-        <div class="faq-intro reveal"><span class="eyebrow">FAQ</span><h2>Les questions avant le <em>premier pas.</em></h2><p>Des réponses simples pour décider de la prochaine action.</p><a class="btn btn-outline" href="#contact">Poser ma question <i class="fa-solid fa-arrow-right"></i></a></div>
+-        <div class="faq-list reveal delay-1">
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Quels documents dois-je préparer ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>La liste dépend du niveau, de la formation et de l'établissement visé. Le conseiller adapte ensuite la checklist à votre dossier.</p></div></article>
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Pouvez-vous m'aider à choisir une ville ou une université ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Oui. L'orientation tient compte de votre filière, de votre niveau, de votre projet, de votre budget et des possibilités disponibles au moment de la démarche.</p></div></article>
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Faut-il déjà parler russe ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Pas nécessairement. Une année préparatoire peut être envisagée selon votre profil et l'établissement.</p></div></article>
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Le visa est-il garanti ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Non. Une agence ne peut pas garantir une décision consulaire. HEVAE accompagne la préparation du dossier et la compréhension des formalités.</p></div></article>
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Existe-t-il une voie bourse ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Des programmes de bourses existent selon les campagnes et quotas. Les modalités et dates doivent être vérifiées sur les portails officiels concernés.</p></div></article>
+-          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Comment démarrer mon dossier ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Remplissez le formulaire de pré-orientation ci-dessous ou écrivez directement sur WhatsApp. Le premier échange sert à qualifier votre projet.</p></div></article>
++    <section class="v73-section" id="faq">
++      <div class="container v73-faq-grid">
++        <div class="reveal"><p class="v73-kicker">FAQ</p><h2>Les questions avant le <span>premier pas.</span></h2><p class="v73-lead-text">Des réponses simples pour décider de la prochaine action et savoir ce qui relève de l’accompagnement HEVAE ou des règles officielles.</p><a class="btn btn-outline" href="#contact">Poser une question <i class="fa-solid fa-arrow-right"></i></a></div>
++        <div class="v73-faq-list reveal delay-1">
++          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Comment démarrer un dossier ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Commencez par le formulaire de pré-orientation ou écrivez directement à HEVAE. Le premier échange sert à qualifier votre projet et la prochaine action.</p></div></article>
++          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Quels documents dois-je préparer ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>La liste dépend du niveau, de la formation et de l’établissement visé. Une checklist adaptée au dossier peut ensuite être suivie dans l’espace étudiant.</p></div></article>
++          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Le visa est-il garanti ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Non. HEVAE accompagne la préparation du dossier, mais une agence ne peut pas garantir une décision consulaire.</p></div></article>
++          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">HEVAE accompagne-t-elle aussi le tourisme ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Oui. HEVAE accueille aussi les projets de découverte, de séjour, de mobilité et de voyage en groupe.</p></div></article>
++          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Quel est le rôle de Heva Billets ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Heva Billets est une plateforme de réservation distincte. Lorsque le trajet recherché est couvert, HEVAE peut orienter le client vers cette solution.</p></div></article>
+         </div>
+       </div>
+     </section>
+ 
+-    <section class="section cta-section" id="contact">
+-      <div class="container cta-grid">
+-        <div class="cta-copy reveal">
+-          <span class="eyebrow eyebrow-dark">PROCHAINE ÉTAPE</span>
+-          <h2>On commence par votre projet.<br><em>Pas par une montagne de formalités.</em></h2>
+-          <p>Quelques informations suffisent. Votre demande sera transformée en message WhatsApp clair pour faciliter le premier échange avec l'équipe.</p>
+-          <div class="contact-lines"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div>
+-        </div>
+-
+-        <form class="lead-form reveal delay-1" id="contactForm">
++    <section class="v73-contact" id="contact">
++      <div class="container v73-contact-grid">
++        <div class="v73-contact-copy reveal"><p class="v73-kicker v73-kicker-light">PROCHAINE ÉTAPE</p><h2>Parlons de votre projet.<br><span>Pas seulement de formalités.</span></h2><p>Donnez-nous les premières informations. Le formulaire transforme votre demande en message WhatsApp clair pour faciliter le premier échange.</p><div class="v73-contact-links"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div></div>
++        <form class="lead-form v73-lead-form reveal delay-1" id="contactForm">
+           <div class="form-head"><span>1</span><div><strong>Pré-orientation</strong><small>2 minutes · sans engagement</small></div></div>
+           <div class="form-grid">
+             <label class="full">Votre projet<select id="requestType" name="requestType"><option value="study">Études en Russie</option><option value="tourism">Tourisme / voyage</option></select></label>
+@@ -592,7 +353,7 @@
+             <label>Nom<input id="lastName" name="lastName" required placeholder="Ex. Diallo"></label>
+             <label class="full">WhatsApp<input id="whatsapp" name="whatsapp" required type="tel" placeholder="+223 ..."></label>
+             <label class="study-field">Niveau<select id="level" name="level" required><option value="">Choisir</option><option>Baccalauréat</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Autre</option></select></label>
+-            <label class="study-field">Filière<select id="field" name="field" required><option value="">Choisir</option><option>Médecine</option><option>Pharmacie</option><option>Informatique</option><option>Ingénierie</option><option>Business / Finance</option><option>Autre</option></select></label>
++            <label class="study-field">Filière<select id="field" name="field" required><option value="">Choisir</option><option>Médecine</option><option>Pharmacie</option><option>Informatique</option><option>Ingénierie</option><option>Architecture</option><option>Économie / Gestion</option><option>Autre</option></select></label>
+             <label class="full" id="cityField">Destination envisagée<select id="city" name="city"><option value="">Je ne sais pas encore</option><option>Moscou</option><option>Saint-Pétersbourg</option><option>Krasnodar</option><option>Sotchi</option><option>Autre</option></select></label>
+             <label class="tourism-field full" hidden>Destination / zone souhaitée<input id="tourismDestination" name="tourismDestination" placeholder="Ex. Bamako, Pays Dogon, Côte d’Ivoire…"></label>
+             <label class="tourism-field full" hidden>Type de projet<select id="tourismService" name="tourismService"><option value="">Choisir</option><option>Découverte / visite</option><option>Séjour sur mesure</option><option>Voyage en groupe</option><option>Transport / mobilité</option><option>Autre</option></select></label>
+@@ -606,35 +367,29 @@
+     </section>
+   </main>
+ 
+-  <footer class="site-footer">
+-    <div class="container footer-main">
+-      <div><a class="brand" href="#accueil"><img loading="lazy" decoding="async" width="1227" height="864" src="Image/logo.JPG" class="brand-logo" alt="Logo HEVAE ML"><span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span></a><p>Accompagner un projet d'études, c'est aussi préparer le voyage et les premiers repères.</p></div>
+-      <div><strong>Navigation</strong><a href="#parcours">Parcours</a><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#tourisme">Tourisme</a><a href="#destinations">Destinations</a><a href="#equipe">Équipe</a><a href="#temoignages">Témoignages</a><a href="#faq">FAQ</a></div>
+-      <div><strong>Étudiant</strong><a href="app.html">Espace Étudiant</a><a href="#contact">Démarrer un dossier</a><a href="#partenaire">Heva Billets</a><a href="#mmd">Notre structure</a></div>
++  <footer class="v73-footer">
++    <div class="container v73-footer-grid">
++      <div><a class="v73-brand v73-brand-footer" href="#accueil"><img src="Image/logo.JPG" alt="Logo HEVAE ML" class="v73-brand-logo" width="1227" height="864" loading="lazy" decoding="async"><span><strong>HEVAE ML</strong><small>Travel · Education · Experience</small></span></a><p>Accompagner un projet, c’est aussi préparer la suite.</p></div>
++      <div><strong>Explorer</strong><a href="#parcours">Parcours</a><a href="#services">Services</a><a href="#tourisme">Tourisme</a><a href="#destinations">Destinations</a><a href="#faq">FAQ</a></div>
++      <div><strong>Plateforme</strong><a href="app.html">Espace Étudiant</a><a href="#contact">Démarrer</a><a href="#partenaire">Heva Billets</a><a href="#mmd">MMD FARAFINNA YIRIWA</a></div>
+       <div><strong>Contact</strong><a href="tel:+22368818082">+223 68 81 80 82</a><a href="mailto:hevae4191@gmail.com">hevae4191@gmail.com</a><span>Faladié, Bamako</span></div>
+     </div>
+-    <div class="container footer-bottom"><span>© 2026 HEVAE ML. Tous droits réservés.</span><div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">CGU</a><span class="site-credit" title="Signature ALT">ALT</span></div></div>
++    <div class="container v73-footer-bottom"><span>© 2026 HEVAE ML. Tous droits réservés.</span><div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">CGU</a><span class="site-credit">ALT</span></div></div>
+   </footer>
+ 
+-  <div class="mobile-quickbar" aria-label="Actions rapides">
+-    <a href="https://wa.me/22368818082" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+-    <a href="#contact"><i class="fa-solid fa-paper-plane"></i><span>Démarrer</span></a>
+-    <a href="app.html"><i class="fa-regular fa-user"></i><span>Espace</span></a>
+-  </div>
+-
+-  <a class="floating-whatsapp" href="https://wa.me/22368818082" target="_blank" rel="noopener" aria-label="Contacter HEVAE sur WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
++  <div class="mobile-quickbar v73-mobile-bar" aria-label="Actions rapides"><a href="https://wa.me/22368818082" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a><a href="#contact"><i class="fa-solid fa-paper-plane"></i><span>Démarrer</span></a><a href="app.html"><i class="fa-regular fa-user"></i><span>Espace</span></a></div>
++  <a class="floating-whatsapp v73-whatsapp" href="https://wa.me/22368818082" target="_blank" rel="noopener" aria-label="Contacter HEVAE sur WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+   <button type="button" class="back-top" id="backTop" aria-label="Retour en haut"><i class="fa-solid fa-arrow-up"></i></button>
+ 
+   <script>
+     document.addEventListener('error', function(e){
+-      const img=e.target;
++      const img = e.target;
+       if(!(img instanceof HTMLImageElement) || img.dataset.fallbackApplied==='1' || !img.dataset.fallback) return;
+       img.dataset.fallbackApplied='1';
+       img.src=img.dataset.fallback;
+     }, true);
+   </script>
+   <script src="heva-extras.js?v=7.0.0"></script>
+-  <script src="public-v71.js?v=7.1.0"></script>
+-  <script src="public-v72.js?v=7.2.0"></script>
++  <script src="public-v73.js?v=7.3.0"></script>
+ </body>
+ </html>
+--- a/package.json	2026-10-02 23:20:48.294152010 +0000
++++ b/package.json	2026-10-02 23:44:01.107660461 +0000
+@@ -1,7 +1,7 @@
+ {
+   "name": "hevae-ml",
+   "private": true,
+-  "version": "7.2.0",
++  "version": "7.3.0",
+   "description": "HEVAE ML — site public, espace étudiant et back-office conseiller",
+   "type": "module",
+   "scripts": {
+--- a/tools/check.mjs	2026-10-02 23:04:18.000000000 +0000
++++ b/tools/check.mjs	2026-10-02 23:44:19.990811482 +0000
+@@ -3,12 +3,12 @@
+ 
+ const root = process.cwd();
+ const htmlFiles = ['index.html', 'a-propos.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html', 'mentions-legales.html'];
+-const jsFiles = ['heva-extras.js', 'public-v71.js', 'app.js', 'admin.js'];
++const jsFiles = ['heva-extras.js', 'public-v73.js', 'app.js', 'admin.js'];
+ 
+ const required = [
+   'index.html', 'a-propos.html', 'app.html', 'admin.html',
+   'styles.css', 'app.css', 'app-theme.css', 'admin.css',
+-  'heva-extras.js', 'public-v71.js', 'app.js', 'admin.js', 'supabase-config.js',
++  'heva-extras.js', 'public-v73.js', 'app.js', 'admin.js', 'supabase-config.js',
+   'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'Image/logo.JPG', 'Image/MMD.png'
+ ];
+ 
+--- a/tools/build.mjs	2026-10-02 23:04:18.000000000 +0000
++++ b/tools/build.mjs	2026-10-02 23:44:19.991098056 +0000
+@@ -13,12 +13,12 @@
+   'confidentialite.html',
+   'mentions-legales.html',
+   'styles.css',
+-  'public-v71.css',
++  'public-v73.css',
+   'app.css',
+   'app-theme.css',
+   'admin.css',
+   'heva-extras.js',
+-  'public-v71.js',
++  'public-v73.js',
+   'app.js',
+   'admin.js',
+   'supabase-config.js',
+--- a/VERSION	2026-10-02 23:20:48.293958317 +0000
++++ b/VERSION	2026-10-02 23:44:00.445096260 +0000
+@@ -1 +1 @@
+-7.2.0
++7.3.0
+--- /dev/null	2026-10-02 23:01:24.466930723 +0000
++++ b/public-v73.css	2026-10-02 23:44:19.991891366 +0000
+@@ -0,0 +1,65 @@
++:root{
++  --v73-navy:#071f45;
++  --v73-navy-2:#04162e;
++  --v73-blue:#0a6cf5;
++  --v73-blue-soft:#eaf3ff;
++  --v73-ink:#11263f;
++  --v73-muted:#6d8198;
++  --v73-line:#dce7f3;
++  --v73-bg:#f5f8fc;
++  --v73-white:#fff;
++  --v73-shadow:0 24px 70px rgba(6,32,70,.11);
++  --v73-shadow-lg:0 40px 100px rgba(4,24,52,.18);
++  --v73-radius:28px;
++}
++
++.v73-page{background:var(--v73-bg);color:var(--v73-ink);overflow-x:hidden}
++.v73-page .container{width:min(1240px,calc(100% - 48px))}
++.v73-topbar{background:var(--v73-navy-2);color:#ccdaeb;font-size:.74rem}
++.v73-topbar-inner{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:18px}
++.v73-topbar-inner>span{display:flex;align-items:center;gap:8px}.v73-topbar-inner>span i{color:#79b4ff}.v73-topbar-links{display:flex;gap:20px}.v73-topbar-links a{opacity:.9}.v73-topbar-links a:hover{color:#fff;opacity:1}
++.v73-header{position:sticky;top:0;z-index:100;background:rgba(250,252,255,.9);border-bottom:1px solid transparent;backdrop-filter:blur(16px);transition:.25s ease}.v73-header.scrolled{border-bottom-color:#dde7f2;box-shadow:0 10px 30px rgba(6,32,70,.06)}
++.v73-nav{min-height:76px;display:flex;align-items:center;gap:22px}.v73-brand{display:inline-flex;align-items:center;gap:12px;min-width:0}.v73-brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid #d0dfef;box-shadow:0 6px 18px rgba(8,43,92,.12);flex:none}.v73-brand>span{display:flex;flex-direction:column;gap:3px}.v73-brand strong{font-size:1rem;line-height:1;color:var(--v73-navy);letter-spacing:.03em}.v73-brand small{font-size:.52rem;text-transform:uppercase;letter-spacing:.14em;color:#8193a9;white-space:nowrap}
++.v73-nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}.v73-nav-links a{font-size:.75rem;font-weight:800;color:#4f637d;padding:10px 12px;border-radius:999px}.v73-nav-links a:hover,.v73-nav-links a.is-current{background:#edf4ff;color:var(--v73-blue)}.v73-nav-actions{display:flex;gap:8px}.v73-nav-actions .btn{min-height:42px}.v73-menu{display:none}
++.v73-mobile-panel{display:none}
++
++.v73-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#04182f 0%,#072a59 48%,#0a62cf 100%);color:#fff;padding:76px 0 86px}.v73-hero::after{content:"";position:absolute;inset:auto 0 0;height:220px;background:linear-gradient(180deg,transparent,rgba(0,10,24,.18));pointer-events:none}.v73-hero-noise{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(rgba(255,255,255,.25) .7px,transparent .7px);background-size:9px 9px;mask-image:linear-gradient(90deg,black,transparent 80%)}
++.v73-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:72px;align-items:center}.v73-hero-copy{max-width:760px}.v73-switch{margin-bottom:20px;display:inline-flex;padding:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;box-shadow:none;backdrop-filter:blur(14px)}.v73-switch .hero-mode{color:#c9daf2;border:0;background:transparent;border-radius:999px;padding:10px 14px;font-size:.72rem;font-weight:800}.v73-switch .hero-mode.active{color:var(--v73-navy);background:#fff}.v73-live-pill{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#d8e7fa}.v73-live-pill span{width:8px;height:8px;border-radius:50%;background:#61e28c;box-shadow:0 0 0 6px rgba(97,226,140,.12)}
++.v73-kicker{margin:0;color:var(--v73-blue);font-size:.61rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.v73-kicker-light{color:#92c3ff}.v73-hero .v73-kicker{color:#a8cbf8;margin-top:18px}.v73-hero h1{margin:15px 0 20px;font-family:var(--font-body);font-size:clamp(3.4rem,6.6vw,6.6rem);line-height:.93;letter-spacing:-.065em;font-weight:900}.v73-hero h1 span,.v73-hero h1 em{color:#8bc1ff;font-style:normal}.v73-hero-lead{max-width:640px;margin:0;color:#d1def0;font-size:1.02rem;line-height:1.75}.v73-hero-actions{margin-top:28px}.v73-hero-actions .btn-primary{background:#1f7cff;box-shadow:0 20px 40px rgba(7,24,55,.2)}.v73-hero-actions .btn-white{color:var(--v73-navy);background:#fff}.v73-hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.v73-hero-meta span{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#d3e0f2;font-size:.66rem;font-weight:700}.v73-hero-meta i{color:#74e19e}
++.v73-start-card{background:#fafdff;color:var(--v73-ink);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:22px;box-shadow:var(--v73-shadow-lg)}.v73-start-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}.v73-start-head span:first-child{font-size:.58rem;letter-spacing:.14em;font-weight:900;color:#71859c}.v73-start-head strong{display:block;margin-top:6px;font-size:1.2rem;line-height:1.1;color:var(--v73-navy)}.v73-mini-live{display:inline-flex!important;gap:6px!important;align-items:center;border:1px solid #d9e8f6;background:#f2f8ff;padding:7px 9px;border-radius:999px;font-size:.56rem!important;color:var(--v73-blue)!important;white-space:nowrap}.v73-start-form{display:grid;gap:10px}.v73-start-form label{display:grid;gap:6px;font-size:.63rem;font-weight:800;color:#71839a}.v73-start-form select{min-height:46px;border:1px solid #d9e6f2;border-radius:14px;background:#fff;color:var(--v73-navy);padding:0 13px;font-weight:700}.v73-start-form select:focus{outline:none;border-color:#9cc9fc;box-shadow:0 0 0 4px rgba(10,108,245,.09)}.v73-start-form .btn-dark{min-height:50px;border-radius:15px;margin-top:4px}.v73-start-foot{display:flex;justify-content:space-between;gap:12px;margin-top:13px;font-size:.58rem;color:#8698ac}.v73-start-foot span{display:inline-flex;align-items:center;gap:6px}.v73-start-foot i{color:var(--v73-blue)}.v73-hero-orbit{position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}.orbit-a{width:520px;height:520px;right:-220px;top:-170px}.orbit-b{width:360px;height:360px;left:-180px;bottom:-230px}
++
++.v73-trustbar{background:#fff;border-bottom:1px solid var(--v73-line)}.v73-trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}.v73-trust-grid>div{padding:20px 18px;border-right:1px solid var(--v73-line)}.v73-trust-grid>div:last-child{border-right:0}.v73-trust-grid strong{display:block;color:var(--v73-navy);font-size:.82rem}.v73-trust-grid span{display:block;color:#7c8ea3;font-size:.62rem;margin-top:4px;line-height:1.5}
++.v73-quickline{padding:16px 0;background:var(--v73-bg)}.v73-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.v73-quick{display:grid;grid-template-columns:42px 1fr 30px;gap:12px;align-items:center;padding:14px 16px;background:#fff;border:1px solid var(--v73-line);border-radius:18px;box-shadow:0 12px 34px rgba(6,32,70,.05);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.v73-quick:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(6,32,70,.08);border-color:#c7dbef}.v73-quick>span{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--v73-blue-soft);color:var(--v73-blue);font-size:.62rem;font-weight:900}.v73-quick strong{display:block;color:var(--v73-navy);font-size:.71rem}.v73-quick small{display:block;color:#8495a8;font-size:.59rem;margin-top:3px}.v73-quick>i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f4f8fd;color:#71859b}
++
++.v73-section{padding:104px 0;background:#fff}.v73-section-soft{background:#f3f7fc}.v73-section-head{display:grid;grid-template-columns:1.05fr .75fr;gap:50px;align-items:end;margin-bottom:38px}.v73-section-head h2,.v73-product-copy h2,.v73-partner-copy h2,.v73-contact-copy h2,.v73-mmd-copy h2,.v73-testimonial-intro h2,.v73-faq-grid>div>h2{margin:10px 0 0;color:var(--v73-navy);font-family:var(--font-body);font-size:clamp(2.5rem,5.5vw,4.6rem);line-height:.98;letter-spacing:-.06em;font-weight:900}.v73-section-head h2 span,.v73-product-copy h2 span,.v73-partner-copy h2 span,.v73-contact-copy h2 span,.v73-mmd-copy h2 span,.v73-testimonial-intro h2 span,.v73-faq-grid>div>h2 span{color:var(--v73-blue)}.v73-section-head>p{margin:0 0 4px;color:#74879c;font-size:.86rem;line-height:1.75;max-width:500px}.v73-journey-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch}.v73-journey-list{display:grid;gap:7px;padding:6px}.v73-journey-row{display:grid;grid-template-columns:42px 1fr 30px;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--v73-line);border-radius:16px;background:#fff;color:var(--v73-ink);text-align:left;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease,background .24s ease}.v73-journey-row:hover{transform:translateX(3px);border-color:#c7dbef;box-shadow:0 16px 34px rgba(6,32,70,.06)}.v73-journey-row.is-active{border-color:#9fc8f7;background:#f5f9ff;box-shadow:0 18px 36px rgba(10,108,245,.08)}.v73-journey-row>span{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#f1f5fa;color:#7f90a5;font-size:.61rem;font-weight:900}.v73-journey-row.is-active>span{background:var(--v73-blue-soft);color:var(--v73-blue)}.v73-journey-row strong{display:block;font-size:.75rem;color:var(--v73-navy)}.v73-journey-row small{display:block;color:#8596aa;font-size:.59rem;margin-top:3px}.v73-journey-row>i{justify-self:end;color:#91a4b8;font-size:.62rem}.v73-journey-detail{position:relative;min-height:100%;padding:32px;border-radius:26px;background:linear-gradient(145deg,#081f45,#0a5fc3);color:#fff;overflow:hidden;box-shadow:var(--v73-shadow)}.v73-journey-detail::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-150px;bottom:-160px;border:1px solid rgba(255,255,255,.1)}.v73-detail-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.v73-step-label{font-size:.58rem;letter-spacing:.14em;font-weight:900;color:#a8c8ed}.v73-step-state{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:.55rem;color:#d5e3f2}.v73-step-state i{width:7px;height:7px;border-radius:50%;background:#71dd9b}.v73-detail-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);margin:32px 0 20px;color:#9ecaff}.v73-journey-detail h3{font-size:2.3rem;letter-spacing:-.05em;margin:0 0 10px}.v73-journey-detail>p{max-width:560px;margin:0;color:#cedbed;font-size:.9rem;line-height:1.75}.v73-detail-list{display:grid;gap:10px;margin:24px 0}.v73-detail-list>div{display:flex;align-items:flex-start;gap:9px;font-size:.7rem;color:#dfebf7}.v73-detail-list i{color:#7de3a0;margin-top:2px}.v73-detail-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:900;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}.v73-detail-link i{transition:transform .2s ease}.v73-detail-link:hover i{transform:translateX(4px)}
++
++.v73-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.v73-service-card{position:relative;min-height:250px;padding:24px;border:1px solid var(--v73-line);border-radius:24px;background:#fff;box-shadow:0 12px 30px rgba(6,32,70,.04);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}.v73-service-card:hover{transform:translateY(-6px);box-shadow:0 26px 56px rgba(6,32,70,.1);border-color:#c7dbee}.v73-service-card>span{position:absolute;right:17px;top:17px;font-size:.55rem;font-weight:900;color:#a1b1c2}.v73-service-icon{width:46px;height:46px;border-radius:14px;background:var(--v73-blue-soft);color:var(--v73-blue);display:grid;place-items:center}.v73-service-card h3{margin:18px 0 7px;color:var(--v73-navy);font-size:1.05rem}.v73-service-card p{margin:0;color:#788a9f;font-size:.74rem;line-height:1.65}.v73-service-card a{position:absolute;left:24px;bottom:20px;display:inline-flex;gap:7px;align-items:center;color:var(--v73-blue);font-size:.64rem;font-weight:900}.v73-service-card a i{transition:transform .2s ease}.v73-service-card:hover a i{transform:translateX(4px)}.v73-service-featured{background:linear-gradient(145deg,#082452,#0a6cf5);border-color:transparent}.v73-service-featured h3{color:#fff}.v73-service-featured p{color:#d0e0f2}.v73-service-featured a{color:#fff}.v73-service-featured .v73-service-icon{background:rgba(255,255,255,.12);color:#b2d4ff}
++
++.v73-product-section{padding:108px 0;background:linear-gradient(135deg,#04192f 0%,#072c60 48%,#0a67d7 100%);color:#fff;overflow:hidden}.v73-product-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:58px;align-items:center}.v73-product-copy h2{color:#fff}.v73-product-copy>p:not(.v73-kicker){max-width:530px;color:#c8d8eb;font-size:.9rem;line-height:1.75;margin:18px 0}.v73-product-features{display:grid;gap:8px;margin:28px 0}.v73-product-features>div{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.045)}.v73-product-features>div>i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#9ecbff}.v73-product-features strong{display:block;font-size:.73rem}.v73-product-features small{display:block;color:#afc3da;font-size:.59rem;margin-top:2px}.v73-browser{border-radius:26px;background:#fff;color:var(--v73-ink);box-shadow:var(--v73-shadow-lg);overflow:hidden}.v73-browser-top{height:50px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--v73-line);background:#f8fbff}.v73-dots{display:flex;gap:5px}.v73-dots span{width:8px;height:8px;border-radius:50%;background:#c7d3e0}.v73-browser-top small{color:#8092a7;font-size:.58rem}.v73-browser-top i{color:#91a0b1}.v73-browser-body{display:grid;grid-template-columns:168px 1fr;min-height:430px}.v73-app-side{padding:18px 12px;background:#f7faff;border-right:1px solid var(--v73-line);display:flex;flex-direction:column;gap:5px}.v73-app-side strong{padding:6px 10px 16px;color:var(--v73-navy);font-size:.78rem}.v73-app-side span{padding:9px;border-radius:10px;color:#7c8fa5;font-size:.6rem;font-weight:700}.v73-app-side span.active{background:#e9f3ff;color:var(--v73-blue)}.v73-app-main{padding:22px}.v73-app-head{display:flex;justify-content:space-between;align-items:flex-start}.v73-app-head small{font-size:.54rem;letter-spacing:.14em;color:#8091a4;font-weight:900}.v73-app-head h3{margin:5px 0 0;font-size:1.12rem;color:var(--v73-navy)}.v73-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#dceaff;color:var(--v73-blue);font-weight:900;font-size:.68rem}.v73-app-progress{margin-top:18px;padding:16px;border-radius:18px;background:linear-gradient(145deg,#0b5cbe,#0a6cf5);color:#fff}.v73-app-progress>span{font-size:.58rem}.v73-app-progress>strong{float:right;font-size:.75rem}.v73-app-progress>div{height:7px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;clear:both;margin:11px 0 8px}.v73-app-progress>div i{display:block;height:100%;background:#fff;border-radius:999px}.v73-app-progress small{color:#d7e6f7;font-size:.56rem}.v73-app-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.v73-app-cards>div{border:1px solid var(--v73-line);border-radius:15px;padding:11px}.v73-app-cards small{display:block;font-size:.53rem;color:#8495a8}.v73-app-cards strong{display:block;color:var(--v73-navy);font-size:.73rem;margin-top:5px}.v73-app-cards em{display:block;font-style:normal;color:var(--v73-blue);font-size:.54rem;margin-top:5px}.v73-app-timeline{margin-top:9px;padding:15px;border:1px solid var(--v73-line);border-radius:16px}.v73-app-timeline>small{font-size:.54rem;letter-spacing:.1em;color:#7f92a8;font-weight:900}.v73-app-timeline>div:nth-of-type(1){display:grid;grid-template-columns:repeat(9,auto);align-items:center;gap:4px;margin:18px 0 7px}.v73-app-timeline span{width:12px;height:12px;border-radius:50%;background:#dfe7f0;border:2px solid #d1dce7}.v73-app-timeline span.done{background:#c5ecd5;border-color:#93d5ad}.v73-app-timeline span.active{background:#c7ddff;border-color:#70adff;box-shadow:0 0 0 4px #edf5ff}.v73-app-timeline i{height:2px;background:#dfe7f0}.v73-timeline-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.v73-timeline-labels span{width:auto;height:auto;border:0;border-radius:0;background:none;font-size:.47rem;color:#8798ab;text-align:center}
++
++.v73-tourism-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:16px}.v73-tourism-main{padding:30px;border-radius:26px;background:linear-gradient(145deg,#eaf3ff,#fff);border:1px solid #d0e1f4;box-shadow:var(--v73-shadow)}.v73-tourism-mark{width:52px;height:52px;border-radius:15px;background:#fff;color:var(--v73-blue);display:grid;place-items:center;box-shadow:0 10px 24px rgba(8,43,92,.08);margin-bottom:20px}.v73-tourism-main small{font-size:.58rem;letter-spacing:.13em;color:var(--v73-blue);font-weight:900}.v73-tourism-main h3{margin:10px 0 10px;font-size:2rem;line-height:1.04;letter-spacing:-.04em;color:var(--v73-navy)}.v73-tourism-main p{color:#75879c;font-size:.8rem;line-height:1.7;max-width:480px}.v73-tourism-main .btn{margin-top:10px}.v73-tourism-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v73-tourism-card{display:grid;grid-template-columns:34px 1fr 24px;gap:10px;align-items:start;padding:19px;border:1px solid var(--v73-line);border-radius:20px;background:#fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.v73-tourism-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(6,32,70,.08);border-color:#c8dbee}.v73-tourism-card>span{width:34px;height:34px;border-radius:11px;background:var(--v73-blue-soft);display:grid;place-items:center;color:var(--v73-blue);font-size:.57rem;font-weight:900}.v73-tourism-card strong{display:block;color:var(--v73-navy);font-size:.77rem}.v73-tourism-card p{margin:4px 0 0;color:#8091a5;font-size:.62rem;line-height:1.55}.v73-tourism-card>i{justify-self:end;color:#9aacbe;font-size:.6rem}
++
++.v73-destinations{background:linear-gradient(135deg,#04172f,#072c60 50%,#094fa9);color:#fff}.v73-dark-head h2{color:#fff}.v73-dark-head>p{color:#c2d3e7}.v73-city-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:220px;gap:11px}.v73-city-card{position:relative;overflow:hidden;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.03));transition:transform .3s ease,background .3s ease,border-color .3s ease}.v73-city-card:hover{transform:translateY(-5px);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.2)}.v73-city-feature{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(165deg,rgba(10,108,245,.35),rgba(255,255,255,.04))}.v73-city-number{position:absolute;top:18px;right:18px;font-size:.56rem;font-weight:900;color:#8fb9e9}.v73-city-card small{font-size:.55rem;color:#9dc2eb;letter-spacing:.13em;font-weight:900}.v73-city-card h3{margin:7px 0 6px;font-size:2rem;letter-spacing:-.05em}.v73-city-feature h3{font-size:3.25rem}.v73-city-card p{margin:0;color:#c6d7e9;font-size:.68rem;line-height:1.6;max-width:360px}.v73-city-card a{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:#fff;font-size:.62rem;font-weight:900}.v73-city-card a i{transition:transform .2s ease}.v73-city-card:hover a i{transform:translateX(4px)}
++
++.v73-visa-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:54px;align-items:start}.v73-lead-text{max-width:540px;color:#718399;font-size:.88rem;line-height:1.75;margin-top:18px}.v73-note{display:flex;gap:11px;margin-top:26px;padding:14px;border:1px solid #d6e5f2;border-radius:17px;background:#f6faff}.v73-note>i{color:var(--v73-blue);margin-top:3px}.v73-note strong{display:block;color:var(--v73-navy);font-size:.69rem}.v73-note span{display:block;color:#7f91a6;font-size:.6rem;line-height:1.5;margin-top:3px}.v73-checklist-card{border:1px solid var(--v73-line);border-radius:24px;background:#fff;box-shadow:var(--v73-shadow);overflow:hidden}.v73-check-head{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--v73-line)}.v73-check-head span{font-size:.58rem;letter-spacing:.13em;color:var(--v73-blue);font-weight:900}.v73-check-head small{font-size:.55rem;color:#91a1b1}.v73-check{display:grid;grid-template-columns:42px 1fr auto;gap:11px;align-items:center;padding:13px 18px;border-bottom:1px solid #edf2f7}.v73-check:last-child{border-bottom:0}.v73-check>i{width:42px;height:42px;border-radius:12px;background:#edf5ff;color:var(--v73-blue);display:grid;place-items:center}.v73-check strong{display:block;color:var(--v73-navy);font-size:.73rem}.v73-check small{display:block;color:#8394a8;font-size:.58rem;margin-top:3px}.v73-check b{font-size:.56rem;color:#91a0b0}
++
++.v73-partner{padding:104px 0;background:linear-gradient(135deg,#071f45,#0a5ec6);color:#fff;overflow:hidden}.v73-partner-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:58px;align-items:center}.v73-partner-copy h2{color:#fff}.v73-partner-copy>p:not(.v73-kicker){max-width:570px;color:#c9d8ea;font-size:.88rem;line-height:1.75;margin:18px 0}.v73-partner-points{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.v73-partner-points span{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:999px;font-size:.6rem}.v73-ticket{position:relative;padding:23px;border-radius:28px;background:#fff;color:var(--v73-ink);box-shadow:var(--v73-shadow-lg);transform:rotate(-1.2deg)}.v73-ticket::after{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);pointer-events:none}.v73-ticket-brand{display:flex;align-items:center;gap:10px}.v73-ticket-brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #d7e5f2}.v73-ticket-brand span{font-size:.72rem;font-weight:900;color:var(--v73-navy);letter-spacing:.05em}.v73-ticket-brand i{margin-left:auto;color:var(--v73-blue);font-size:1rem}.v73-ticket-route{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:36px 0 26px}.v73-ticket-route small{display:block;color:#93a1b1;font-size:.53rem;letter-spacing:.12em;font-weight:900}.v73-ticket-route strong{display:block;color:var(--v73-navy);font-size:1.8rem;letter-spacing:-.04em;margin-top:3px}.v73-ticket-route>i{color:#98a8b9}.v73-ticket-meta{display:flex;gap:7px;flex-wrap:wrap}.v73-ticket-meta span{padding:8px 9px;border-radius:999px;background:#f1f6fb;color:#71859b;font-size:.55rem;font-weight:800}.v73-ticket-stub{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:22px}.v73-ticket-stub div{border-top:1px dashed #c7d6e4}.v73-ticket-stub strong{font-size:.52rem;color:#8a9aad;white-space:nowrap;letter-spacing:.08em}
++
++.v73-mmd-section{background:#eef3f8}.v73-mmd-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:center}.v73-mmd-logo-card{min-height:360px;display:grid;place-items:center;padding:34px;border-radius:30px;background:#fff;border:1px solid #d9e4ee;box-shadow:var(--v73-shadow)}.v73-mmd-logo-card .mmd-logo{display:block;width:min(100%,290px);height:auto;object-fit:contain;image-rendering:auto;transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important;transition:none!important;backface-visibility:visible;will-change:auto}.v73-mmd-copy p:not(.v73-kicker){max-width:660px;color:#72859a;font-size:.88rem;line-height:1.75;margin:18px 0}.v73-mmd-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0}.v73-mmd-facts>div{min-height:100px;padding:14px;border:1px solid #d9e5ef;border-radius:16px;background:#fff}.v73-mmd-facts small{display:block;font-size:.52rem;letter-spacing:.12em;color:var(--v73-blue);font-weight:900}.v73-mmd-facts strong{display:block;color:var(--v73-navy);font-size:.72rem;margin-top:5px}.v73-mmd-facts span{display:block;color:#8192a5;font-size:.57rem;margin-top:3px}.v73-mmd-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.v73-text-link{display:inline-flex;align-items:center;gap:7px;color:var(--v73-blue);font-size:.64rem;font-weight:900}.v73-text-link i{transition:transform .2s ease}.v73-text-link:hover i{transform:translateX(4px)}
++
++.v73-social{background:#fff}.v73-social-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}.v73-testimonial-intro h2{max-width:600px}.v73-testimonial-intro>p:not(.v73-kicker){color:#73869c;font-size:.88rem;line-height:1.75;max-width:550px;margin:18px 0}.v73-testimonial-board{padding:28px;border:1px solid var(--v73-line);border-radius:26px;background:linear-gradient(145deg,#fbfdff,#f1f6fb);box-shadow:var(--v73-shadow)}.v73-testimonial-state{display:flex;justify-content:space-between;align-items:center;gap:12px}.v73-testimonial-state span{display:inline-flex;align-items:center;gap:7px;color:#2c7c53;font-size:.58rem;font-weight:900}.v73-testimonial-state small{color:#8596a8;font-size:.56rem}.v73-testimonial-quote{padding:50px 0 44px;border-bottom:1px solid #dce6ef}.v73-testimonial-quote i{color:#b5d0ec;font-size:2rem}.v73-testimonial-quote p{margin:14px 0 0;color:var(--v73-navy);font-size:1.45rem;line-height:1.28;letter-spacing:-.03em;font-weight:800}.v73-testimonial-footer{display:flex;justify-content:space-between;gap:12px;padding-top:16px;color:#8394a7;font-size:.56rem;font-weight:800}
++
++.v73-team-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.v73-team-card{min-height:270px;padding:24px;border:1px solid var(--v73-line);border-radius:24px;background:#fff;box-shadow:0 12px 30px rgba(6,32,70,.04);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}.v73-team-card:hover{transform:translateY(-5px);box-shadow:0 24px 54px rgba(6,32,70,.09);border-color:#c8dbee}.v73-team-card small{display:block;margin-top:19px;font-size:.55rem;color:var(--v73-blue);font-weight:900;letter-spacing:.11em}.v73-team-card h3{margin:6px 0 8px;color:var(--v73-navy);font-size:1.1rem}.v73-team-card p{margin:0;color:#788a9e;font-size:.72rem;line-height:1.65}.v73-team-avatar,.v73-team-open-icon{width:56px;height:56px;border-radius:18px;background:#e9f2ff;color:var(--v73-blue);display:grid;place-items:center;font-weight:900}.v73-team-featured{background:linear-gradient(145deg,#f3f8ff,#fff);border-color:#cfe1f5}.v73-team-featured .v73-team-avatar{background:#d9eaff}.v73-team-open{background:#f4f7fb}
++
++.v73-faq-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:50px;align-items:start}.v73-faq-grid>div>p:not(.v73-kicker){max-width:500px}.v73-faq-list{display:grid;gap:8px}.v73-faq-list .faq-item{border:1px solid var(--v73-line);border-radius:18px;background:#fff;overflow:hidden}.v73-faq-list .faq-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:transparent;border:0;padding:18px;color:var(--v73-navy);font-size:.75rem;font-weight:800;text-align:left}.v73-faq-list .faq-trigger i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#f0f5fa;color:#8292a4;font-size:.58rem;transition:transform .2s ease,background .2s ease,color .2s ease}.v73-faq-list .faq-item.open .faq-trigger i{background:var(--v73-blue-soft);color:var(--v73-blue);transform:rotate(45deg)}.v73-faq-list .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.v73-faq-list .faq-answer>p{overflow:hidden;margin:0;padding:0 18px;color:#788a9e;font-size:.69rem;line-height:1.7}.v73-faq-list .faq-item.open .faq-answer{grid-template-rows:1fr}.v73-faq-list .faq-item.open .faq-answer>p{padding:0 18px 18px}
++
++.v73-contact{padding:110px 0;background:linear-gradient(135deg,#04192f,#082d62 50%,#0a67d5);color:#fff}.v73-contact-grid{display:grid;grid-template-columns:.84fr 1.16fr;gap:58px;align-items:start}.v73-contact-copy h2{color:#fff}.v73-contact-copy>p:not(.v73-kicker){max-width:530px;color:#c8d8eb;font-size:.88rem;line-height:1.75;margin:18px 0}.v73-contact-links{display:grid;gap:8px;margin-top:28px}.v73-contact-links a,.v73-contact-links>span{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.05)}.v73-contact-links i{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#9fcbff}.v73-contact-links small{display:block;color:#9db3cb;font-size:.53rem;text-transform:uppercase;letter-spacing:.12em}.v73-contact-links strong{display:block;color:#fff;font-size:.69rem;margin-top:2px}.v73-lead-form{background:#fff;color:var(--v73-ink);border:0;border-radius:26px;box-shadow:var(--v73-shadow-lg);padding:22px}.v73-lead-form .form-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--v73-line)}.v73-lead-form .form-head>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--v73-blue-soft);color:var(--v73-blue);font-size:.61rem;font-weight:900}.v73-lead-form .form-head strong{display:block;font-size:.8rem;color:var(--v73-navy)}.v73-lead-form .form-head small{display:block;color:#8091a4;font-size:.57rem;margin-top:2px}.v73-lead-form .form-grid{margin-top:15px}.v73-lead-form .form-grid label{color:#72849a;font-size:.61rem}.v73-lead-form input,.v73-lead-form select,.v73-lead-form textarea{min-height:44px;border:1px solid #d6e3ee;border-radius:13px;background:#fafdff;padding:0 12px;color:var(--v73-navy);font-weight:600}.v73-lead-form textarea{padding-top:10px}.v73-lead-form input:focus,.v73-lead-form select:focus,.v73-lead-form textarea:focus{outline:none;border-color:#9dc8f7;box-shadow:0 0 0 4px rgba(10,108,245,.08);background:#fff}.v73-lead-form .btn{margin-top:14px}.v73-lead-form .form-note{font-size:.55rem;color:#8a9aac;margin:9px 0 0}.v73-lead-form .form-status{margin-top:9px}
++
++.v73-footer{background:#031226;color:#aebfd3;padding:60px 0 18px}.v73-footer-grid{display:grid;grid-template-columns:1.3fr .7fr .85fr .85fr;gap:42px;padding-bottom:40px}.v73-brand-footer strong{color:#fff}.v73-brand-footer small{color:#7890aa}.v73-footer-grid>div>p{max-width:310px;color:#91a7be;font-size:.65rem;line-height:1.7;margin:14px 0 0}.v73-footer-grid>div>strong{display:block;color:#fff;font-size:.61rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}.v73-footer-grid a,.v73-footer-grid span{display:block;margin:8px 0;color:#9bb0c6;font-size:.63rem}.v73-footer-grid a:hover{color:#fff}.v73-footer-bottom{display:flex;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:.54rem}.v73-footer-bottom>div{display:flex;gap:14px}.v73-footer-bottom a{color:#90a6bc}.v73-footer-bottom a:hover{color:#fff}.v73-footer-bottom .site-credit{display:inline-flex;align-items:center;color:#fff;opacity:.5;font-weight:900;letter-spacing:.08em}
++.v73-mobile-bar{display:none}
++.v73-whatsapp{box-shadow:0 16px 36px rgba(7,32,65,.26)}
++
++.js-enabled .v73-page .reveal{opacity:0;transform:translate3d(0,20px,0);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}.js-enabled .v73-page .reveal.is-visible{opacity:1;transform:none}
++@media(max-width:1120px){.v73-page .container{width:min(1180px,calc(100% - 36px))}.v73-nav-links{display:none}.v73-menu{display:grid}.v73-mobile-panel{position:absolute;top:100%;left:0;right:0;display:grid;gap:6px;padding:14px 18px 18px;background:rgba(255,255,255,.98);border-bottom:1px solid var(--v73-line);box-shadow:0 20px 40px rgba(6,32,70,.1);transform:translateY(-16px);opacity:0;pointer-events:none;transition:.24s}.v73-mobile-panel.open{transform:none;opacity:1;pointer-events:auto}.v73-mobile-panel>a:not(.btn){padding:11px 10px;border-radius:10px;color:#46607a;font-size:.72rem;font-weight:800}.v73-mobile-panel>a:not(.btn):hover{background:#f1f6fb;color:var(--v73-blue)}.v73-hero-grid{grid-template-columns:1fr;gap:36px}.v73-start-card{max-width:720px;width:100%;margin:0 auto}.v73-product-grid,.v73-partner-grid,.v73-contact-grid,.v73-social-grid{grid-template-columns:1fr;gap:38px}.v73-product-copy{max-width:780px}.v73-ticket{max-width:720px;width:100%;margin:auto}.v73-mmd-grid{grid-template-columns:1fr}.v73-mmd-logo-card{min-height:280px;max-width:440px;margin:auto}.v73-section-head{grid-template-columns:1fr;gap:16px}.v73-section-head>p{max-width:650px}.v73-visa-grid{grid-template-columns:1fr;gap:30px}.v73-faq-grid{grid-template-columns:1fr;gap:28px}.v73-city-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.v73-city-feature{grid-row:span 2}.v73-footer-grid{grid-template-columns:1.2fr .8fr .8fr}.v73-footer-grid>div:last-child{grid-column:1/-1}}
++@media(max-width:760px){.v73-page .container{width:min(100% - 28px,680px)}.v73-topbar-inner{padding:0 2px}.v73-topbar-links{display:none}.v73-nav{min-height:68px}.v73-brand small{font-size:.48rem}.v73-brand-logo{width:40px;height:40px}.v73-nav-actions .desktop-only{display:none}.v73-menu{display:grid}.v73-hero{padding:48px 0 54px}.v73-hero h1{font-size:clamp(2.8rem,13vw,4.2rem);letter-spacing:-.07em}.v73-hero-lead{font-size:.86rem}.v73-switch{max-width:100%;overflow:auto}.v73-switch .hero-mode{white-space:nowrap;font-size:.63rem;padding:9px 12px}.v73-hero-actions{display:grid;grid-template-columns:1fr;gap:8px}.v73-hero-actions .btn{width:100%}.v73-hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}.v73-hero-meta span{justify-content:center;font-size:.54rem;padding:8px 6px}.v73-start-card{border-radius:22px;padding:16px}.v73-start-head strong{font-size:1.02rem}.v73-start-foot{font-size:.52rem}.v73-trust-grid{grid-template-columns:1fr 1fr}.v73-trust-grid>div{padding:14px 12px}.v73-trust-grid strong{font-size:.71rem}.v73-trust-grid span{font-size:.55rem}.v73-quick-grid{grid-template-columns:1fr}.v73-section{padding:78px 0}.v73-section-head h2,.v73-product-copy h2,.v73-partner-copy h2,.v73-contact-copy h2,.v73-mmd-copy h2,.v73-testimonial-intro h2,.v73-faq-grid>div>h2{font-size:2.55rem}.v73-journey-shell{grid-template-columns:1fr}.v73-journey-list{display:flex;overflow:auto;padding:0}.v73-journey-row{min-width:230px}.v73-journey-detail{padding:23px;border-radius:22px}.v73-journey-detail h3{font-size:1.95rem}.v73-service-grid{grid-template-columns:1fr}.v73-service-card{min-height:215px}.v73-browser-body{grid-template-columns:84px 1fr}.v73-app-side{padding:12px 7px}.v73-app-side strong{font-size:.68rem;padding:4px 7px 12px}.v73-app-side span{padding:8px 7px;font-size:.5rem}.v73-app-main{padding:14px}.v73-app-head h3{font-size:.95rem}.v73-app-cards{grid-template-columns:1fr 1fr}.v73-app-cards>div:last-child{display:none}.v73-city-grid{grid-template-columns:1fr;grid-auto-rows:auto}.v73-city-card,.v73-city-feature{min-height:210px;grid-row:auto}.v73-city-feature h3{font-size:2.5rem}.v73-tourism-grid,.v73-tourism-stack{grid-template-columns:1fr}.v73-tourism-main{padding:24px}.v73-mmd-grid{gap:28px}.v73-mmd-facts{grid-template-columns:1fr}.v73-mmd-actions{display:grid;grid-template-columns:1fr}.v73-mmd-actions .btn{width:100%}.v73-testimonial-board{padding:22px}.v73-testimonial-quote p{font-size:1.2rem}.v73-team-grid{grid-template-columns:1fr}.v73-footer-grid{grid-template-columns:1fr 1fr;gap:28px}.v73-footer-grid>div:first-child{grid-column:1/-1}.v73-footer-bottom{display:grid;gap:10px}.v73-footer-bottom>div{gap:10px;flex-wrap:wrap}.v73-mobile-bar{display:grid!important;position:fixed;left:10px;right:10px;bottom:10px;z-index:90;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;border:1px solid rgba(137,163,191,.25);border-radius:17px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(7,36,78,.16)}.v73-mobile-bar a{display:flex!important;align-items:center;justify-content:center;gap:5px;min-height:40px;border-radius:12px;color:#5b6d82;font-size:.54rem;font-weight:900}.v73-mobile-bar a i{color:var(--v73-blue)}.v73-mobile-bar a:first-child i{color:#25c56d}.v73-whatsapp{display:none}.v73-mmd-logo-card{min-height:240px}.v73-mmd-logo-card .mmd-logo{width:min(80%,240px)}}
++@media(prefers-reduced-motion:reduce){.v73-page .reveal{opacity:1!important;transform:none!important;transition:none!important}.v73-quick,.v73-journey-row,.v73-service-card,.v73-tourism-card,.v73-city-card,.v73-team-card{transition:none!important}.v73-quick:hover,.v73-journey-row:hover,.v73-service-card:hover,.v73-tourism-card:hover,.v73-city-card:hover,.v73-team-card:hover{transform:none!important}.v73-mmd-logo-card .mmd-logo{transition:none!important;transform:none!important;filter:none!important}.v73-mobile-panel{transition:none!important}}
+--- /dev/null	2026-10-02 23:01:24.466930723 +0000
++++ b/public-v73.js	2026-10-02 23:44:00.444634108 +0000
+@@ -0,0 +1,91 @@
++(function(){
++  'use strict';
++  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++  var fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
++  var q=function(s,r){return (r||document).querySelector(s)};
++  var qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
++
++  /* HEVAE Start: bring a few starter choices into the existing WhatsApp form. */
++  var heroForm=q('#heroStartForm');
++  var heroType=q('#heroType'), heroLevel=q('#heroLevel'), heroField=q('#heroField'), heroDestination=q('#heroDestination'), heroTourism=q('#heroTourism');
++  var levelWrap=q('#heroLevelWrap'), fieldWrap=q('#heroFieldWrap'), destinationWrap=q('#heroDestinationWrap'), tourismWrap=q('#heroTourismWrap');
++  var contactType=q('#requestType'), contactLevel=q('#level'), contactField=q('#field'), contactCity=q('#city'), tourismService=q('#tourismService');
++
++  function syncHeroMode(){
++    var tourism=heroType&&heroType.value==='tourism';
++    if(levelWrap)levelWrap.hidden=tourism;
++    if(fieldWrap)fieldWrap.hidden=tourism;
++    if(destinationWrap)destinationWrap.hidden=tourism;
++    if(tourismWrap)tourismWrap.hidden=!tourism;
++  }
++  if(heroType){heroType.addEventListener('change',syncHeroMode);syncHeroMode();}
++  if(heroForm){
++    heroForm.addEventListener('submit',function(e){
++      e.preventDefault();
++      if(contactType)contactType.value=heroType.value;
++      if(heroType.value==='study'){
++        if(contactLevel)contactLevel.value=heroLevel.value;
++        if(contactField)contactField.value=heroField.value;
++        if(contactCity)contactCity.value=heroDestination.value;
++      }else if(tourismService){
++        tourismService.value=heroTourism.value;
++      }
++      if(contactType)contactType.dispatchEvent(new Event('change',{bubbles:true}));
++      var target=q('#contactForm');
++      if(target)target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
++      window.setTimeout(function(){
++        var firstVisible=qa('#contactForm input,#contactForm select,#contactForm textarea').find(function(el){return el.offsetParent!==null && !el.disabled;});
++        if(firstVisible&&typeof firstVisible.focus==='function')firstVisible.focus({preventScroll:true});
++      },reduced?0:450);
++    });
++  }
++
++  /* Interactive 9-step public presentation. */
++  var steps={
++    1:{title:'Orientation',text:'Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.',tag:'Repère essentiel',items:['Un premier diagnostic du projet','Les informations utiles à réunir','Une prochaine action claire'],icon:'fa-compass'},
++    2:{title:'Choix de filière',text:'Structurer le choix de filière et conserver cette information comme repère du dossier.',tag:'Projet · filière',items:['Une filière clairement identifiée','Un objectif cohérent avec le projet','Un choix conservé dans votre espace'],icon:'fa-graduation-cap'},
++    3:{title:'Préparation du dossier',text:'Rassembler, organiser et suivre les pièces nécessaires à la candidature.',tag:'Pièces · préparation',items:['Documents à réunir','Statuts de traitement visibles','Prochaine pièce clairement identifiée'],icon:'fa-folder-tree'},
++    4:{title:'Admission',text:'Suivre la candidature et les éventuelles demandes complémentaires de l’établissement.',tag:'Candidature · réponse',items:['Suivi de la candidature','Demandes complémentaires','Historique des échanges'],icon:'fa-paper-plane'},
++    5:{title:'Visa & formalités',text:'Organiser les pièces et les démarches liées au visa selon les consignes applicables.',tag:'Formalités · contrôle',items:['Pièces du dossier','Vérifications à effectuer','Rappel des sources officielles'],icon:'fa-passport'},
++    6:{title:'Préparation du voyage',text:'Préparer le billet, les bagages, l’adresse d’arrivée et les contacts utiles.',tag:'Logistique · voyage',items:['Checklist de départ','Billet et trajet','Repères pour l’arrivée'],icon:'fa-suitcase-rolling'},
++    7:{title:'Départ',text:'Partir avec les documents essentiels accessibles et une feuille de route claire.',tag:'Embarquement · départ',items:['Documents essentiels','Informations pratiques','Derniers points à vérifier'],icon:'fa-plane-departure'},
++    8:{title:'Arrivée en Russie',text:'Sécuriser les premières heures, rejoindre le logement et retrouver les bons repères.',tag:'Arrivée · premiers jours',items:['Adresse et contacts utiles','Premiers repères','Support si nécessaire'],icon:'fa-location-dot'},
++    9:{title:'Installation',text:'Finaliser l’installation et conserver un canal de suivi pour les dernières actions.',tag:'Installation · suivi',items:['Premiers repères installés','Dernières actions','Canal de suivi conservé'],icon:'fa-house-circle-check'}
++  };
++  var rows=qa('.v73-journey-row'), detailTitle=q('#journeyV73Title'), detailText=q('#journeyV73Text'), detailList=q('#journeyV73List'), detailIcon=q('.v73-detail-icon i'), stepLabel=q('.v73-step-label'), stepState=q('.v73-step-state');
++  function setStep(n){
++    var data=steps[n]; if(!data)return;
++    rows.forEach(function(row){row.classList.toggle('is-active',row.getAttribute('data-step')===String(n));});
++    if(detailTitle)detailTitle.textContent=data.title;
++    if(detailText)detailText.textContent=data.text;
++    if(detailIcon)detailIcon.className='fa-solid '+data.icon;
++    if(stepLabel)stepLabel.textContent='ÉTAPE '+String(n).padStart(2,'0');
++    if(stepState)stepState.innerHTML='<i></i> '+data.tag;
++    if(detailList)detailList.innerHTML=data.items.map(function(item){return '<div><i class="fa-solid fa-check"></i><span>'+item+'</span></div>';}).join('');
++  }
++  rows.forEach(function(row){
++    row.addEventListener('click',function(){setStep(Number(row.getAttribute('data-step')||1));});
++    row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setStep(Number(row.getAttribute('data-step')||1));}});
++  });
++  setStep(1);
++
++  /* Lightweight pointer depth on the product panel only. */
++  if(!reduced&&fine){
++    var cards=qa('.v73-quick,.v73-service-card,.v73-tourism-card,.v73-team-card');
++    cards.forEach(function(el){
++      el.addEventListener('pointermove',function(e){
++        var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
++        el.style.transform='perspective(900px) rotateX('+(-py*1.6).toFixed(2)+'deg) rotateY('+(px*2).toFixed(2)+'deg) translateY(-4px)';
++      });
++      el.addEventListener('pointerleave',function(){el.style.removeProperty('transform');});
++    });
++  }
++
++  /* Never animate the official MMD logo itself. */
++  var mmd=q('.v73-mmd-logo-card .mmd-logo');
++  if(mmd){
++    mmd.style.transform='none';
++    mmd.style.filter='none';
++    mmd.style.opacity='1';
++  }
++})();
+--- /dev/null	2026-10-02 23:01:24.466930723 +0000
++++ b/HEVAE-v7.3.0-DEPLOIEMENT.md	2026-10-02 23:44:58.304825972 +0000
+@@ -0,0 +1,57 @@
++# HEVAE V7.3.0 — Déploiement et développement local
++
++## Objectif
++
++V7.3 améliore principalement l'expérience publique HEVAE. L'espace étudiant, le back-office et Supabase ne sont pas modifiés fonctionnellement par cette phase.
++
++## Patch local
++
++La branche de travail attend une base V7.2.0.
++
++```powershell
++git status
++git branch
++```
++
++La branche attendue :
++
++```text
++feature/v7.1-public-redesign
++```
++
++Puis, depuis la racine du projet :
++
++```powershell
++git apply HEVAE-v7.3.0-public-product-experience.patch
++npm run check
++npm run build
++npm run dev
++```
++
++Ouvrir :
++
++```text
++http://localhost:4173/
++```
++
++## Après validation
++
++```powershell
++git status
++git add index.html package.json tools/check.mjs tools/build.mjs VERSION public-v73.css public-v73.js HEVAE-v7.3.0-DEPLOIEMENT.md HEVAE-v7.3.0-PUBLIC-PRODUCT-RAPPORT.md
++
++git commit -m "feat: redesign HEVAE public product experience"
++git push -u origin feature/v7.1-public-redesign
++```
++
++## Netlify
++
++Ne pas déployer avant validation locale. Le ZIP Netlify V7.3.0 contient directement les fichiers statiques et peut remplacer la version publique après validation.
++
++## Supabase
++
++Aucune migration SQL n'est requise pour V7.3.0.
++
++## Logo MMD
++
++Le fichier officiel `Image/MMD.png` est conservé tel quel. L'image elle-même n'est ni transformée, ni filtrée, ni animée. Le conteneur est également statique afin d'éviter les effets de rasterisation pouvant donner une impression de dégradation lors d'animations répétées.
+--- /dev/null	2026-10-02 23:01:24.466930723 +0000
++++ b/HEVAE-v7.3.0-PUBLIC-PRODUCT-RAPPORT.md	2026-10-02 23:44:58.305966498 +0000
+@@ -0,0 +1,50 @@
++# HEVAE V7.3.0 — Public Product Experience
++
++## Pourquoi cette phase
++
++La comparaison avec Heva Billets montre surtout une différence de grammaire produit : l'utilisateur y rencontre immédiatement une action principale, une interface concrète, des fonctionnalités lisibles, un parcours court et des points de contact. V7.3 rapproche HEVAE de cette logique sans reprendre l'identité, les contenus ou le design de Heva Billets.
++
++## Changements
++
++- Hero dark product-first avec sélecteur Études / Tourisme.
++- Bloc "HEVAE START" avec quelques choix réels qui alimentent le formulaire WhatsApp existant.
++- Barre d'actions rapides.
++- Parcours public en 9 étapes avec détail interactif.
++- Grille de services plus dense et orientée actions.
++- Aperçu de l'espace étudiant sous forme de faux navigateur, sans données opérationnelles.
++- Espace Tourisme mieux structuré.
++- Catalogue de destinations compact et fonctionnel.
++- Bloc repères administratifs plus explicite.
++- Partenariat Heva Billets présenté comme service complémentaire et distinct.
++- Bloc institutionnel MMD plus visible avec lien vers `https://mmd-farafinna.com/`.
++- Témoignages : aucun faux avis ajouté ; zone prête à recevoir des retours vérifiés.
++- Équipe : uniquement les personnes réellement documentées.
++- FAQ et contact plus orientés conversion.
++
++## Correctif MMD
++
++`Image/MMD.png` est conservé sans modification.
++
++Aucun `transform`, `filter`, `opacity`, `animation`, ou tilt ne s'applique au logo officiel. Le style utilisé est volontairement statique :
++
++- `object-fit: contain`
++- `image-rendering: auto`
++- `transform: none !important`
++- `filter: none !important`
++- `opacity: 1 !important`
++- `transition: none !important`
++- `will-change: auto`
++
++Cela évite d'utiliser le logo comme cible d'animation.
++
++## Validation
++
++- `npm run check` : OK
++- `npm run build` : OK
++- JavaScript : OK
++- Références locales : OK
++- IDs dupliqués : aucun détecté
++- Clés secrètes : aucune détectée
++- Migration Supabase : aucune
++
++La validation Chromium headless automatique n'a pas été retenue comme preuve visuelle, car l'environnement de travail présente des limitations de processus navigateur. Le contrôle final de rendu reste à faire dans Chrome sur le poste de développement.

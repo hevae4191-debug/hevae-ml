@@ -1,0 +1,216 @@
+/* HEVAE V7.2 — product-grade public experience */
+:root{
+  --v72-blue:#1267e8;
+  --v72-blue-2:#2b83ff;
+  --v72-navy:#071f45;
+  --v72-ink:#10233e;
+  --v72-muted:#6f8097;
+  --v72-line:#e3ebf5;
+  --v72-soft:#f3f7fc;
+  --v72-radius:28px;
+}
+
+/* Product-first type scale */
+.hero-content h1,
+.section-head h2,
+.feature-copy h2,
+.visa-main h2,
+.pricing-copy h2,
+.partner-copy h2,
+.faq-intro h2,
+.cta-copy h2{
+  font-family:var(--font-body);
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.98;
+}
+.hero-content h1 em,
+.section-head h2 em,
+.feature-copy h2 em,
+.visa-main h2 em,
+.pricing-copy h2 em,
+.partner-copy h2 em,
+.faq-intro h2 em,
+.cta-copy h2 em{
+  font-family:var(--font-body);
+  font-style:normal;
+  color:var(--v72-blue);
+  position:relative;
+  white-space:nowrap;
+}
+.hero-content h1 em::after,
+.section-head h2 em::after,
+.feature-copy h2 em::after,
+.visa-main h2 em::after,
+.pricing-copy h2 em::after,
+.partner-copy h2 em::after,
+.faq-intro h2 em::after,
+.cta-copy h2 em::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:10%;
+  bottom:-.04em;
+  height:.08em;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(18,103,232,.34),rgba(18,103,232,0));
+}
+
+/* Header: compact, crisp and product-oriented */
+.site-header{background:rgba(250,252,255,.92);border-bottom-color:rgba(218,229,243,.5)}
+.nav-wrap{min-height:72px;gap:22px}
+.desktop-nav{padding:5px;border:1px solid rgba(208,220,236,.8);border-radius:999px;background:rgba(255,255,255,.78);gap:2px;box-shadow:0 7px 22px rgba(8,43,92,.04)}
+.desktop-nav a{padding:9px 12px;border-radius:999px;font-size:.74rem;color:#50647d}
+.desktop-nav a::after{display:none}
+.desktop-nav a:hover,.desktop-nav a.is-current{background:#eef5ff;color:var(--v72-blue)}
+.nav-actions .btn{min-height:43px}
+.site-header.is-compact{box-shadow:0 12px 34px rgba(8,43,92,.08)}
+.site-header.is-compact .nav-wrap{min-height:64px}
+
+/* Hero becomes a product entry point, not only a presentation */
+.hero-section{
+  padding:72px 0 82px;
+  background:
+    radial-gradient(circle at 80% 15%,rgba(43,131,255,.12),transparent 28%),
+    radial-gradient(circle at 15% 85%,rgba(18,103,232,.07),transparent 25%),
+    linear-gradient(180deg,#fff 0%,#f5f9ff 100%);
+}
+.hero-grid{gap:58px;grid-template-columns:minmax(0,1.05fr) minmax(430px,.95fr)}
+.hero-content{max-width:720px}
+.hero-content h1{font-size:clamp(3.2rem,6.4vw,5.8rem);max-width:740px;margin:18px 0 20px}
+.hero-lead{max-width:600px;font-size:1rem;line-height:1.75}
+.hero-actions{margin-top:26px}
+.hero-actions .btn-primary{min-width:198px}
+.hero-mode-switch{margin-bottom:16px;padding:4px;box-shadow:0 10px 26px rgba(8,43,92,.06)}
+.hero-mode{padding:10px 15px}
+.hero-meta{gap:10px;margin-top:19px}
+.hero-meta span{padding:8px 11px;border:1px solid rgba(215,226,240,.9);background:rgba(255,255,255,.72);border-radius:999px;font-size:.68rem}
+.hero-scroll-cue{margin-top:22px}
+
+.portal-preview{max-width:700px;width:100%;margin-inline:auto}
+.portal-window{transform:none;border-radius:30px;border-color:#d7e4f2;box-shadow:0 34px 90px rgba(4,29,63,.16);position:relative}
+.portal-window::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.portal-top{height:56px;background:#f8fbff}
+.portal-body{padding:24px}
+.portal-status-card{border-radius:22px;background:linear-gradient(145deg,#071f45,#1267e8 72%,#2b83ff);box-shadow:0 20px 36px rgba(7,31,69,.2)}
+.portal-grid{grid-template-columns:1.05fr .95fr;gap:12px}
+.portal-panel{border-radius:18px;background:#fff}
+.floating-chip{padding:9px 12px;background:rgba(255,255,255,.96);box-shadow:0 20px 44px rgba(8,43,92,.15);font-size:.63rem}
+.chip-one{left:-34px;top:18%}.chip-two{right:-30px;bottom:11%}
+
+/* Quick launch bar: like a product console */
+.quick-actions{margin-top:-28px;margin-bottom:14px}
+.quick-actions-grid{gap:10px}
+.quick-action{grid-template-columns:46px 1fr auto;min-height:82px;padding:14px 17px;border-radius:20px;box-shadow:0 18px 42px rgba(8,43,92,.09)}
+.quick-action-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#eaf3ff,#f5f9ff);font-size:1rem}
+.quick-action strong{font-size:.73rem}.quick-action small{font-size:.59rem}
+.quick-action-arrow{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid #d8e4f1;background:#fff}
+
+/* Trust strip turns into a clean product ribbon */
+.trust-strip{background:#fbfdff}
+.trust-grid{grid-template-columns:repeat(4,1fr)}
+.trust-grid>div{padding:20px 18px}
+.trust-grid strong{font-size:.82rem}.trust-grid span{font-size:.64rem}
+
+/* Platform bar as a compact product status rail */
+.platform-bar{background:#071f45;color:#fff}
+.platform-bar-grid{gap:10px}
+.platform-pill{border-color:rgba(255,255,255,.12)!important;background:rgba(255,255,255,.055)!important;border-radius:18px!important}
+.platform-pill:hover{background:rgba(255,255,255,.09)!important;transform:translateY(-2px)}
+
+/* Sections: more contrast, less editorial whitespace */
+.section{padding:98px 0}
+.section-head{margin-bottom:38px}
+.section-head p{font-size:.9rem;line-height:1.75}
+.section-head-row{gap:32px}
+
+/* Cards are more tactile and structured */
+.journey-grid,.service-grid,.tourism-grid,.team-grid{gap:12px}
+.journey-card,.service-card,.tourism-card,.team-card,.structure-card,.lead-form,.partner-card,.testimonial-shell{border-radius:24px}
+.journey-card,.service-card,.tourism-card,.team-card{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .28s ease}
+.journey-card:hover,.service-card:hover,.tourism-card:hover,.team-card:hover{transform:translateY(-7px);box-shadow:0 24px 54px rgba(8,43,92,.13)}
+.journey-card{min-height:230px;padding:24px;background:rgba(255,255,255,.98)}
+.journey-feature{grid-column:span 1;background:linear-gradient(145deg,#f8fbff,#edf5ff);border-color:#cfe0f4}
+.journey-number{font-weight:900;color:#9db2cb}
+.journey-icon,.service-card>span,.tourism-card>span{box-shadow:0 10px 22px rgba(18,103,232,.09)}
+.service-card{min-height:218px;padding:22px}
+.service-card small{color:#96a5b7}
+.service-card a,.tourism-card a{display:inline-flex;align-items:center;gap:6px}
+
+/* Make the dark app preview a stronger product section */
+.section-dark{background:linear-gradient(135deg,#041a39 0%,#07295a 48%,#0a56ae 100%)}
+.dashboard-preview{border-radius:28px!important}
+.feature-list{gap:10px}
+.feature-list>div{padding:12px 14px;border-radius:17px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09)}
+
+/* Destinations feel like a discoverable catalog */
+.city-card{border-radius:24px;box-shadow:0 18px 46px rgba(8,43,92,.12);transition:transform .35s ease,box-shadow .35s ease}
+.city-card:hover{transform:translateY(-7px);box-shadow:0 28px 62px rgba(8,43,92,.16)}
+.city-content{padding:26px}
+.city-content h3{font-family:var(--font-body);font-weight:800;letter-spacing:-.04em}
+
+/* MMD section becomes an institutional bridge */
+.structure-section{background:#f4f8fd}
+.structure-card{padding:0;overflow:hidden;background:#fff;border:1px solid #dce7f3}
+.mmd-logo-wrap{background:#fff;border:1px solid #dde7f2;box-shadow:0 24px 56px rgba(8,43,92,.1)}
+.mmd-logo-wrap img{max-width:74%;height:auto}
+.mmd-site-card{border:1px solid #dce7f3;background:#fbfdff}
+
+/* Team / testimonials: more confident and less placeholder-like */
+.social-proof-section{background:#fff}
+.testimonial-shell{box-shadow:0 24px 62px rgba(8,43,92,.08)}
+.testimonial-placeholder{transition:background .25s ease,transform .25s ease}
+.testimonial-placeholder:hover{background:#f5f9ff}
+.team-card-featured{background:linear-gradient(145deg,#fff,#eef6ff)}
+
+/* CTA as a clear conversion end-cap */
+.cta-section{position:relative;overflow:hidden}
+.cta-section::before{content:"";position:absolute;width:500px;height:500px;right:-220px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(18,103,232,.2),transparent 68%);pointer-events:none}
+.cta-grid{position:relative;z-index:1}
+.lead-form{box-shadow:0 32px 80px rgba(8,43,92,.14);border-color:#d8e5f2}
+.form-grid input,.form-grid select,.form-grid textarea{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{outline:none;border-color:#9ec7fa;box-shadow:0 0 0 4px rgba(18,103,232,.09);background:#fff}
+
+/* Accessibility + reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .journey-card,.service-card,.tourism-card,.team-card,.city-card,.platform-pill{transition:none!important}
+  .journey-card:hover,.service-card:hover,.tourism-card:hover,.team-card:hover,.city-card:hover{transform:none!important}
+}
+
+@media(max-width:1100px){
+  .desktop-nav{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .hero-content{max-width:900px}
+  .portal-preview{max-width:760px}
+}
+
+@media(max-width:760px){
+  .hero-section{padding:48px 0 56px}
+  .hero-content h1{font-size:clamp(2.65rem,13vw,4.1rem);letter-spacing:-.06em}
+  .hero-lead{font-size:.88rem}
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .hero-meta span{font-size:.59rem;justify-content:center;padding:8px 7px}
+  .portal-window{border-radius:22px}
+  .portal-body{padding:15px}
+  .portal-grid{grid-template-columns:1fr 1fr}
+  .floating-chip{display:none}
+  .quick-actions{margin-top:0;padding-top:10px}
+  .quick-action{min-height:72px;border-radius:17px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-grid>div{padding:15px 12px}
+  .section{padding:78px 0}
+  .section-head h2,.feature-copy h2,.visa-main h2,.pricing-copy h2,.partner-copy h2,.faq-intro h2,.cta-copy h2{font-size:2.3rem}
+  .journey-card,.service-card,.tourism-card,.team-card{border-radius:20px}
+  .journey-card{min-height:194px;padding:20px}
+  .service-card{min-height:205px;padding:20px}
+  .city-card{min-height:225px}
+  .partner-card{padding:24px 18px}
+  .cta-copy h2{max-width:420px}
+}
+
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .quick-action{position:relative;overflow:hidden}
+  .quick-action::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(220px circle at var(--v72-x,50%) var(--v72-y,50%),rgba(18,103,232,.12),transparent 65%)}
+  .quick-action:hover::after{opacity:1}
+  .portal-window{will-change:transform}
+}

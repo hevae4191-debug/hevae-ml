@@ -1,0 +1,48 @@
+/* HEVAE ML V7.4.3 — MMD logo clarity refinement
+   Uses the official Image/MMD.png asset unchanged.
+   Display-only fix: larger native-resolution rendering, no filters/transforms.
+*/
+
+.structure-brand-panel .mmd-logo-wrap{
+  width:290px!important;
+  height:290px!important;
+  max-width:100%;
+  padding:4px!important;
+  border-radius:34px!important;
+  background:#fff!important;
+  border:1px solid rgba(10,57,109,.10)!important;
+  box-shadow:0 22px 54px rgba(8,43,92,.10)!important;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.structure-brand-panel .mmd-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:0!important;
+  filter:none!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  will-change:auto!important;
+  image-rendering:auto!important;
+}
+
+@media(max-width:1020px){
+  .structure-brand-panel .mmd-logo-wrap{width:250px!important;height:250px!important}
+}
+
+@media(max-width:680px){
+  .structure-brand-panel .mmd-logo-wrap{
+    width:220px!important;
+    height:220px!important;
+    padding:3px!important;
+    border-radius:28px!important;
+    margin-inline:auto;
+  }
+}
