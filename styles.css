@@ -915,3 +915,39 @@ section[id]{scroll-margin-top:108px}
 @media(max-width:980px){.entity-grid{grid-template-columns:1fr;gap:24px}.entity-facts{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.entity-grid{gap:20px}.entity-facts{grid-template-columns:1fr;padding:8px;border-radius:20px}.entity-fact{min-height:118px}.entity-tags{gap:6px}.entity-tags span{font-size:.54rem}.mmd-logo-wrap{width:132px;height:132px;border-radius:24px;padding:11px}.mmd-site-card{grid-template-columns:38px 1fr 30px}.mmd-site-icon{width:38px;height:38px}.mmd-actions{display:grid;grid-template-columns:1fr;align-items:start}.mmd-actions .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.entity-fact,.mmd-logo-wrap,.mmd-site-card .icon-link{transition:none}.entity-fact:hover,.mmd-logo-wrap:hover{transform:none}}
+
+
+/* V7.4.5 — mobile overflow guard
+   Constrain intrinsic grid/flex content on narrow viewports instead of hiding
+   legitimate content. Public-only CSS; no app/admin/Supabase changes. */
+@media (max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  *,*::before,*::after{min-width:0}
+  .container,
+  .section>.container,
+  .cta-grid,
+  .partner-card,
+  .cta-copy,
+  .contact-copy-panel,
+  .lead-form,
+  .partner-copy,
+  .partner-points,
+  .contact-lines{width:100%;max-width:100%;min-width:0}
+  .cta-copy h2,
+  .cta-copy p,
+  .contact-copy-panel h2,
+  .contact-copy-panel p,
+  .contact-lines strong,
+  .partner-copy h2,
+  .partner-copy p{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+  .contact-lines a,
+  .contact-lines>span{min-width:0;max-width:100%}
+  .contact-lines a>span,
+  .contact-lines>span>span{min-width:0;max-width:100%}
+  .lead-form input,
+  .lead-form select,
+  .lead-form textarea,
+  .lead-form .btn{min-width:0;max-width:100%}
+  #partenaire .partner-points{align-items:flex-start}
+  #partenaire .partner-points span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
