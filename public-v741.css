@@ -1,0 +1,302 @@
+/* HEVAE ML V7.4.1 — public refinement pass
+   Focus: logo clarity, readable contact/FAQ framing, app-store badges,
+   stronger product-like hero motion and higher-fidelity micro-interactions.
+*/
+
+/* -------------------- logo clarity -------------------- */
+.brand-logo{
+  width:44px!important;
+  height:44px!important;
+  aspect-ratio:1/1;
+  object-fit:cover!important;
+  object-position:center;
+  image-rendering:auto;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.portal-brand img,.dash-logo img{
+  width:26px!important;
+  height:26px!important;
+  aspect-ratio:1/1;
+  object-fit:cover!important;
+  object-position:center;
+  image-rendering:auto;
+}
+
+/* -------------------- flagship hero motion -------------------- */
+.hero-section{isolation:isolate}
+.hero-photo-bg img{
+  transform:scale(1.06)!important;
+  animation:v741-hero-breathe 15s ease-in-out infinite alternate;
+}
+.hero-section::before{
+  background:
+    radial-gradient(circle at 75% 26%,rgba(72,163,255,.24),transparent 24%),
+    radial-gradient(circle at 24% 72%,rgba(7,101,220,.22),transparent 30%),
+    linear-gradient(115deg,rgba(0,13,31,.56),transparent 60%);
+}
+.hero-section::after{
+  animation:v741-ring-drift 13s ease-in-out infinite alternate;
+}
+.hero-content{
+  animation:v741-content-in .95s cubic-bezier(.18,.78,.2,1) both;
+}
+.hero-content .hero-mode-switch{animation:v741-content-in .7s .04s cubic-bezier(.18,.78,.2,1) both}
+.hero-content .eyebrow{animation:v741-content-in .72s .1s cubic-bezier(.18,.78,.2,1) both}
+.hero-content h1{animation:v741-content-in .78s .16s cubic-bezier(.18,.78,.2,1) both}
+.hero-content .hero-lead{animation:v741-content-in .78s .23s cubic-bezier(.18,.78,.2,1) both}
+.hero-content .hero-actions{animation:v741-content-in .78s .3s cubic-bezier(.18,.78,.2,1) both}
+.hero-content .hero-meta{animation:v741-content-in .78s .37s cubic-bezier(.18,.78,.2,1) both}
+.hero-content .hero-status-rail{animation:v741-content-in .78s .44s cubic-bezier(.18,.78,.2,1) both}
+
+.hero-status-rail{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  max-width:690px;
+  margin-top:14px;
+}
+.hero-status-rail>span{
+  display:grid;
+  grid-template-columns:30px 1fr;
+  grid-template-rows:auto auto;
+  column-gap:9px;
+  padding:11px 12px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:15px;
+  background:rgba(4,25,51,.34);
+  backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px rgba(0,0,0,.12);
+}
+.hero-status-rail i{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  grid-row:1/-1;background:rgba(255,255,255,.1);color:#a9d2ff;
+}
+.hero-status-rail b{font-size:.61rem;color:#fff;align-self:end}
+.hero-status-rail small{font-size:.5rem;color:rgba(255,255,255,.6);margin-top:2px}
+
+.portal-preview{transform:translateZ(0)}
+.portal-window{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 38px 100px rgba(0,0,0,.28)!important;
+  border-color:rgba(255,255,255,.5)!important;
+}
+.portal-window::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:7;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 18%,transparent 82%,rgba(0,24,55,.12));
+  opacity:.65;
+}
+.portal-window::after{
+  content:"";
+  position:absolute;
+  left:-22%;top:0;width:18%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);
+  transform:skewX(-17deg);
+  pointer-events:none;
+  z-index:8;
+  animation:v741-window-sheen 6.5s ease-in-out infinite;
+}
+.timeline-mini .active{
+  box-shadow:0 0 0 0 rgba(10,108,245,.42);
+  animation:v741-pulse 2.2s ease-out infinite;
+}
+.timeline-mini .line.done{background:linear-gradient(90deg,#3f9bff,#0a6cf5)}
+.progress span{position:relative;overflow:hidden}
+.progress span::after{
+  content:"";position:absolute;inset:0 -35% 0 auto;width:35%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),transparent);
+  animation:v741-progress-sheen 2.8s ease-in-out infinite;
+}
+.portal-command-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(8,43,92,.08);
+}
+.portal-command-row span{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:31px;padding:7px 6px;border:1px solid rgba(8,43,92,.08);
+  border-radius:10px;background:#f8fbff;color:#68809b;font-size:.48rem;font-weight:800;
+  transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+}
+.portal-command-row span i{color:var(--blue);font-size:.58rem}
+.portal-command-row span:hover{transform:translateY(-2px);background:#fff;color:var(--navy);border-color:#bfd6ef}
+
+/* -------------------- App Store / Google Play badges -------------------- */
+.partner-actions{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin-top:22px}
+.store-badges{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.app-badge{
+  min-width:150px;
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;
+  color:#fff;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px rgba(0,0,0,.12);
+  transition:transform .28s cubic-bezier(.18,.78,.2,1),background .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.app-badge>i{font-size:1.35rem;flex:0 0 auto;color:#fff}
+.app-badge span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.app-badge small{font-size:.42rem;line-height:1;color:rgba(255,255,255,.58);letter-spacing:.08em;font-weight:800}
+.app-badge strong{font-size:.69rem;line-height:1.15;color:#fff}
+.app-badge:hover{transform:translateY(-3px);background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);box-shadow:0 20px 42px rgba(0,0,0,.18)}
+
+/* -------------------- FAQ: framed cards, not a loose line list -------------------- */
+#faq{background:transparent!important}
+#faq .faq-layout{gap:28px;align-items:stretch}
+#faq .faq-intro{
+  position:relative;
+  top:auto;
+  align-self:start;
+  padding:28px;
+  border:1px solid rgba(10,57,109,.1);
+  border-radius:25px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 22px 55px rgba(5,31,64,.08);
+  backdrop-filter:blur(12px);
+}
+#faq .faq-intro h2{font-size:clamp(2.15rem,4.2vw,3.45rem)}
+#faq .faq-list{
+  display:grid;
+  gap:10px;
+  border-top:0;
+}
+#faq .faq-item{
+  overflow:hidden;
+  border:1px solid rgba(10,57,109,.11)!important;
+  border-radius:18px;
+  background:rgba(255,255,255,.95)!important;
+  box-shadow:0 12px 30px rgba(5,31,64,.05);
+}
+#faq .faq-trigger{padding:18px 18px;font-size:.81rem}
+#faq .faq-trigger i{flex:0 0 28px}
+#faq .faq-answer>p{padding-right:18px}
+#faq .faq-item.open .faq-trigger{background:#f9fbfe}
+#faq .faq-item.open .faq-answer>p{padding-bottom:18px}
+
+/* -------------------- contact: readable text against photography -------------------- */
+#contact{background:transparent!important}
+#contact::after{background:linear-gradient(115deg,rgba(1,15,33,.94),rgba(3,31,67,.88) 53%,rgba(1,12,27,.94))!important}
+#contact .cta-grid{gap:26px;align-items:stretch}
+#contact .cta-copy{height:100%}
+.contact-copy-panel{
+  height:100%;
+  padding:30px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(3,20,42,.82),rgba(4,37,77,.68));
+  box-shadow:0 32px 90px rgba(0,0,0,.2);
+  backdrop-filter:blur(16px);
+}
+#contact .contact-copy-panel h2{font-size:clamp(2.4rem,4.8vw,4.05rem);margin-top:14px}
+#contact .contact-copy-panel p{max-width:620px;color:rgba(255,255,255,.76)}
+#contact .contact-lines{gap:9px;margin-top:24px}
+#contact .contact-lines a,#contact .contact-lines>span{
+  min-height:59px;
+  padding:9px 11px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  background:rgba(255,255,255,.065);
+  transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+#contact .contact-lines a:hover{transform:translateX(4px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+#contact .contact-lines i{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.11);color:#9dcbff;flex:0 0 37px}
+#contact .contact-lines small{color:rgba(255,255,255,.54)}
+#contact .contact-lines strong{color:#fff}
+#contact .lead-form{
+  width:100%;
+  max-width:690px;
+  justify-self:end;
+  padding:28px;
+  border:1px solid rgba(255,255,255,.56)!important;
+  border-radius:28px;
+  box-shadow:0 36px 100px rgba(0,0,0,.28)!important;
+  background:rgba(255,255,255,.985)!important;
+}
+#contact .lead-form .form-grid{gap:12px}
+#contact .lead-form input,#contact .lead-form select,#contact .lead-form textarea{min-height:47px;border-radius:14px;background:#fbfdff}
+#contact .lead-form textarea{min-height:96px}
+#contact .lead-form>.btn{min-height:54px}
+
+/* -------------------- richer card interaction, inspired by product dashboards -------------------- */
+.v741-tilt{transform-style:preserve-3d;will-change:transform}
+.v741-tilt::before{pointer-events:none}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+  .portal-preview,.partner-visual,.journey-interactive .journey-card,.service-card,.city-card,.quick-action,.team-card,.partner-card,.dashboard-preview{
+    will-change:transform;
+  }
+}
+
+@keyframes v741-hero-breathe{0%{transform:scale(1.06)}100%{transform:scale(1.115)}}
+@keyframes v741-ring-drift{0%{transform:translate3d(0,0,0) rotate(0deg)}100%{transform:translate3d(-9px,10px,0) rotate(4deg)}}
+@keyframes v741-window-sheen{0%,62%{left:-24%;opacity:0}70%{opacity:.7}86%,100%{left:128%;opacity:0}}
+@keyframes v741-progress-sheen{0%,42%{transform:translateX(-140%)}78%,100%{transform:translateX(340%)}}
+@keyframes v741-pulse{0%,100%{box-shadow:0 0 0 0 rgba(10,108,245,.0)}45%{box-shadow:0 0 0 8px rgba(10,108,245,.12)}}
+@keyframes v741-content-in{from{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+@media(max-width:1020px){
+  .hero-status-rail{max-width:none}
+  #contact .lead-form{max-width:none;justify-self:stretch}
+}
+@media(max-width:760px){
+  .hero-status-rail{grid-template-columns:1fr;gap:7px;margin-top:10px}
+  .hero-status-rail>span{padding:10px}
+  .portal-command-row{grid-template-columns:repeat(2,1fr)}
+  .partner-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .partner-actions>.btn{width:100%;justify-content:center}
+  .store-badges{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .app-badge{min-width:0;width:100%;padding:7px 8px}
+  .app-badge>i{font-size:1.12rem}
+  .app-badge small{font-size:.36rem}
+  .app-badge strong{font-size:.58rem}
+  #faq .faq-layout{gap:18px}
+  #faq .faq-intro{padding:22px;border-radius:21px}
+  #faq .faq-list{gap:8px}
+  #faq .faq-item{border-radius:16px}
+  #faq .faq-trigger{padding:16px 14px;font-size:.76rem}
+  #faq .faq-answer>p{padding-right:14px;font-size:.71rem}
+  #contact .cta-grid{gap:15px}
+  .contact-copy-panel{padding:22px;border-radius:22px}
+  #contact .contact-copy-panel h2{font-size:2.2rem}
+  #contact .lead-form{padding:20px;border-radius:22px}
+  #contact .lead-form .form-head{padding-bottom:15px;margin-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-photo-bg img,.hero-section::after,.hero-content>* ,.portal-window::after,.timeline-mini .active,.progress span::after{animation:none!important}
+  .app-badge:hover,#contact .contact-lines a:hover{transform:none}
+}
+
+
+/* -------------------- Heva Billets mark clarity -------------------- */
+#partenaire .heva-mark-card{
+  width:190px!important;
+  height:190px!important;
+  padding:10px!important;
+  transform:none!important;
+  animation:none!important;
+  will-change:auto!important;
+}
+#partenaire .heva-mark-card img{
+  width:100%!important;
+  height:100%!important;
+  display:block;
+  object-fit:contain!important;
+  object-position:center;
+  border-radius:25px;
+  image-rendering:auto;
+}
+@media(max-width:680px){
+  #partenaire .heva-mark-card{width:160px!important;height:160px!important}
+}

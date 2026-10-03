@@ -1,0 +1,215 @@
+/* HEVAE ML V7.4.4 — flagship hero refinement + HEVAE logo clarity
+   Public experience only. Existing Supabase/app/admin architecture is untouched.
+   Image/logo.JPG remains the source asset; Image/logo-hd.webp is a higher-quality
+   display crop for the public brand mark, without changing the brand artwork. */
+
+/* -------------------- HEVAE brand clarity -------------------- */
+.brand-logo{
+  width:46px!important;
+  height:46px!important;
+  aspect-ratio:1/1;
+  object-fit:cover!important;
+  object-position:center;
+  display:block;
+  border-radius:50%;
+  transform:none!important;
+  image-rendering:auto;
+  -webkit-backface-visibility:visible;
+  backface-visibility:visible;
+  transition:box-shadow .32s ease,border-color .32s ease!important;
+}
+.brand:hover .brand-logo{
+  transform:none!important;
+  border-color:#b9d3ee!important;
+  box-shadow:0 8px 22px rgba(8,43,92,.18),0 0 0 4px rgba(11,99,232,.07)!important;
+}
+.portal-brand img,.dash-logo img{
+  width:28px!important;
+  height:28px!important;
+  aspect-ratio:1/1;
+  object-fit:cover!important;
+  object-position:center;
+  display:block;
+  border-radius:50%;
+  transform:none!important;
+  image-rendering:auto;
+}
+
+/* -------------------- hero: deeper layered motion -------------------- */
+.hero-section{
+  --v744-px:0px;
+  --v744-py:0px;
+  --v744-glow:0;
+  isolation:isolate;
+}
+.hero-photo-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(120deg,transparent 0%,rgba(255,255,255,.035) 28%,transparent 47%),
+    radial-gradient(circle at calc(72% + var(--v744-px)) calc(34% + var(--v744-py)),rgba(105,185,255,.16),transparent 24%);
+  z-index:1;
+  pointer-events:none;
+  opacity:.85;
+  animation:v744-photo-scan 10s ease-in-out infinite alternate;
+}
+.hero-content{
+  position:relative;
+  z-index:3;
+  transform:translate3d(var(--v744-px),var(--v744-py),0);
+  transition:transform .55s cubic-bezier(.18,.78,.2,1);
+}
+.hero-content::before{
+  content:"";
+  position:absolute;
+  left:-70px;
+  top:-78px;
+  width:330px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(64,157,255,.15),transparent 68%);
+  filter:blur(12px);
+  pointer-events:none;
+  z-index:-1;
+  animation:v744-content-orb 8.5s ease-in-out infinite alternate;
+}
+.hero-content::after{
+  content:"";
+  position:absolute;
+  left:2px;
+  bottom:-18px;
+  width:112px;
+  height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#6bb5ff,transparent);
+  opacity:.65;
+  transform-origin:left center;
+  animation:v744-line-pulse 3.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-mode-switch{
+  position:relative;
+  overflow:hidden;
+}
+.hero-mode-switch::after{
+  content:"";
+  position:absolute;
+  top:-30%;
+  bottom:-30%;
+  left:-24%;
+  width:16%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:skewX(-16deg);
+  animation:v744-switch-sheen 6s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-mode{position:relative;z-index:1}
+.hero-content h1 em{
+  position:relative;
+  display:inline-block;
+}
+.hero-content h1 em::after{
+  content:"";
+  position:absolute;
+  left:2%;
+  right:5%;
+  bottom:-6px;
+  height:2px;
+  border-radius:99px;
+  background:linear-gradient(90deg,rgba(169,211,255,.0),rgba(169,211,255,.82),rgba(169,211,255,.0));
+  transform-origin:left center;
+  animation:v744-underline 3.8s ease-in-out infinite;
+}
+.hero-actions .btn-primary{
+  position:relative;
+  overflow:hidden;
+}
+.hero-actions .btn-primary::after{
+  content:"";
+  position:absolute;
+  top:-25%;
+  bottom:-25%;
+  left:-34%;
+  width:18%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+  transform:skewX(-18deg);
+  transition:left .7s cubic-bezier(.18,.78,.2,1);
+  pointer-events:none;
+}
+.hero-actions .btn-primary:hover::after{left:125%}
+.hero-meta span,.hero-status-rail>span{
+  transition:transform .35s cubic-bezier(.18,.78,.2,1),border-color .35s ease,background .35s ease;
+}
+.hero-meta span:hover,.hero-status-rail>span:hover{
+  transform:translateY(-3px);
+  border-color:rgba(142,198,255,.25)!important;
+  background:rgba(255,255,255,.075)!important;
+}
+
+/* -------------------- portal composition -------------------- */
+.portal-preview{position:relative;isolation:isolate}
+.portal-preview::before{
+  content:"";
+  position:absolute;
+  inset:-24px -18px;
+  border-radius:46px;
+  border:1px solid rgba(145,204,255,.16);
+  box-shadow:0 0 0 14px rgba(122,193,255,.025);
+  transform:rotate(-2.4deg);
+  animation:v744-orbit-ring 11s ease-in-out infinite alternate;
+  pointer-events:none;
+  z-index:-2;
+}
+.portal-preview::after{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-34px;
+  bottom:-62px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(50,143,255,.26),transparent 68%);
+  filter:blur(8px);
+  opacity:.72;
+  animation:v744-portal-glow 7.5s ease-in-out infinite alternate;
+  pointer-events:none;
+  z-index:-1;
+}
+.floating-chip{
+  transition:transform .35s cubic-bezier(.18,.78,.2,1),box-shadow .35s ease!important;
+}
+.floating-chip:hover{
+  transform:translateY(-8px) scale(1.015)!important;
+  box-shadow:0 24px 52px rgba(0,0,0,.2)!important;
+}
+
+/* -------------------- mode change feedback -------------------- */
+.hero-section.v744-mode-pulse::before{animation:v744-mode-pulse .62s ease-out both}
+
+@keyframes v744-photo-scan{0%{transform:translate3d(-2%,0,0);opacity:.55}100%{transform:translate3d(3%,0,0);opacity:.9}}
+@keyframes v744-content-orb{0%{transform:translate3d(-6px,0,0) scale(.96);opacity:.55}100%{transform:translate3d(14px,8px,0) scale(1.05);opacity:.9}}
+@keyframes v744-line-pulse{0%,100%{transform:scaleX(.62);opacity:.32}50%{transform:scaleX(1);opacity:.76}}
+@keyframes v744-switch-sheen{0%,62%{left:-24%;opacity:0}74%{opacity:.9}100%{left:128%;opacity:0}}
+@keyframes v744-underline{0%,100%{transform:scaleX(.42);opacity:.3}50%{transform:scaleX(1);opacity:.95}}
+@keyframes v744-orbit-ring{0%{transform:rotate(-2.4deg) translate3d(0,0,0)}100%{transform:rotate(1.8deg) translate3d(-5px,8px,0)}}
+@keyframes v744-portal-glow{0%{transform:translate3d(0,0,0) scale(.92);opacity:.45}100%{transform:translate3d(-16px,-10px,0) scale(1.08);opacity:.82}}
+@keyframes v744-mode-pulse{0%{filter:brightness(1)}45%{filter:brightness(1.06)}100%{filter:brightness(1)}}
+
+@media(max-width:760px){
+  .brand-logo{width:42px!important;height:42px!important}
+  .portal-brand img,.dash-logo img{width:27px!important;height:27px!important}
+  .hero-content{transform:none}
+  .hero-content::before{left:-40px;top:-48px;width:220px;height:170px;opacity:.55}
+  .hero-content h1 em::after{bottom:-4px}
+  .portal-preview::before{inset:-10px -8px;border-radius:32px;opacity:.55}
+  .portal-preview::after{width:180px;height:180px;right:-52px;bottom:-48px}
+  .floating-chip{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .brand-logo,.portal-brand img,.dash-logo img{transition:none!important}
+  .hero-photo-bg::before,.hero-content::before,.hero-content::after,.hero-mode-switch::after,.hero-content h1 em::after,.portal-preview::before,.portal-preview::after{animation:none!important}
+  .hero-content{transform:none!important;transition:none!important}
+  .hero-meta span,.hero-status-rail>span,.floating-chip{transition:none!important}
+}

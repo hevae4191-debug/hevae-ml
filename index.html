@@ -18,6 +18,7 @@
   <link rel="icon" href="Image/logo.JPG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://vdfqqzzfgqazajumccdu.supabase.co">
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -25,6 +26,9 @@
   <link rel="stylesheet" href="styles.css?v=7.1.0">
   <link rel="stylesheet" href="public-v71.css?v=7.1.0">
   <link rel="stylesheet" href="public-v72.css?v=7.2.0">
+  <link rel="stylesheet" href="public-v74.css?v=7.4.0">
+  <link rel="stylesheet" href="public-v741.css?v=7.4.2">
+  <link rel="stylesheet" href="public-v743.css?v=7.4.3">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -95,7 +99,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a class="brand" href="#accueil" aria-label="HEVAE ML - Accueil">
-        <img loading="eager" decoding="async" width="1227" height="864" src="Image/logo.JPG" class="brand-logo" alt="Logo HEVAE ML">
+        <img loading="eager" decoding="async" width="800" height="800" src="Image/logo-hd.webp" class="brand-logo" alt="Logo HEVAE ML">
         <span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span>
       </a>
 
@@ -144,8 +148,8 @@
             <button class="hero-mode" type="button" role="tab" aria-selected="false" data-mode="tourism"><i class="fa-solid fa-earth-africa"></i> Tourisme &amp; voyage</button>
           </div>
           <span class="eyebrow" id="heroEyebrow"><span class="status-dot"></span> Mali → Russie · accompagnement structuré</span>
-          <h1 id="heroTitle">Votre projet d'études.<br><em>Un parcours</em> géré de bout en bout.</h1>
-          <p class="hero-lead" id="heroLead">HEVAE ML transforme une démarche complexe en un parcours lisible : orientation, dossier, admission, visa, départ et suivi étudiant.</p>
+          <h1 id="heroTitle">Étudier en Russie.<br><em>Un parcours</em> qui avance avec vous.</h1>
+          <p class="hero-lead" id="heroLead">Orientation, filière, dossier, admission, visa et départ : HEVAE structure chaque étape et vous donne un espace pour suivre votre projet.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" id="heroPrimaryCta" href="#contact">Construire mon dossier <i class="fa-solid fa-arrow-right"></i></a>
             <a class="btn btn-outline btn-lg" id="heroSecondaryCta" href="#parcours"><i class="fa-regular fa-circle-play"></i> Voir comment ça marche</a>
@@ -155,13 +159,17 @@
             <span><i class="fa-solid fa-check"></i> Une feuille de route</span>
             <span><i class="fa-solid fa-check"></i> Un espace de suivi</span>
           </div>
+          <div class="hero-status-rail" aria-label="Repères du produit HEVAE">
+            <span><i class="fa-solid fa-route"></i><b>9 étapes</b><small>du projet à l’installation</small></span>
+            <span><i class="fa-solid fa-folder-open"></i><b>Dossier centralisé</b><small>documents &amp; notifications</small></span>
+          </div>
           <div class="hero-scroll-cue"><span>Découvrir l’expérience</span><i class="fa-solid fa-arrow-down"></i></div>
         </div>
 
         <div class="portal-preview reveal delay-1" aria-label="Aperçu de l'Espace Étudiant">
           <div class="portal-window">
             <div class="portal-top">
-              <div class="portal-brand"><img loading="lazy" decoding="async" src="Image/logo.JPG" alt=""><span>HEVAE <b>PORTAIL</b></span></div>
+              <div class="portal-brand"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" alt=""><span>HEVAE <b>PORTAIL</b></span></div>
               <span class="online-dot"><i class="fa-solid fa-circle"></i> connecté</span>
             </div>
             <div class="portal-body">
@@ -192,6 +200,9 @@
                 <span><i class="fa-regular fa-circle"></i></span>
               </div>
               <div class="timeline-labels"><span>Orientation</span><span>Admission</span><span class="current">Visa</span><span>Voyage</span><span>Arrivée</span></div>
+              <div class="portal-command-row" aria-label="Aperçu des actions du portail">
+                <span><i class="fa-regular fa-folder-open"></i> Dossier</span><span><i class="fa-regular fa-file-lines"></i> Documents</span><span><i class="fa-regular fa-bell"></i> Alertes</span><span><i class="fa-regular fa-comment-dots"></i> Support</span>
+              </div>
             </div>
           </div>
           <div class="floating-chip chip-one"><i class="fa-solid fa-shield-heart"></i> Dossier sécurisé</div>
@@ -290,7 +301,7 @@
         </div>
         <div class="dashboard-preview reveal delay-1">
           <div class="dashboard-sidebar">
-            <div class="dash-logo"><img loading="lazy" decoding="async" src="Image/logo.JPG" alt="">HEVAE</div>
+            <div class="dash-logo"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" alt="">HEVAE</div>
             <span class="active"><i class="fa-solid fa-grid-2"></i> Vue d'ensemble</span>
             <span><i class="fa-regular fa-folder"></i> Mon dossier</span>
             <span><i class="fa-regular fa-file-lines"></i> Documents</span>
@@ -437,10 +448,20 @@
           <h2>HEVAE accompagne le projet.<br><em>Heva Billets simplifie le trajet.</em></h2>
           <p>Pour les besoins de transport au départ ou au retour, le parcours HEVAE peut s'appuyer sur <strong>Heva Billets</strong>, la plateforme de réservation de MMD Farafinna Yiriwa, avec billets électroniques et réservation de transport.</p>
           <div class="partner-points"><span><i class="fa-solid fa-ticket"></i> Réservation de billets</span><span><i class="fa-solid fa-qrcode"></i> E-billet QR code</span><span><i class="fa-solid fa-mobile-screen"></i> Paiement mobile</span></div>
-          <div class="hero-actions"><a class="btn btn-primary" href="https://heva-billets.com" target="_blank" rel="noopener">Découvrir Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="store-link" href="https://play.google.com/store/apps/details?id=com.diaby.heva_billets" target="_blank" rel="noopener">Google Play</a><a class="store-link" href="https://apps.apple.com/us/app/heva-billets/id6756827313" target="_blank" rel="noopener">App Store</a></div>
+          <div class="partner-actions">
+            <a class="btn btn-primary" href="https://heva-billets.com" target="_blank" rel="noopener">Découvrir Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            <div class="store-badges" aria-label="Télécharger Heva Billets">
+              <a class="app-badge" href="https://play.google.com/store/apps/details?id=com.diaby.heva_billets" target="_blank" rel="noopener" aria-label="Télécharger Heva Billets sur Google Play">
+                <i class="fa-brands fa-google-play" aria-hidden="true"></i><span><small>DISPONIBLE SUR</small><strong>Google Play</strong></span>
+              </a>
+              <a class="app-badge" href="https://apps.apple.com/us/app/heva-billets/id6756827313" target="_blank" rel="noopener" aria-label="Télécharger Heva Billets sur l’App Store">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i><span><small>TÉLÉCHARGER SUR</small><strong>App Store</strong></span>
+              </a>
+            </div>
+          </div>
         </div>
         <div class="partner-visual">
-          <div class="heva-mark-card"><img loading="lazy" decoding="async" src="Image/heva.JPG" alt="Heva Billets"></div>
+          <div class="heva-mark-card"><img loading="lazy" decoding="async" width="217" height="217" src="Image/heva-billets-mark.JPG" alt="Heva Billets"></div>
           <div class="phone-ticket">
             <div class="ticket-top"><span>HEVA BILLETS</span><i class="fa-solid fa-qrcode"></i></div>
             <div class="ticket-route"><strong>BKO</strong><span><i class="fa-solid fa-arrow-right"></i></span><strong>---</strong></div>
@@ -578,10 +599,12 @@
     <section class="section cta-section" id="contact">
       <div class="container cta-grid">
         <div class="cta-copy reveal">
-          <span class="eyebrow eyebrow-dark">PROCHAINE ÉTAPE</span>
-          <h2>On commence par votre projet.<br><em>Pas par une montagne de formalités.</em></h2>
-          <p>Quelques informations suffisent. Votre demande sera transformée en message WhatsApp clair pour faciliter le premier échange avec l'équipe.</p>
-          <div class="contact-lines"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div>
+          <div class="contact-copy-panel">
+            <span class="eyebrow eyebrow-dark">PROCHAINE ÉTAPE</span>
+            <h2>On commence par votre projet.<br><em>Pas par une montagne de formalités.</em></h2>
+            <p>Quelques informations suffisent. Votre demande sera transformée en message WhatsApp clair pour faciliter le premier échange avec l'équipe.</p>
+            <div class="contact-lines"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div>
+          </div>
         </div>
 
         <form class="lead-form reveal delay-1" id="contactForm">
@@ -608,7 +631,7 @@
 
   <footer class="site-footer">
     <div class="container footer-main">
-      <div><a class="brand" href="#accueil"><img loading="lazy" decoding="async" width="1227" height="864" src="Image/logo.JPG" class="brand-logo" alt="Logo HEVAE ML"><span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span></a><p>Accompagner un projet d'études, c'est aussi préparer le voyage et les premiers repères.</p></div>
+      <div><a class="brand" href="#accueil"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" class="brand-logo" alt="Logo HEVAE ML"><span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span></a><p>Accompagner un projet d'études, c'est aussi préparer le voyage et les premiers repères.</p></div>
       <div><strong>Navigation</strong><a href="#parcours">Parcours</a><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#tourisme">Tourisme</a><a href="#destinations">Destinations</a><a href="#equipe">Équipe</a><a href="#temoignages">Témoignages</a><a href="#faq">FAQ</a></div>
       <div><strong>Étudiant</strong><a href="app.html">Espace Étudiant</a><a href="#contact">Démarrer un dossier</a><a href="#partenaire">Heva Billets</a><a href="#mmd">Notre structure</a></div>
       <div><strong>Contact</strong><a href="tel:+22368818082">+223 68 81 80 82</a><a href="mailto:hevae4191@gmail.com">hevae4191@gmail.com</a><span>Faladié, Bamako</span></div>
@@ -636,5 +659,7 @@
   <script src="heva-extras.js?v=7.0.0"></script>
   <script src="public-v71.js?v=7.1.0"></script>
   <script src="public-v72.js?v=7.2.0"></script>
+  <script src="public-v74.js?v=7.4.0" defer></script>
+  <script src="public-v741.js?v=7.4.2" defer></script>
 </body>
 </html>
