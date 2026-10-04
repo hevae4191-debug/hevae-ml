@@ -1064,6 +1064,7 @@
   setView(initialView);
   qsa("[data-retry-dossier]").forEach(function(btn){btn.addEventListener("click",function(){if(currentUser)loadDossier(currentUser).catch(function(){})});});
   qsa("[data-retry-documents]").forEach(function(btn){btn.addEventListener("click",function(){if(currentUserId)loadDocuments(currentUserId).catch(function(){})});});
+  qsa("[data-retry-document-requests]").forEach(function(btn){btn.addEventListener("click",function(){if(currentUserId)loadDocumentRequests(currentUserId).catch(function(){})});});
   qsa("[data-retry-deadlines]").forEach(function(btn){btn.addEventListener("click",function(){Promise.all([currentUser?loadDossier(currentUser).catch(function(){}):Promise.resolve(),currentUserId?loadDocumentRequests(currentUserId).catch(function(){}):Promise.resolve()]).then(function(){renderDashboardDeadlines()})})});
   window.addEventListener("storage",function(e){if(e.key===NOTIFICATION_READ_PREFIX+currentUserId)renderNotifications(lastNotificationsRows)});
 
