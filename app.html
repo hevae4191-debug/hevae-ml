@@ -136,93 +136,156 @@
       </header>
 
       <div id="appContent" class="app-content">
-        <section id="view-dashboard" class="app-view is-active dashboard-view">
-          <div class="view-hero dashboard-hero">
-            <div><span class="view-eyebrow">VOTRE PARCOURS</span><h2>Bonjour <span id="studentNameDisplay">Étudiant</span> 👋</h2><p>Voici ce qui se passe sur votre dossier aujourd'hui.</p></div>
-            <a href="https://wa.me/22368818082" class="btn app-btn-outline" target="_blank" rel="noopener"><i class="fa-regular fa-message"></i> Contacter HEVAE</a>
+                <section id="view-dashboard" class="app-view is-active dashboard-view v76-dashboard">
+          <div class="view-hero dashboard-hero v76-dashboard-hero">
+            <div>
+              <span class="view-eyebrow">VOTRE PARCOURS</span>
+              <h2>Bonjour <span id="studentNameDisplay">&Eacute;tudiant</span> &#128075;</h2>
+              <p>Retrouvez ici l'essentiel de votre parcours et ce qui m&eacute;rite votre attention maintenant.</p>
+            </div>
+            <a href="https://wa.me/22368818082" class="btn app-btn-outline" target="_blank" rel="noopener">
+              <i class="fa-regular fa-message"></i>
+              Contacter HEVAE
+            </a>
           </div>
 
-          <div class="overview-grid dashboard-stagger">
-            <article class="overview-status">
-              <div class="status-head"><div><small>AVANCEMENT</small><strong id="dashboardStepLabel">Chargement…</strong></div><div class="progress-ring" id="progressRing"><span id="dashboardPercent">—</span></div></div>
-              <div class="progress-track"><span id="dashboardProgressFill"></span></div>
-              <div class="status-footer"><span id="dashboardFiliere"><i class="fa-solid fa-graduation-cap"></i> —</span><span id="dashboardDestination"><i class="fa-solid fa-location-dot"></i> —</span></div>
+          <div class="v76-command-grid dashboard-stagger">
+            <article class="overview-action v76-next-action-card">
+              <div class="v76-card-kicker">
+                <span class="action-icon"><i class="fa-solid fa-bolt"></i></span>
+                <div>
+                  <small>&Agrave; FAIRE MAINTENANT</small>
+                  <span class="v76-kicker-note">Votre priorit&eacute; actuelle</span>
+                </div>
+              </div>
+              <div class="v76-action-body">
+                <strong id="dashboardNextAction">Chargement de votre dossier&hellip;</strong>
+                <p>Une seule priorit&eacute; &agrave; la fois. Commencez par cette action pour continuer votre parcours.</p>
+              </div>
+              <div class="v76-action-footer">
+                <button class="text-btn" data-view="dossier" type="button">
+                  Ouvrir mon dossier
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
             </article>
-            <article class="overview-action"><span class="action-icon"><i class="fa-solid fa-bolt"></i></span><div><small>PROCHAINE ACTION</small><strong id="dashboardNextAction">Chargement de votre dossier…</strong><p>Une seule action à la fois. Commencez par celle-ci.</p></div><button class="arrow-btn" data-view="documents" type="button" aria-label="Voir les documents"><i class="fa-solid fa-arrow-right"></i></button></article>
+
+            <article class="overview-status v76-progress-card">
+              <div class="status-head">
+                <div>
+                  <small>MON AVANCEMENT</small>
+                  <strong id="dashboardStepLabel">Chargement&hellip;</strong>
+                </div>
+                <div class="progress-ring" id="progressRing">
+                  <span id="dashboardPercent">&mdash;</span>
+                </div>
+              </div>
+              <div class="progress-track"><span id="dashboardProgressFill"></span></div>
+              <div class="status-footer">
+                <span id="dashboardFiliere"><i class="fa-solid fa-graduation-cap"></i> &mdash;</span>
+                <span id="dashboardDestination"><i class="fa-solid fa-location-dot"></i> &mdash;</span>
+              </div>
+            </article>
           </div>
 
-          <div class="student-focus dashboard-stagger" id="studentFocusCard">
-            <div class="student-focus-main">
-              <div class="focus-orb"><i class="fa-solid fa-graduation-cap"></i></div>
-              <div>
-                <small class="focus-eyebrow">VOTRE PROJET</small>
-                <h3 id="dashboardStudyTitle">Votre filière d’études</h3>
-                <p id="dashboardPersonalTip">Votre tableau de bord se personnalise selon votre filière et l’étape de votre dossier.</p>
-                <div class="student-focus-tags"><span id="dashboardFocusField">Filière —</span><span id="dashboardFocusPhase">Phase —</span></div>
-              </div>
-            </div>
-            <button class="focus-link" id="dashboardGuideFocus" type="button" data-view="guide"><span>Repère conseillé</span><i class="fa-solid fa-arrow-right"></i></button>
-          </div>
-
-          <article class="student-checklist dashboard-stagger" id="studentChecklistCard">
-            <div class="student-checklist-head">
-              <div>
-                <small>VOTRE PRÉPARATION</small>
-                <h3 id="checklistTitle">Checklist de votre étape</h3>
-                <p id="checklistSubtitle">Quelques actions ciblées pour avancer sereinement.</p>
-              </div>
-              <div class="checklist-score"><strong id="checklistProgress">0%</strong><span>préparé</span></div>
-            </div>
-            <div class="checklist-progress"><span id="checklistProgressFill"></span></div>
-            <div class="student-checklist-list" id="dashboardChecklistList"></div>
-            <div class="student-checklist-footer">
-              <span id="checklistScope"><i class="fa-solid fa-circle-info"></i> Repères indicatifs · votre dossier HEVAE reste la référence.</span>
-              <button class="text-btn" type="button" data-view="documents">Voir mes documents <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </article>
-
-          <div class="dashboard-metrics dashboard-stagger" aria-label="Repères rapides">
+          <div class="v76-metric-row dashboard-stagger" aria-label="Rep&egrave;res rapides">
             <button class="metric-card" type="button" data-view="documents">
               <span class="metric-icon"><i class="fa-regular fa-file-lines"></i></span>
-              <span class="metric-copy"><small>DOCUMENTS</small><strong id="metricDocuments">—</strong><em>déposés</em></span>
+              <span class="metric-copy"><small>MES DOCUMENTS</small><strong id="metricDocuments">&mdash;</strong><em>d&eacute;pos&eacute;s</em></span>
               <i class="fa-solid fa-chevron-right metric-arrow"></i>
             </button>
             <button class="metric-card" type="button" data-view="notifications">
               <span class="metric-icon"><i class="fa-regular fa-bell"></i></span>
-              <span class="metric-copy"><small>NOTIFICATIONS</small><strong id="metricNotifications">—</strong><em>non lues</em></span>
+              <span class="metric-copy"><small>MES NOTIFICATIONS</small><strong id="metricNotifications">&mdash;</strong><em>non lues</em></span>
               <i class="fa-solid fa-chevron-right metric-arrow"></i>
             </button>
             <button class="metric-card" type="button" data-view="dossier">
               <span class="metric-icon"><i class="fa-solid fa-route"></i></span>
-              <span class="metric-copy"><small>PARCOURS</small><strong id="metricStep">—</strong><em>étape en cours</em></span>
+              <span class="metric-copy"><small>MON PARCOURS</small><strong id="metricStep">&mdash;</strong><em>&eacute;tape en cours</em></span>
               <i class="fa-solid fa-chevron-right metric-arrow"></i>
             </button>
           </div>
 
-          <article class="panel dashboard-deadlines dashboard-stagger" id="dashboardDeadlinesCard">
-            <div class="panel-head"><div><small>À VENIR</small><h3>Vos prochaines échéances</h3></div><button class="text-btn" data-view="dossier" type="button">Voir mon dossier <i class="fa-solid fa-arrow-right"></i></button></div>
-            <div id="dashboardDeadlinesList" class="dashboard-deadlines-list"></div>
-            <div id="dashboardDeadlinesEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-calendar-check"></i><p>Aucune échéance active n'est actuellement affichée.</p></div>
-            <div id="dashboardDeadlinesError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Les échéances ne peuvent pas être actualisées.</strong><p>Votre dossier reste accessible.</p></div><button class="text-btn" type="button" data-retry-deadlines>Réessayer</button></div>
-          </article>
+          <div class="v76-main-grid dashboard-stagger">
+            <div class="v76-main-column">
+              <article class="panel dashboard-deadlines" id="dashboardDeadlinesCard">
+                <div class="panel-head">
+                  <div><small>&Agrave; SURVEILLER</small><h3>Vos prochaines &eacute;ch&eacute;ances</h3></div>
+                  <button class="text-btn" data-view="dossier" type="button">Voir le dossier <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div id="dashboardDeadlinesList" class="dashboard-deadlines-list"></div>
+                <div id="dashboardDeadlinesEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-calendar-check"></i><p>Aucune &eacute;ch&eacute;ance active n'est actuellement affich&eacute;e.</p></div>
+                <div id="dashboardDeadlinesError" class="data-error" hidden>
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <div><strong>Les &eacute;ch&eacute;ances ne peuvent pas &ecirc;tre actualis&eacute;es.</strong><p>Votre dossier reste accessible.</p></div>
+                  <button class="text-btn" type="button" data-retry-deadlines>R&eacute;essayer</button>
+                </div>
+              </article>
 
-          <div class="dashboard-grid dashboard-stagger">
-            <div class="dashboard-main-column">
-              <article class="panel dossier-panel">
-                <div class="panel-head"><div><small>MON PARCOURS</small><h3>Les étapes de votre dossier</h3></div><button class="text-btn" data-view="dossier" type="button">Voir le détail <i class="fa-solid fa-arrow-right"></i></button></div>
+              <article class="panel dossier-panel v76-path-card">
+                <div class="panel-head">
+                  <div><small>MON PARCOURS</small><h3>O&ugrave; j'en suis dans la proc&eacute;dure</h3></div>
+                  <button class="text-btn" data-view="dossier" type="button">Voir le d&eacute;tail <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
                 <div class="timeline" id="dashboardTimeline"></div>
               </article>
-              <article class="panel"><div class="panel-head"><div><small>ACTUALITÉS</small><h3>Dernières notifications</h3></div><button class="text-btn" data-view="notifications" type="button">Voir tout</button></div><div id="feedList" class="notification-list"></div><div id="feedEmpty" class="empty-state" hidden><i class="fa-regular fa-bell-slash"></i><p>Aucune notification récente.</p></div><div id="feedError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger les notifications.</strong><p>Votre espace reste accessible. Réessayez pour récupérer les dernières informations.</p></div><button class="text-btn" type="button" data-retry-notifications>Réessayer</button></div></article>
+
+              <article class="student-checklist v76-checklist-card dashboard-stagger" id="studentChecklistCard">
+                <div class="student-checklist-head">
+                  <div><small>MA PR&Eacute;PARATION</small><h3 id="checklistTitle">Checklist de votre &eacute;tape</h3><p id="checklistSubtitle">Quelques actions cibl&eacute;es pour avancer sereinement.</p></div>
+                  <div class="checklist-score"><strong id="checklistProgress">0%</strong><span>pr&eacute;par&eacute;</span></div>
+                </div>
+                <div class="checklist-progress"><span id="checklistProgressFill"></span></div>
+                <div class="student-checklist-list" id="dashboardChecklistList"></div>
+                <div class="student-checklist-footer"><button class="text-btn" type="button" data-view="documents">Voir mes documents <i class="fa-solid fa-arrow-right"></i></button></div>
+              </article>
             </div>
-            <aside class="dashboard-side-column">
-              <article class="panel mini-profile"><div class="mini-profile-head"><span id="dashboardAvatar">É</span><div><strong id="dashboardProfileName">Étudiant</strong><small id="dashboardProfileEmail">—</small></div></div><div class="mini-profile-row"><span>Filière</span><strong id="dashboardProfileField">—</strong></div><div class="mini-profile-row"><span>Destination</span><strong id="dashboardProfileDestination">—</strong></div><button class="text-btn full-btn" data-view="profile" type="button">Gérer mon profil <i class="fa-solid fa-arrow-right"></i></button></article>
-              <article class="panel quick-panel"><small>ACCÈS RAPIDES</small><button data-view="documents" type="button"><i class="fa-regular fa-file-lines"></i> Mes documents <i class="fa-solid fa-chevron-right"></i></button><button data-view="opportunities" type="button"><i class="fa-solid fa-award"></i> Bourses &amp; opportunités <i class="fa-solid fa-chevron-right"></i></button><button data-view="guide" type="button"><i class="fa-solid fa-book-open"></i> Guide Russie <i class="fa-solid fa-chevron-right"></i></button></article>
-              <article class="panel travel-status-card"><div class="panel-head"><div><small>VOTRE VOYAGE</small><h3>Un espace prêt pour votre trajet</h3></div><span class="travel-status-badge"><i class="fa-solid fa-link"></i> API à connecter</span></div><p>HEVAE ne simule aucune réservation. Lorsqu’une intégration réelle sera disponible, cette zone pourra afficher votre date de départ, votre trajet et votre billet.</p><a class="text-btn" href="https://heva-billets.com" target="_blank" rel="noopener">Gérer mon voyage sur Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+
+            <aside class="v76-side-column">
+              <article class="student-focus v76-focus-card" id="studentFocusCard">
+                <div class="student-focus-main">
+                  <div class="focus-orb"><i class="fa-solid fa-graduation-cap"></i></div>
+                  <div>
+                    <small class="focus-eyebrow">MON FOCUS</small>
+                    <h3 id="dashboardStudyTitle">Votre fili&egrave;re d'&eacute;tudes</h3>
+                    <p id="dashboardPersonalTip">Votre tableau de bord se personnalise selon votre fili&egrave;re et l'&eacute;tape de votre dossier.</p>
+                    <div class="student-focus-tags"><span id="dashboardFocusField">Fili&egrave;re &mdash;</span><span id="dashboardFocusPhase">Phase &mdash;</span></div>
+                  </div>
+                </div>
+                <button class="focus-link" id="dashboardGuideFocus" type="button" data-view="guide"><span>Rep&egrave;re conseill&eacute;</span><i class="fa-solid fa-arrow-right"></i></button>
+              </article>
+
+              <article class="panel v76-notifications-card">
+                <div class="panel-head"><div><small>ACTUALIT&Eacute;S</small><h3>Derni&egrave;res notifications</h3></div><button class="text-btn" data-view="notifications" type="button">Voir tout</button></div>
+                <div id="feedList" class="notification-list"></div>
+                <div id="feedEmpty" class="empty-state" hidden><i class="fa-regular fa-bell-slash"></i><p>Aucune notification r&eacute;cente.</p></div>
+                <div id="feedError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Impossible de charger les notifications.</strong><p>Votre espace reste accessible.</p></div><button class="text-btn" type="button" data-retry-notifications>R&eacute;essayer</button></div>
+              </article>
+
+              <article class="panel mini-profile v76-profile-card">
+                <div class="mini-profile-head"><span id="dashboardAvatar">&Eacute;</span><div><strong id="dashboardProfileName">&Eacute;tudiant</strong><small id="dashboardProfileEmail">&mdash;</small></div></div>
+                <div class="mini-profile-row"><span>Fili&egrave;re</span><strong id="dashboardProfileField">&mdash;</strong></div>
+                <div class="mini-profile-row"><span>Destination</span><strong id="dashboardProfileDestination">&mdash;</strong></div>
+                <button class="text-btn full-btn" data-view="profile" type="button">G&eacute;rer mon profil <i class="fa-solid fa-arrow-right"></i></button>
+              </article>
+
+              <article class="panel quick-panel v76-quick-card">
+                <small>ACC&Egrave;S RAPIDES</small>
+                <button data-view="documents" type="button"><i class="fa-regular fa-file-lines"></i> Mes documents <i class="fa-solid fa-chevron-right"></i></button>
+                <button data-view="opportunities" type="button"><i class="fa-solid fa-award"></i> Bourses &amp; opportunit&eacute;s <i class="fa-solid fa-chevron-right"></i></button>
+                <button data-view="guide" type="button"><i class="fa-solid fa-book-open"></i> Guide Russie <i class="fa-solid fa-chevron-right"></i></button>
+                <button data-view="support" type="button"><i class="fa-regular fa-life-ring"></i> Contacter le support <i class="fa-solid fa-chevron-right"></i></button>
+              </article>
+
+              <article class="panel travel-status-card v76-travel-card">
+                <div class="panel-head"><div><small>VOTRE VOYAGE</small><h3>Pr&eacute;parer votre trajet</h3></div><span class="travel-status-badge"><i class="fa-solid fa-link"></i> API &agrave; connecter</span></div>
+                <p>HEVAE ne simule aucune r&eacute;servation. Lorsqu'une int&eacute;gration r&eacute;elle sera disponible, cette zone pourra afficher les informations de votre trajet.</p>
+                <a class="text-btn" href="https://heva-billets.com" target="_blank" rel="noopener">G&eacute;rer mon voyage sur Heva Billets <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              </article>
             </aside>
           </div>
         </section>
-
-        <section id="view-dossier" class="app-view">
+<section id="view-dossier" class="app-view">
           <div class="view-header"><span class="view-eyebrow">MON DOSSIER</span><h2>Une vue claire, étape par étape.</h2><p>Retrouvez votre situation, votre progression et la prochaine action.</p></div>
           <div id="dossierLoading" class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i><p>Chargement de votre dossier…</p></div>
           <div id="dossierError" class="data-error data-error-large" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Votre dossier n’a pas pu être chargé.</strong><p>Il s’agit d’un problème de synchronisation, pas d’une suppression de votre dossier.</p></div><button class="btn app-btn-outline" type="button" data-retry-dossier>Réessayer</button></div>
