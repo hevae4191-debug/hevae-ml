@@ -421,17 +421,92 @@
           </div>
         </section>
 <section id="view-documents" class="app-view">
-          <div class="view-header"><span class="view-eyebrow">DOCUMENTS</span><h2>Votre coffre de pièces.</h2><p>Déposez vos documents depuis votre téléphone et retrouvez-les au même endroit.</p></div>
-          <div class="documents-layout">
+          <div class="view-header v763-doc-header">
             <div>
-              <div class="upload-card" id="uploadDropzone"><div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div><div><strong>Ajouter un document</strong><p>PDF, JPG ou PNG · 10 Mo maximum · glisser-déposer accepté</p></div><div class="upload-request-row"><label for="documentRequestSelect">Associer à une demande (facultatif)</label><select id="documentRequestSelect"><option value="">Aucune demande sélectionnée</option></select></div><label class="btn app-btn-primary upload-btn" for="documentInput">Choisir un fichier<input id="documentInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden></label><div id="uploadStatus" class="upload-status" hidden></div></div>
-              <article class="panel"><div class="panel-head"><div><small>MES FICHIERS</small><h3>Documents déposés</h3></div><span class="live-label"><i class="fa-solid fa-circle"></i> synchronisé</span></div><div id="documentsList" class="documents-list"></div><div id="documentsEmpty" class="empty-state"><i class="fa-regular fa-folder-open"></i><p>Aucun document pour le moment.</p></div><div id="documentsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Le coffre de documents est temporairement indisponible.</strong><p>Vérifiez votre connexion et réessayez. Aucun document n’a été supprimé par cet état.</p></div><button class="text-btn" type="button" data-retry-documents>Réessayer</button></div></article>
+              <span class="view-eyebrow">DOCUMENTS</span>
+              <h2>Tout votre dossier documentaire, au m&ecirc;me endroit.</h2>
+              <p>D&eacute;posez vos pi&egrave;ces, suivez les demandes HEVAE et v&eacute;rifiez ce qu&rsquo;il reste &agrave; pr&eacute;parer.</p>
             </div>
-            <aside class="documents-side-column"><article class="panel checklist-card"><div class="checklist-card-head"><div><small>VOTRE CHECKLIST</small><h3 id="documentsChecklistTitle">Repères pour votre étape</h3></div><span class="checklist-mini-badge" id="documentsChecklistBadge">0 / 0</span></div><p id="documentsChecklistSubtitle">Les actions sont adaptées à votre phase et à votre filière.</p><div id="documentsChecklistList" class="documents-checklist-list"></div><div class="checklist-reset-row"><span><i class="fa-regular fa-circle-check"></i> Progression personnelle</span><button id="resetChecklistBtn" type="button">Réinitialiser</button></div><div class="disclaimer compact-disclaimer"><i class="fa-solid fa-circle-info"></i><span>Ces coches sont un repère personnel. Elles ne valident pas officiellement votre dossier.</span></div></article><article class="panel document-requests-card"><div class="panel-head"><div><small>DEMANDES HEVAE</small><h3>Pièces demandées</h3></div><span class="live-label"><i class="fa-solid fa-circle"></i> suivi</span></div><div id="documentRequestsList" class="document-requests-list"></div><div id="documentRequestsEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-circle-check"></i><p>Aucune demande de document en attente.</p></div><div id="documentRequestsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Les demandes ne sont pas disponibles.</strong><p>Réessayez pour récupérer les demandes envoyées par HEVAE.</p></div></div></article></aside>
+            <div class="v763-doc-header-note"><i class="fa-solid fa-shield-halved"></i><span>Votre espace &eacute;tudiant centralise les documents utiles &agrave; votre suivi.</span></div>
+          </div>
+
+          <div class="v763-doc-layout">
+            <div class="v763-doc-main">
+              <article class="v763-upload-card" id="uploadDropzone">
+                <div class="v763-upload-topline">
+                  <div class="v763-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                  <div>
+                    <span class="v763-kicker">AJOUTER UNE PI&Egrave;CE</span>
+                    <h3>D&eacute;posez un document en quelques secondes.</h3>
+                    <p>PDF, JPG ou PNG &middot; 10 Mo maximum. Vous pouvez aussi glisser-d&eacute;poser un fichier ici.</p>
+                  </div>
+                </div>
+                <div class="v763-upload-form">
+                  <div class="upload-request-row">
+                    <label for="documentRequestSelect">Associer &agrave; une demande <span>(facultatif)</span></label>
+                    <select id="documentRequestSelect">
+                      <option value="">Aucune demande s&eacute;lectionn&eacute;e</option>
+                    </select>
+                  </div>
+                  <div class="v763-upload-action-row">
+                    <label class="btn app-btn-primary upload-btn" for="documentInput">Choisir un fichier <i class="fa-solid fa-arrow-up-from-bracket"></i><input id="documentInput" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden></label>
+                    <span class="v763-upload-hint"><i class="fa-regular fa-circle-check"></i> Le document sera plac&eacute; en v&eacute;rification apr&egrave;s son envoi.</span>
+                  </div>
+                  <div id="uploadStatus" class="upload-status" hidden></div>
+                </div>
+              </article>
+
+              <article class="panel v763-files-panel">
+                <div class="panel-head v763-files-head">
+                  <div>
+                    <small>VOTRE BIBLIOTH&Egrave;QUE</small>
+                    <h3>Documents d&eacute;pos&eacute;s</h3>
+                    <p class="v763-panel-subtitle">Retrouvez ici les pi&egrave;ces d&eacute;j&agrave; envoy&eacute;es depuis votre espace.</p>
+                  </div>
+                  <span class="live-label"><i class="fa-solid fa-circle"></i> synchronis&eacute;</span>
+                </div>
+                <div id="documentsList" class="documents-list"></div>
+                <div id="documentsEmpty" class="empty-state v763-empty-docs">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <div><strong>Aucun document pour le moment.</strong><p>Votre biblioth&egrave;que se remplira d&egrave;s que vous d&eacute;poserez une premi&egrave;re pi&egrave;ce.</p></div>
+                </div>
+                <div id="documentsError" class="data-error" hidden>
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <div><strong>Le coffre de documents est temporairement indisponible.</strong><p>V&eacute;rifiez votre connexion et r&eacute;essayez. Aucun document n&rsquo;est supprim&eacute; par cet &eacute;tat.</p></div>
+                  <button class="text-btn" type="button" data-retry-documents>R&eacute;essayer</button>
+                </div>
+              </article>
+            </div>
+
+            <aside class="v763-doc-side">
+              <article class="panel v763-request-panel">
+                <div class="panel-head">
+                  <div><small>DEMANDES HEVAE</small><h3>Pi&egrave;ces demand&eacute;es</h3></div>
+                  <span class="v763-side-icon"><i class="fa-solid fa-file-circle-plus"></i></span>
+                </div>
+                <p class="v763-side-intro">Les demandes envoy&eacute;es par HEVAE apparaissent ici avec leur &eacute;tat de suivi.</p>
+                <div id="documentRequestsList" class="document-requests-list"></div>
+                <div id="documentRequestsEmpty" class="empty-state compact-empty" hidden><i class="fa-regular fa-circle-check"></i><p>Aucune demande de document en attente.</p></div>
+                <div id="documentRequestsError" class="data-error" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Les demandes ne sont pas disponibles.</strong><p>R&eacute;essayez pour r&eacute;cup&eacute;rer les demandes envoy&eacute;es par HEVAE.</p></div><button class="text-btn" type="button" data-retry-document-requests>R&eacute;essayer</button></div>
+              </article>
+
+              <article class="panel v763-checklist-panel">
+                <div class="checklist-card-head">
+                  <div><small>VOTRE CHECKLIST</small><h3 id="documentsChecklistTitle">Rep&egrave;res pour votre &eacute;tape</h3></div>
+                  <span class="checklist-mini-badge" id="documentsChecklistBadge">0 / 0</span>
+                </div>
+                <p id="documentsChecklistSubtitle">Les actions sont adapt&eacute;es &agrave; votre phase et &agrave; votre fili&egrave;re.</p>
+                <div id="documentsChecklistList" class="documents-checklist-list"></div>
+                <div class="checklist-reset-row"><span><i class="fa-regular fa-circle-check"></i> Progression personnelle</span><button id="resetChecklistBtn" type="button">R&eacute;initialiser</button></div>
+                <div class="disclaimer compact-disclaimer"><i class="fa-solid fa-circle-info"></i><span>Ces coches sont un rep&egrave;re personnel. Elles ne valident pas officiellement votre dossier.</span></div>
+              </article>
+
+              <div class="v763-doc-help"><span><i class="fa-regular fa-circle-question"></i></span><div><strong>Un document vous pose probl&egrave;me ?</strong><p>Utilisez le centre Support pour contacter HEVAE.</p><button class="text-btn" type="button" data-view="support">Ouvrir le support <i class="fa-solid fa-arrow-right"></i></button></div></div>
+            </aside>
           </div>
         </section>
 
-        <section id="view-notifications" class="app-view">
+<section id="view-notifications" class="app-view">
           <div class="view-header"><span class="view-eyebrow">MES NOTIFICATIONS</span><h2>Les informations qui comptent.</h2><p>Retrouvez les dernières mises à jour de votre espace. La lecture est mémorisée sur cet appareil.</p></div>
           <div class="notification-toolbar">
             <label for="notificationFilter"><span>Afficher</span><select id="notificationFilter"><option value="all">Toutes les catégories</option><option value="document">Documents</option><option value="dossier">Dossier</option><option value="reminder">Rappels</option><option value="message">Messages HEVAE</option><option value="information">Informations</option></select></label>
