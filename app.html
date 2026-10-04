@@ -285,19 +285,142 @@
             </aside>
           </div>
         </section>
-<section id="view-dossier" class="app-view">
-          <div class="view-header"><span class="view-eyebrow">MON DOSSIER</span><h2>Une vue claire, étape par étape.</h2><p>Retrouvez votre situation, votre progression et la prochaine action.</p></div>
-          <div id="dossierLoading" class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i><p>Chargement de votre dossier…</p></div>
-          <div id="dossierError" class="data-error data-error-large" hidden><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Votre dossier n’a pas pu être chargé.</strong><p>Il s’agit d’un problème de synchronisation, pas d’une suppression de votre dossier.</p></div><button class="btn app-btn-outline" type="button" data-retry-dossier>Réessayer</button></div>
-          <div id="dossierEmpty" class="empty-card" hidden><span><i class="fa-solid fa-folder-open"></i></span><h3>Votre dossier n'est pas encore activé</h3><p>Votre accès existe, mais aucune fiche de dossier n'est encore liée à ce compte.</p><a href="https://wa.me/22368818082" class="btn app-btn-primary" target="_blank" rel="noopener">Contacter HEVAE <i class="fa-brands fa-whatsapp"></i></a></div>
+        <section id="view-dossier" class="app-view v76-dossier-view">
+
+          <div class="view-header v76-dossier-header">
+            <span class="view-eyebrow">MON DOSSIER</span>
+            <h2>Votre parcours, etape par etape.</h2>
+            <p>Comprenez votre situation, votre progression et ce qui vient ensuite.</p>
+          </div>
+
+          <div id="dossierLoading" class="loading-state">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <p>Chargement de votre dossier...</p>
+          </div>
+
+          <div id="dossierError" class="data-error data-error-large" hidden>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>Votre dossier n'a pas pu etre charge.</strong>
+              <p>Il s'agit d'un probleme de synchronisation, pas d'une suppression de votre dossier.</p>
+            </div>
+            <button class="btn app-btn-outline" type="button" data-retry-dossier>R&eacute;essayer</button>
+          </div>
+
+          <div id="dossierEmpty" class="empty-card" hidden>
+            <span><i class="fa-solid fa-folder-open"></i></span>
+            <h3>Votre dossier n'est pas encore active</h3>
+            <p>Votre acces existe, mais aucune fiche de dossier n'est encore liee a ce compte.</p>
+            <a href="https://wa.me/22368818082" class="btn app-btn-primary" target="_blank" rel="noopener">Contacter HEVAE <i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+
           <div id="dossierContent" hidden>
-            <div class="dossier-hero-card"><div><small>AVANCEMENT GLOBAL</small><strong id="dossierProgressLabel">Étape 1 sur 9</strong><p><span id="dossierFiliereHero">—</span> · <span id="dossierDestinationHero">—</span></p></div><div class="dossier-big-progress"><span id="dossierProgressFill"></span></div></div>
-            <div class="detail-columns"><article class="panel"><div class="panel-head"><div><small>PARCOURS</small><h3>Les 9 étapes</h3></div></div><div class="detail-timeline" id="detailTimeline"></div></article><article class="next-card"><small>À FAIRE MAINTENANT</small><i class="fa-solid fa-bolt"></i><strong id="dossierNextAction">Aucune action en attente.</strong><p>Votre prochaine action est affichée ici pour éviter de vous disperser.</p><a class="btn app-btn-primary full" href="https://wa.me/22368818082" target="_blank" rel="noopener">Demander de l'aide <i class="fa-brands fa-whatsapp"></i></a></article></div>
-            <div class="disclaimer"><i class="fa-solid fa-circle-info"></i><span>Les dates et exigences peuvent évoluer selon l'établissement, les autorités et la campagne en cours. Votre conseiller HEVAE reste la référence pour votre dossier.</span></div>
+
+            <article class="v76-dossier-summary">
+              <div class="v76-dossier-summary-main">
+                <div class="v76-dossier-summary-kicker">
+                  <span class="v76-dossier-summary-icon"><i class="fa-solid fa-route"></i></span>
+                  <div>
+                    <small>SITUATION ACTUELLE</small>
+                    <strong id="dossierProgressLabel">Etape 1 sur 9</strong>
+                  </div>
+                </div>
+
+                <div class="v76-dossier-meta">
+                  <span><i class="fa-solid fa-graduation-cap"></i><strong id="dossierFiliereHero">&mdash;</strong></span>
+                  <span><i class="fa-solid fa-location-dot"></i><strong id="dossierDestinationHero">&mdash;</strong></span>
+                </div>
+              </div>
+
+              <div class="v76-dossier-progress-block">
+                <div class="v76-dossier-progress-label">
+                  <span>Progression du parcours</span>
+                  <strong id="dossierProgressPercent">&mdash;</strong>
+                </div>
+                <div class="dossier-big-progress" aria-hidden="true">
+                  <span id="dossierProgressFill"></span>
+                </div>
+              </div>
+            </article>
+
+            <div class="v76-dossier-layout">
+
+              <div class="v76-dossier-primary">
+
+                <article class="panel v76-path-panel">
+                  <div class="panel-head">
+                    <div>
+                      <small>PARCOURS EN 9 &Eacute;TAPES</small>
+                      <h3>Votre progression</h3>
+                    </div>
+                    <span class="v76-path-badge"><i class="fa-solid fa-circle-check"></i> Suivi</span>
+                  </div>
+
+                  <div class="v76-path-intro">
+                    <span class="v76-path-intro-icon"><i class="fa-solid fa-location-arrow"></i></span>
+                    <p>Les etapes terminees, en cours, a venir ou bloquees sont affichees selon les informations de votre dossier.</p>
+                  </div>
+
+                  <div class="detail-timeline v76-detail-timeline" id="detailTimeline"></div>
+                </article>
+
+                <article class="panel v76-current-step-panel">
+                  <div class="panel-head">
+                    <div>
+                      <small>REPERE DU MOMENT</small>
+                      <h3>Ce qui compte maintenant</h3>
+                    </div>
+                  </div>
+
+                  <div class="v76-current-step-body">
+                    <span class="v76-current-step-icon"><i class="fa-solid fa-crosshairs"></i></span>
+                    <div>
+                      <strong>Concentrez-vous sur l'etape actuellement indiquee dans votre parcours.</strong>
+                      <p>Votre conseiller HEVAE reste la reference pour les consignes propres a votre dossier.</p>
+                    </div>
+                  </div>
+                </article>
+
+              </div>
+
+              <aside class="v76-dossier-secondary">
+
+                <article class="next-card v76-next-card">
+                  <small>PROCHAINE ACTION</small>
+                  <span class="v76-next-card-icon"><i class="fa-solid fa-bolt"></i></span>
+                  <strong id="dossierNextAction">Aucune action en attente.</strong>
+                  <p>Cette action est liee a votre situation actuelle. Avancez une priorite a la fois.</p>
+                  <a class="btn app-btn-primary full" href="https://wa.me/22368818082" target="_blank" rel="noopener">
+                    Demander de l'aide
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
+                </article>
+
+                <article class="panel v76-dossier-help-card">
+                  <div class="panel-head">
+                    <div>
+                      <small>BESOIN D'AIDE ?</small>
+                      <h3>Un point n'est pas clair&nbsp;?</h3>
+                    </div>
+                  </div>
+                  <p>Utilisez le support de votre espace ou contactez directement HEVAE lorsque votre situation necessite un accompagnement.</p>
+                  <div class="v76-help-actions">
+                    <button class="text-btn" type="button" data-view="support">Ouvrir le support <i class="fa-solid fa-arrow-right"></i></button>
+                    <a class="text-btn" href="https://wa.me/22368818082" target="_blank" rel="noopener">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+                  </div>
+                </article>
+
+              </aside>
+            </div>
+
+            <div class="disclaimer v76-dossier-disclaimer">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Les dates et exigences peuvent evoluer selon l'etablissement, les autorites et la campagne en cours. Votre conseiller HEVAE reste la reference pour votre dossier.</span>
+            </div>
+
           </div>
         </section>
-
-        <section id="view-documents" class="app-view">
+<section id="view-documents" class="app-view">
           <div class="view-header"><span class="view-eyebrow">DOCUMENTS</span><h2>Votre coffre de pièces.</h2><p>Déposez vos documents depuis votre téléphone et retrouvez-les au même endroit.</p></div>
           <div class="documents-layout">
             <div>
