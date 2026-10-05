@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <link rel="stylesheet" href="admin.css?v=7.7.2">
+  <link rel="stylesheet" href="admin.css?v=7.7.3">
 </head>
 <body>
   <a class="skip-link" href="#adminMain">Aller au contenu principal</a>
@@ -171,7 +171,7 @@
                 <div class="student-detail-head student-detail-hero"><div class="student-detail-identity"><span class="student-detail-avatar" id="detailAvatar">É</span><div><span class="admin-eyebrow">DOSSIER ÉTUDIANT · VUE 360°</span><h3 id="detailName">Étudiant</h3><p id="detailEmail">—</p><div id="detailHeroMeta" class="detail-hero-meta"></div></div></div><div class="detail-hero-side"><span id="detailStageBadge" class="stage-badge">Étape 1</span><button type="button" class="admin-secondary small-btn" id="detailOpenTickets"><i class="fa-solid fa-headset"></i> Tickets</button></div></div>
                 <div class="detail-profile-head"><div><span class="admin-eyebrow">IDENTITÉ</span><h4>Profil étudiant</h4></div><button type="button" class="admin-secondary small-btn" id="toggleProfileEdit"><i class="fa-solid fa-pen"></i> Modifier</button></div>
                 <div class="detail-profile-grid" id="detailProfileGrid"></div>
-                <form id="studentProfileForm" class="detail-profile-form" hidden>
+                <div id="v772AssignmentHost" class="v772-assignment-host"><section class="v772-assignment-card" aria-label="Conseiller référent"><div class="v772-assignment-head"><div><span class="admin-eyebrow">SUIVI DU DOSSIER</span><h4><i class="fa-solid fa-user-tie"></i> Conseiller référent</h4></div></div><div id="v772AssignmentBody" class="v772-assignment-body"><div class="admin-empty small"><i class="fa-solid fa-circle-notch fa-spin"></i><p>Chargement…</p></div></div></section></div><form id="studentProfileForm" class="detail-profile-form" hidden>
                   <div class="profile-form-grid">
                     <label>Nom complet<input id="profileFullName" maxlength="160" autocomplete="name"></label>
                     <label>Téléphone<input id="profilePhone" maxlength="40" autocomplete="tel"></label>
@@ -258,6 +258,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js?v=7.4.6"></script>
-  <script src="admin.js?v=7.7.2"></script>
+  <script src="admin.js?v=7.7.3"></script>
 </body>
 </html>
