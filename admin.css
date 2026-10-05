@@ -61,3 +61,149 @@
   .admin-panel,.overview-metric,.admin-shortcut,.detail-action-card,.student-card,.ticket-card,.team-card,.overview-action:active{transform:scale(.985)!important}
 }
 @media (prefers-reduced-motion:reduce){.admin-panel,.overview-metric,.admin-shortcut,.detail-action-card,.student-card,.ticket-card,.team-card,.overview-action{animation:none!important}}
+
+/* ============================================================
+   HEVAE_V7_7_2_CSS
+   ============================================================ */
+
+.v772-assignment-host{
+  margin:18px 0 0;
+}
+
+.v772-assignment-card{
+  border:1px solid rgba(25,85,180,.14);
+  border-radius:18px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  box-shadow:0 10px 30px rgba(20,55,110,.06);
+  padding:18px;
+}
+
+.v772-assignment-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+
+.v772-assignment-head h4{
+  margin:4px 0 0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.v772-assignment-badge{
+  flex:0 0 auto;
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+  background:#eef5ff;
+  color:#1f5bb8;
+}
+
+.v772-assignment-body{
+  min-height:54px;
+}
+
+.v772-assignment-form label{
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.v772-assignment-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.v772-assignment-controls select{
+  min-width:0;
+  flex:1 1 auto;
+}
+
+.v772-assignment-controls .admin-primary{
+  flex:0 0 auto;
+}
+
+.v772-assignment-status{
+  min-height:18px;
+  margin:9px 0 0;
+  font-size:12px;
+}
+
+.v772-assignment-status.loading{opacity:.72;}
+.v772-assignment-status.success{color:#18794e;}
+.v772-assignment-status.error{color:#b42318;}
+
+.v772-assignment-readonly{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:14px;
+  background:#f4f8fd;
+}
+
+.v772-assignment-readonly > div{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+
+.v772-assignment-readonly small{
+  color:#68758a;
+}
+
+.v772-assignment-avatar{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:#eaf2ff;
+  color:#205fb9;
+}
+
+.v772-assignment-empty{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px 14px;
+  border-radius:14px;
+  background:#f7f8fa;
+  color:#667085;
+}
+
+.v772-assignment-empty > i{
+  margin-top:2px;
+}
+
+.v772-assignment-empty strong{
+  display:block;
+  color:#344054;
+  margin-bottom:3px;
+}
+
+.v772-assignment-empty p{
+  margin:0;
+}
+
+@media (max-width:700px){
+  .v772-assignment-controls{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .v772-assignment-controls .admin-primary{
+    width:100%;
+  }
+}
+
+/* ============================================================
+   FIN HEVAE_V7_7_2_CSS
+   ============================================================ */

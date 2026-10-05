@@ -158,7 +158,205 @@
     var convo=qs("#detailTicketConversation");if(convo)convo.hidden=true;
   }
   function hydrateSingleAvatar(el,path,name){supabase.storage.from(AVATAR_BUCKET).createSignedUrl(path,900).then(function(r){if(r.data&&r.data.signedUrl){var img=document.createElement("img");img.src=r.data.signedUrl;img.alt="Photo de profil de "+name;el.replaceChildren(img)}}).catch(function(){})}
-  function openStudent(id){
+  /* ============================================================
+   HEVAE_V7_7_2_ASSIGNMENT_UI
+   ============================================================ */
+
+function hevaeV772IsAdmin(){
+  var role="";
+
+  if(currentStaff){
+    if(currentStaff.profile && currentStaff.profile.role){
+      role=currentStaff.profile.role;
+    }else if(currentStaff.role){
+      role=currentStaff.role;
+    }
+  }
+
+  return role==="admin";
+}
+
+function hevaeV772RenderAssignment(student){
+  if(!student || !currentStaff)return;
+
+  var detail=qs("#studentDetail");
+  if(!detail)return;
+
+  var old=qs("#v772AssignmentHost");
+  if(old)old.remove();
+
+  var host=document.createElement("section");
+  host.id="v772AssignmentHost";
+  host.className="v772-assignment-host";
+
+  var profileGrid=qs("#detailProfileGrid");
+
+  if(profileGrid && profileGrid.parentNode){
+    profileGrid.parentNode.insertBefore(host,profileGrid.nextSibling);
+  }else{
+    detail.appendChild(host);
+  }
+
+  host.innerHTML=
+    '<section class="v772-assignment-card">'+
+      '<div class="v772-assignment-head">'+
+        '<div>'+
+          '<span class="admin-eyebrow">SUIVI DU DOSSIER</span>'+
+          '<h4><i class="fa-solid fa-user-tie"></i> Conseiller référent</h4>'+
+        '</div>'+
+      '</div>'+
+      '<div id="v772AssignmentBody" class="v772-assignment-body">'+
+        '<div class="admin-empty small">'+
+          '<i class="fa-solid fa-circle-notch fa-spin"></i>'+
+          '<p>Chargement…</p>'+
+        '</div>'+
+      '</div>'+
+    '</section>';
+
+  var body=qs("#v772AssignmentBody");
+
+  supabase
+    .from("dossiers")
+    .select("advisor_id,conseiller")
+    .eq("user_id",student.user_id)
+    .maybeSingle()
+    .then(function(r){
+      if(r.error)throw r.error;
+
+      var dossier=r.data;
+
+      if(!dossier){
+        body.innerHTML=
+          '<div class="v772-assignment-empty">'+
+            '<i class="fa-regular fa-folder-open"></i>'+
+            '<div>'+
+              '<strong>Aucun dossier</strong>'+
+              '<p>Ce dossier ne possède pas encore de conseiller référent.</p>'+
+            '</div>'+
+          '</div>';
+        return null;
+      }
+
+      if(!hevaeV772IsAdmin()){
+        body.innerHTML=
+          '<div class="v772-assignment-readonly">'+
+            '<span class="v772-assignment-avatar">'+
+              '<i class="fa-solid fa-user-tie"></i>'+
+            '</span>'+
+            '<div>'+
+              '<small>Conseiller actuellement affecté</small>'+
+              '<strong>'+esc(dossier.conseiller||"Non assigné")+'</strong>'+
+            '</div>'+
+          '</div>';
+
+        return null;
+      }
+
+      return supabase
+        .from("hevae_staff")
+        .select("user_id,display_name,role,active")
+        .eq("role","advisor")
+        .eq("active",true)
+        .order("display_name",{ascending:true})
+        .then(function(sr){
+          if(sr.error)throw sr.error;
+
+          var advisors=sr.data||[];
+          var options='<option value="">Non assigné</option>';
+
+          advisors.forEach(function(a){
+            options+=
+              '<option value="'+esc(a.user_id)+'"'+
+              (a.user_id===dossier.advisor_id?' selected':'')+
+              '>'+esc(a.display_name||"Conseiller HEVAE")+
+              '</option>';
+          });
+
+          body.innerHTML=
+            '<div class="v772-assignment-form">'+
+              '<label for="v772AdvisorSelect">Conseiller responsable</label>'+
+              '<div class="v772-assignment-controls">'+
+                '<select id="v772AdvisorSelect" class="admin-select">'+
+                  options+
+                '</select>'+
+                '<button id="v772SaveAssignment" type="button" class="admin-primary">'+
+                  '<i class="fa-solid fa-floppy-disk"></i>'+
+                  '<span>Enregistrer</span>'+
+                '</button>'+
+              '</div>'+
+              '<p id="v772AssignmentStatus" class="v772-assignment-status" aria-live="polite"></p>'+
+            '</div>';
+
+          qs("#v772SaveAssignment").addEventListener("click",function(){
+            var btn=qs("#v772SaveAssignment");
+            var select=qs("#v772AdvisorSelect");
+            var status=qs("#v772AssignmentStatus");
+
+            if(!hevaeV772IsAdmin()){
+              status.textContent="Seul un administrateur peut modifier l’affectation.";
+              status.className="v772-assignment-status error";
+              return;
+            }
+
+            var advisorId=select.value||null;
+
+            btn.disabled=true;
+            status.textContent="Enregistrement…";
+            status.className="v772-assignment-status loading";
+
+            supabase.rpc("assign_student_to_advisor",{
+              p_user_id:student.user_id,
+              p_advisor_id:advisorId
+            }).then(function(rr){
+              if(rr.error)throw rr.error;
+
+              status.textContent=advisorId
+                ?"Étudiant affecté au conseiller."
+                :"Affectation retirée.";
+
+              status.className="v772-assignment-status success";
+
+              student.advisor_id=advisorId;
+
+              var selected=advisors.find(function(a){
+                return a.user_id===advisorId;
+              });
+
+              student.conseiller=selected
+                ?(selected.display_name||"Conseiller HEVAE")
+                :"";
+
+              renderStudents();
+            }).catch(function(err){
+              console.error("HEVAE assignment failed",err);
+
+              status.textContent=
+                "Impossible d’enregistrer l’affectation.";
+              status.className="v772-assignment-status error";
+            }).finally(function(){
+              btn.disabled=false;
+            });
+          });
+        });
+    })
+    .catch(function(err){
+      console.error("HEVAE assignment card load failed",err);
+
+      body.innerHTML=
+        '<div class="admin-error">'+
+          '<i class="fa-solid fa-triangle-exclamation"></i>'+
+          '<div>'+
+            '<strong>Affectation indisponible.</strong>'+
+            '<p>Vérifiez les permissions du dossier.</p>'+
+          '</div>'+
+        '</div>';
+    });
+}
+
+/* ============================================================
+   FIN HEVAE_V7_7_2_ASSIGNMENT_UI
+   ============================================================ */
+function openStudent(id){
     var s=getStudent(id);if(!s)return;currentStudentId=id;renderStudents();renderStudentDetailShell(s);loadStudentDetail(id);
   }
   function loadStudentDetail(id){
@@ -618,4 +816,8 @@
   window.addEventListener("online",updateNetworkStatus);
   window.addEventListener("offline",updateNetworkStatus);
   updateNetworkStatus();
+
+
+
+
 })();
