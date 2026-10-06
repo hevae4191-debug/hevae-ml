@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <link rel="stylesheet" href="admin.css?v=7.7.3">
+  <link rel="stylesheet" href="admin.css?v=7.8.1">
 </head>
 <body>
   <a class="skip-link" href="#adminMain">Aller au contenu principal</a>
@@ -41,6 +41,10 @@
         <nav class="admin-nav" aria-label="Navigation du back-office">
           <button class="admin-nav-btn is-active" type="button" data-admin-view="overview"><i class="fa-solid fa-chart-pie"></i><span>Vue d’ensemble</span><b class="nav-badge" aria-hidden="true">⌂</b></button>
           <button class="admin-nav-btn" type="button" data-admin-view="students"><i class="fa-solid fa-user-graduate"></i><span>Étudiants</span><b id="studentCountBadge">0</b></button>
+<button class="admin-nav-btn" type="button" data-admin-view="students" data-admin-action="v781-queue" data-v781-nav="queue">
+  <i class="fa-solid fa-folder-tree"></i>
+  <span>File des dossiers</span>
+</button>
           <button class="admin-nav-btn" type="button" data-admin-view="tickets"><i class="fa-solid fa-headset"></i><span>Tickets</span><b id="ticketCountBadge">0</b></button>
         </nav>
         <div class="admin-nav-section-label">PILOTAGE</div>
@@ -154,7 +158,59 @@
           </div>
         </section>
 
-        <section id="adminViewStudents" class="admin-view" hidden>
+        <section id="adminViewQueue" class="admin-view" hidden>
+  <div class="admin-toolbar">
+    <div>
+      <span class="admin-eyebrow">FILE DES DOSSIERS</span>
+      <h2>File des dossiers</h2>
+      <p>Vue de travail des dossiers actuellement accessibles.</p>
+    </div>
+
+    <button type="button"
+            class="admin-secondary"
+            data-v781-close>
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour aux &eacute;tudiants
+    </button>
+  </div>
+
+  <section class="admin-panel">
+    <div class="admin-panel-head">
+      <div>
+        <strong>Dossiers &agrave; suivre</strong>
+        <small id="v781QueueMeta">Chargement...</small>
+      </div>
+
+      <label class="admin-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          id="v781QueueSearch"
+          type="search"
+          placeholder="Rechercher un &eacute;tudiant..."
+          autocomplete="off">
+      </label>
+    </div>
+
+    <div
+      id="v781QueueList"
+      class="students-list">
+      <div class="admin-empty">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <p>Chargement de la file...</p>
+      </div>
+    </div>
+
+    <div
+      id="v781QueueEmpty"
+      class="admin-empty"
+      hidden>
+      <i class="fa-regular fa-folder-open"></i>
+      <p>Aucun dossier dans cette file.</p>
+    </div>
+  </section>
+</section>
+
+<section id="adminViewStudents" class="admin-view" hidden>
           <div class="admin-toolbar"><div><span class="admin-eyebrow">PARC ÉTUDIANTS</span><h2>Suivi des étudiants</h2><p>Recherchez un dossier, consultez sa progression et intervenez sans quitter le back-office.</p></div><div class="admin-toolbar-actions"><div class="admin-toolbar-pills" aria-label="Filtres rapides"><button type="button" class="filter-pill is-active" data-admin-view="students" data-student-mode="all">Tous</button><button type="button" class="filter-pill" data-admin-view="students" data-student-mode="dossiers">Dossiers actifs</button><button type="button" class="filter-pill" data-admin-view="students" data-student-mode="deadlines">À surveiller</button></div><button id="refreshStudents" class="admin-secondary" type="button"><i class="fa-solid fa-rotate"></i> Actualiser</button></div></div>
           <div class="admin-grid-main">
             <section class="admin-panel student-list-panel">
@@ -258,6 +314,221 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js?v=7.4.6"></script>
-  <script src="admin.js?v=7.7.3"></script>
+  <script src="admin.js?v=7.8.1"></script>
+<script>
+/* HEVAE_V7_8_1_REAL_VIEW */
+
+(function(){
+
+  var queueNavSelector='[data-v781-nav="queue"]';
+
+  function originalStudentsNav(){
+    var buttons=document.querySelectorAll(
+      '[data-admin-view="students"]'
+    );
+
+    for(var i=0;i<buttons.length;i++){
+      if(buttons[i].getAttribute("data-v781-nav")!=="queue"){
+        return buttons[i];
+      }
+    }
+
+    return null;
+  }
+
+  function setQueueNavigationState(isOpen){
+    document
+      .querySelectorAll(".admin-nav-btn")
+      .forEach(function(btn){
+        btn.classList.remove("is-active");
+      });
+
+    var queue=document.querySelector(queueNavSelector);
+
+    if(queue&&isOpen){
+      queue.classList.add("is-active");
+    }
+  }
+
+  function copyStudentsToQueue(){
+    var source=document.querySelector("#studentsList");
+    var target=document.querySelector("#v781QueueList");
+    var empty=document.querySelector("#v781QueueEmpty");
+    var meta=document.querySelector("#v781QueueMeta");
+
+    if(!source||!target)return;
+
+    var rows=source.querySelectorAll("[data-student-id]");
+
+    if(!rows.length){
+      target.innerHTML="";
+      if(empty)empty.hidden=false;
+      if(meta)meta.textContent="Aucun dossier";
+      return;
+    }
+
+    if(empty)empty.hidden=true;
+
+    target.innerHTML=source.innerHTML;
+
+    if(meta){
+      meta.textContent=
+        rows.length+" dossier"+
+        (rows.length>1?"s":"");
+    }
+  }
+
+  function updateQueueSearch(){
+    var input=document.querySelector("#v781QueueSearch");
+    var list=document.querySelector("#v781QueueList");
+
+    if(!input||!list)return;
+
+    var q=input.value.toLowerCase().trim();
+
+    var rows=list.querySelectorAll("[data-student-id]");
+    var visible=0;
+
+    rows.forEach(function(row){
+      var text=(row.textContent||"").toLowerCase();
+      var show=!q||text.indexOf(q)!==-1;
+
+      row.hidden=!show;
+
+      if(show)visible++;
+    });
+
+    var meta=document.querySelector("#v781QueueMeta");
+
+    if(meta){
+      meta.textContent=
+        visible+" dossier"+
+        (visible>1?"s":"");
+    }
+  }
+
+  function waitAndCopy(){
+    var attempts=0;
+
+    var timer=setInterval(function(){
+
+      attempts++;
+
+      copyStudentsToQueue();
+
+      var source=document.querySelector("#studentsList");
+      var rows=source
+        ?source.querySelectorAll("[data-student-id]")
+        :[];
+
+      if(rows.length||attempts>=15){
+        clearInterval(timer);
+      }
+
+    },100);
+  }
+
+  function openQueue(){
+
+    var studentsView=document.querySelector("#adminViewStudents");
+    var queueView=document.querySelector("#adminViewQueue");
+
+    var originalNav=originalStudentsNav();
+
+    if(originalNav){
+      originalNav.click();
+    }
+
+    window.setTimeout(function(){
+
+      document
+        .querySelectorAll(".admin-view")
+        .forEach(function(view){
+          view.hidden=true;
+        });
+
+      if(queueView){
+        queueView.hidden=false;
+      }
+
+      var title=document.querySelector("#adminPageTitle");
+
+      if(title){
+        title.textContent="File des dossiers";
+      }
+
+      setQueueNavigationState(true);
+      waitAndCopy();
+
+    },250);
+  }
+
+  function closeQueue(){
+
+    var queueView=document.querySelector("#adminViewQueue");
+
+    if(queueView){
+      queueView.hidden=true;
+    }
+
+    var originalNav=originalStudentsNav();
+
+    if(originalNav){
+      originalNav.click();
+    }
+  }
+
+  document.addEventListener("click",function(e){
+
+    var queue=e.target.closest
+      ?e.target.closest(queueNavSelector)
+      :null;
+
+    if(queue){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openQueue();
+      return;
+    }
+
+    var close=e.target.closest
+      ?e.target.closest("[data-v781-close]")
+      :null;
+
+    if(close){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeQueue();
+      return;
+    }
+
+    var row=e.target.closest
+      ?e.target.closest("#v781QueueList [data-student-id]")
+      :null;
+
+    if(row){
+
+      var id=row.getAttribute("data-student-id");
+      var original=document.querySelector(
+        '#studentsList [data-student-id="'+CSS.escape(id)+'"]'
+      );
+
+      if(original){
+        original.click();
+      }
+    }
+
+  },true);
+
+  document.addEventListener("input",function(e){
+
+    if(e.target&&e.target.id==="v781QueueSearch"){
+      updateQueueSearch();
+    }
+
+  });
+
+})();
+</script>
 </body>
 </html>

@@ -207,3 +207,37 @@
 /* ============================================================
    FIN HEVAE_V7_7_2_CSS
    ============================================================ */
+/* v781-real-view-style */
+
+#adminViewQueue .admin-toolbar{
+  align-items:flex-start;
+}
+
+#adminViewQueue .admin-toolbar p{
+  margin:5px 0 0;
+  color:#64748b;
+  font-size:13px;
+}
+
+#adminViewQueue .student-row{
+  cursor:pointer;
+}
+
+#adminViewQueue .student-row:hover{
+  transform:translateY(-1px);
+}
+
+#v781QueueMeta{
+  display:block;
+  margin-top:4px;
+}
+
+@media (max-width:760px){
+  #adminViewQueue .admin-toolbar{
+    flex-direction:column;
+  }
+
+  #adminViewQueue [data-v781-close]{
+    width:100%;
+  }
+}
