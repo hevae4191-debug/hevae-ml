@@ -19,6 +19,34 @@ enum DossierStepStatus {
   blocked
 }
 
+enum SupportTicketCategory {
+  dossier
+  document
+  visa
+  travel
+  account
+  other
+}
+
+enum SupportTicketPriority {
+  normal
+  urgent
+}
+
+enum SupportTicketStatus {
+  open
+  in_progress
+  waiting_student
+  resolved
+  closed
+}
+
+enum SupportTicketMessageRole {
+  student
+  advisor
+  admin
+}
+
 model User {
   id                 String                   @id @default(uuid()) @db.Char(36)
   createdAt          DateTime                 @default(now()) @map("created_at") @db.DateTime(3)
@@ -29,6 +57,8 @@ model User {
   staffProfile       StaffProfile?
   dossier            Dossier?
   assignmentEvents   DossierAssignmentEvent[] @relation("AssignmentEventActor")
+  supportTickets     SupportTicket[]
+  ticketMessages     SupportTicketMessage[]
 
   @@map("users")
 }
@@ -75,6 +105,7 @@ model StaffProfile {
   assignedDossiers    Dossier[]                @relation("CurrentDossierAdvisor")
   previousAssignments DossierAssignmentEvent[] @relation("PreviousAssignmentAdvisor")
   newAssignments      DossierAssignmentEvent[] @relation("NewAssignmentAdvisor")
+  assignedTickets     SupportTicket[]          @relation("SupportTicketAssignee")
 
   @@index([active, role])
   @@map("staff_profiles")
@@ -137,4 +168,39 @@ model DossierStep {
   @@unique([dossierId, stepNo])
   @@index([dossierId, status])
   @@map("dossier_steps")
+}
+
+model SupportTicket {
+  id            String                     @id @default(uuid()) @db.Char(36)
+  userId        String                     @map("user_id") @db.Char(36)
+  subject       String                     @db.LongText
+  category      SupportTicketCategory      @default(other)
+  priority      SupportTicketPriority      @default(normal)
+  status        SupportTicketStatus        @default(open)
+  assignedTo    String?                    @map("assigned_to") @db.Char(36)
+  createdAt     DateTime                   @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime                   @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  lastMessageAt DateTime?                  @map("last_message_at") @db.DateTime(3)
+  closedAt      DateTime?                  @map("closed_at") @db.DateTime(3)
+  user          User                       @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignee      StaffProfile?              @relation("SupportTicketAssignee", fields: [assignedTo], references: [userId], onDelete: Restrict, onUpdate: Cascade)
+  messages      SupportTicketMessage[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@index([status, priority, updatedAt(sort: Desc)])
+  @@map("support_tickets")
+}
+
+model SupportTicketMessage {
+  id         String                   @id @default(uuid()) @db.Char(36)
+  ticketId   String                   @map("ticket_id") @db.Char(36)
+  senderId   String                   @map("sender_id") @db.Char(36)
+  senderRole SupportTicketMessageRole @map("sender_role")
+  body       String                   @db.VarChar(4000)
+  createdAt  DateTime                 @default(now()) @map("created_at") @db.DateTime(3)
+  ticket     SupportTicket            @relation(fields: [ticketId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  sender     User                     @relation(fields: [senderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("support_ticket_messages")
 }
