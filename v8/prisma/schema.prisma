@@ -6,3 +6,135 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum StaffRole {
+  advisor
+  admin
+}
+
+enum DossierStepStatus {
+  pending
+  current
+  completed
+  blocked
+}
+
+model User {
+  id                 String                   @id @default(uuid()) @db.Char(36)
+  createdAt          DateTime                 @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime                 @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  disabledAt         DateTime?                @map("disabled_at") @db.DateTime(3)
+  externalIdentities ExternalIdentity[]
+  studentProfile     StudentProfile?
+  staffProfile       StaffProfile?
+  dossier            Dossier?
+  assignmentEvents   DossierAssignmentEvent[] @relation("AssignmentEventActor")
+
+  @@map("users")
+}
+
+model ExternalIdentity {
+  id       String   @id @default(uuid()) @db.Char(36)
+  userId   String   @map("user_id") @db.Char(36)
+  provider String   @db.VarChar(255)
+  subject  String   @db.VarChar(255)
+  linkedAt DateTime @default(now()) @map("linked_at") @db.DateTime(3)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([provider, subject])
+  @@index([userId])
+  @@map("external_identities")
+}
+
+model StudentProfile {
+  userId         String   @id @map("user_id") @db.Char(36)
+  email          String?  @db.LongText
+  fullName       String?  @map("full_name") @db.LongText
+  phone          String?  @db.LongText
+  field          String?  @db.LongText
+  level          String?  @db.LongText
+  country        String?  @db.LongText
+  universityCity String?  @map("university_city") @db.LongText
+  avatarPath     String?  @map("avatar_path") @db.LongText
+  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([field(length: 191)])
+  @@map("student_profiles")
+}
+
+model StaffProfile {
+  userId              String                   @id @map("user_id") @db.Char(36)
+  role                StaffRole                @default(advisor)
+  displayName         String?                  @map("display_name") @db.LongText
+  active              Boolean                  @default(true)
+  createdAt           DateTime                 @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt           DateTime                 @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  user                User                     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedDossiers    Dossier[]                @relation("CurrentDossierAdvisor")
+  previousAssignments DossierAssignmentEvent[] @relation("PreviousAssignmentAdvisor")
+  newAssignments      DossierAssignmentEvent[] @relation("NewAssignmentAdvisor")
+
+  @@index([active, role])
+  @@map("staff_profiles")
+}
+
+model Dossier {
+  id               String                   @id @default(uuid()) @db.Char(36)
+  userId           String                   @unique @map("user_id") @db.Char(36)
+  fullName         String                   @map("full_name") @db.LongText
+  filiere          String?                  @db.LongText
+  destination      String?                  @db.LongText
+  conseiller       String?                  @db.LongText
+  currentStep      Int                      @default(1) @map("current_step")
+  nextAction       String?                  @map("next_action") @db.LongText
+  updatedAt        DateTime                 @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  advisorId        String?                  @map("advisor_id") @db.Char(36)
+  user             User                     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  advisor          StaffProfile?            @relation("CurrentDossierAdvisor", fields: [advisorId], references: [userId], onDelete: Restrict, onUpdate: Cascade)
+  assignmentEvents DossierAssignmentEvent[]
+  steps            DossierStep[]
+
+  @@index([advisorId])
+  @@map("dossiers")
+}
+
+model DossierAssignmentEvent {
+  id                String        @id @default(uuid()) @db.Char(36)
+  dossierId         String        @map("dossier_id") @db.Char(36)
+  previousAdvisorId String?       @map("previous_advisor_id") @db.Char(36)
+  newAdvisorId      String?       @map("new_advisor_id") @db.Char(36)
+  actorId           String        @map("actor_id") @db.Char(36)
+  changedAt         DateTime      @default(now()) @map("changed_at") @db.DateTime(3)
+  dossier           Dossier       @relation(fields: [dossierId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  previousAdvisor   StaffProfile? @relation("PreviousAssignmentAdvisor", fields: [previousAdvisorId], references: [userId], onDelete: Restrict, onUpdate: Cascade)
+  newAdvisor        StaffProfile? @relation("NewAssignmentAdvisor", fields: [newAdvisorId], references: [userId], onDelete: Restrict, onUpdate: Cascade)
+  actor             User          @relation("AssignmentEventActor", fields: [actorId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([dossierId, changedAt])
+  @@index([actorId, changedAt])
+  @@map("dossier_assignment_events")
+}
+
+model DossierStep {
+  id          String            @id @default(uuid()) @db.Char(36)
+  dossierId   String            @map("dossier_id") @db.Char(36)
+  // Prisma schema validation does not currently express the MySQL CHECK for 1..9.
+  stepNo      Int               @map("step_no")
+  stepKey     String            @map("step_key") @db.LongText
+  title       String            @db.LongText
+  status      DossierStepStatus @default(pending)
+  nextAction  String?           @map("next_action") @db.LongText
+  dueDate     DateTime?         @map("due_date") @db.Date
+  notes       String?           @db.LongText
+  startedAt   DateTime?         @map("started_at") @db.DateTime(3)
+  completedAt DateTime?         @map("completed_at") @db.DateTime(3)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime          @default(now()) @updatedAt @map("updated_at") @db.DateTime(3)
+  dossier     Dossier           @relation(fields: [dossierId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([dossierId, stepNo])
+  @@index([dossierId, status])
+  @@map("dossier_steps")
+}
