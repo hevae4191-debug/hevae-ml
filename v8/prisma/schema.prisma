@@ -60,6 +60,7 @@ model User {
   externalIdentities ExternalIdentity[]
   studentProfile     StudentProfile?
   staffProfile       StaffProfile?
+  authIdentityLink   AuthIdentityLink?        @relation("AuthIdentityLinkDomainUser")
   dossier            Dossier?
   assignmentEvents   DossierAssignmentEvent[] @relation("AssignmentEventActor")
   supportTickets     SupportTicket[]
@@ -83,6 +84,17 @@ model ExternalIdentity {
   @@unique([provider, subject])
   @@index([userId])
   @@map("external_identities")
+}
+
+model AuthIdentityLink {
+  id          String   @id @default(uuid()) @db.Char(36)
+  authUserId  String   @unique @map("auth_user_id")
+  userId      String   @unique @map("user_id") @db.Char(36)
+  linkedAt    DateTime @default(now()) @map("linked_at") @db.DateTime(3)
+  authUser    AuthUser @relation("AuthIdentityLinkAuthUser", fields: [authUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  domainUser  User     @relation("AuthIdentityLinkDomainUser", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@map("auth_identity_links")
 }
 
 model StudentProfile {
@@ -258,4 +270,67 @@ model AuditEvent {
   @@index([userId, createdAt])
   @@index([actorId, createdAt])
   @@map("audit_events")
+}
+
+model AuthUser {
+  id                String             @id @default(cuid())
+  name              String
+  email             String             @unique
+  emailVerified     Boolean            @default(false) @map("email_verified")
+  image             String?
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @updatedAt @map("updated_at")
+  authsessions      AuthSession[]
+  authaccounts      AuthAccount[]
+  authIdentityLink  AuthIdentityLink?  @relation("AuthIdentityLinkAuthUser")
+
+  @@map("auth_users")
+}
+
+model AuthSession {
+  id        String   @id
+  expiresAt DateTime @map("expires_at")
+  token     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String?  @map("ip_address") @db.Text
+  userAgent String?  @map("user_agent") @db.Text
+  userId    String   @map("user_id")
+  authuser  AuthUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId(length: 191)])
+  @@map("auth_sessions")
+}
+
+model AuthAccount {
+  id                    String    @id
+  accountId             String    @map("account_id") @db.Text
+  providerId            String    @map("provider_id") @db.Text
+  userId                String    @map("user_id")
+  authuser              AuthUser  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @map("access_token") @db.Text
+  refreshToken          String?   @map("refresh_token") @db.Text
+  idToken               String?   @map("id_token") @db.Text
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?   @db.Text
+  password              String?   @db.Text
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId(length: 191)])
+  @@map("auth_accounts")
+}
+
+model AuthVerification {
+  id         String   @id
+  identifier String   @db.Text
+  value      String   @db.Text
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier(length: 191)])
+  @@map("auth_verifications")
 }
