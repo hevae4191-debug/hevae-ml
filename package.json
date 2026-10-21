@@ -8,7 +8,16 @@
     "dev": "node --watch tools/dev-server.mjs",
     "check": "node tools/check.mjs",
     "build": "node tools/build.mjs",
-    "preview": "node tools/preview.mjs"
+    "preview": "node tools/preview.mjs",
+    "v8:dev": "npm --prefix v8 run dev",
+    "v8:format:check": "npm --prefix v8 run format:check",
+    "v8:typecheck": "npm --prefix v8 run typecheck",
+    "v8:db:validate": "npm --prefix v8 run db:validate",
+    "v8:db:generate": "npm --prefix v8 run db:generate",
+    "v8:lint": "npm --prefix v8 run lint",
+    "v8:test": "npm --prefix v8 run test",
+    "v8:build": "npm --prefix v8 run build",
+    "v8:e2e": "npm --prefix v8 run e2e"
   },
   "engines": {
     "node": ">=22"

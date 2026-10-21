@@ -1,0 +1,76 @@
+name: HEVAE V8 CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  v8-quality:
+    name: V8 quality (Node 24)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      DATABASE_URL: mysql://ci:ci@127.0.0.1:3307/hevae_ci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: v8/package-lock.json
+
+      - name: Verify strict npm script policy
+        shell: bash
+        run: |
+          test "$(npm --prefix ./v8 config get strict-allow-scripts)" = "true"
+          npm --prefix ./v8 install-scripts ls
+
+      - name: Install V8 dependencies
+        run: npm ci --prefix ./v8
+
+      - name: Validate and generate Prisma client
+        run: |
+          npm run v8:db:validate
+          npm run v8:db:generate
+
+      - name: Check format, lint, types, and unit tests
+        run: |
+          npm run v8:format:check
+          npm run v8:lint
+          npm run v8:typecheck
+          npm run v8:test
+
+      - name: Build V8
+        run: npm run v8:build
+
+      - name: Install Chromium and Linux dependencies
+        run: npm --prefix ./v8 exec -- playwright install --with-deps chromium
+
+      - name: Run V8 E2E tests
+        run: npm run v8:e2e
+
+  v7-regression:
+    name: V7 regression (Node 22)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+
+      - name: Check and build V7 in the ephemeral checkout
+        run: |
+          npm run check
+          npm run build
