@@ -47,6 +47,11 @@ enum SupportTicketMessageRole {
   admin
 }
 
+enum AuditActorType {
+  user
+  system
+}
+
 model User {
   id                 String                   @id @default(uuid()) @db.Char(36)
   createdAt          DateTime                 @default(now()) @map("created_at") @db.DateTime(3)
@@ -61,6 +66,8 @@ model User {
   ticketMessages     SupportTicketMessage[]
   storedFiles        StoredFile[]
   notifications      Notification[]
+  auditEventsAsSubject AuditEvent[]          @relation("AuditEventSubject")
+  auditEventsAsActor AuditEvent[]             @relation("AuditEventActor")
 
   @@map("users")
 }
@@ -232,4 +239,23 @@ model Notification {
 
   @@index([userId, createdAt])
   @@map("notifications")
+}
+
+model AuditEvent {
+  id         String         @id @default(uuid()) @db.Char(36)
+  userId     String         @map("user_id") @db.Char(36)
+  actorId    String?        @map("actor_id") @db.Char(36)
+  actorType  AuditActorType @map("actor_type")
+  entityType String         @map("entity_type") @db.VarChar(80)
+  entityId   String?        @map("entity_id") @db.Char(36)
+  action     String         @db.VarChar(120)
+  summary    String?        @db.LongText
+  metadata   Json           @default("{}")
+  createdAt  DateTime       @default(now()) @map("created_at") @db.DateTime(3)
+  user       User           @relation("AuditEventSubject", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  actor      User?          @relation("AuditEventActor", fields: [actorId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("audit_events")
 }
