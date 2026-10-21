@@ -59,6 +59,8 @@ model User {
   assignmentEvents   DossierAssignmentEvent[] @relation("AssignmentEventActor")
   supportTickets     SupportTicket[]
   ticketMessages     SupportTicketMessage[]
+  storedFiles        StoredFile[]
+  notifications      Notification[]
 
   @@map("users")
 }
@@ -203,4 +205,31 @@ model SupportTicketMessage {
 
   @@index([ticketId, createdAt])
   @@map("support_ticket_messages")
+}
+
+model StoredFile {
+  id             String   @id @default(uuid()) @db.Char(36)
+  ownerUserId    String   @map("owner_user_id") @db.Char(36)
+  storageProvider String  @map("storage_provider") @db.VarChar(50)
+  bucketName     String   @map("bucket_name") @db.VarChar(100)
+  objectKey      String   @map("object_key") @db.VarChar(1024)
+  mimeType       String   @map("mime_type") @db.VarChar(127)
+  sizeBytes      BigInt   @map("size_bytes") @db.UnsignedBigInt
+  storedAt       DateTime @default(now()) @map("stored_at") @db.DateTime(3)
+  owner          User     @relation(fields: [ownerUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([ownerUserId, storedAt])
+  @@map("stored_files")
+}
+
+model Notification {
+  id        String   @id @default(uuid()) @db.Char(36)
+  userId    String   @map("user_id") @db.Char(36)
+  title     String   @db.VarChar(255)
+  message   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("notifications")
 }
