@@ -15,6 +15,10 @@ npm run v8:db:generate
 npm run v8:build
 ```
 
+The one-time, operator-only first-administrator procedure and its recovery
+limitations are documented in [FIRST-ADMIN.md](./FIRST-ADMIN.md). Do not run it
+as part of application startup or deployment.
+
 The first lockfile is created once from the V8 manifest with:
 
 ```powershell
