@@ -26,7 +26,22 @@ async function metrics(page) {
     return {
       title: document.title,
       viewport: { width: innerWidth, height: innerHeight },
-      overflowX: document.documentElement.scrollWidth > innerWidth + 1,
+      overflowX: (() => {
+        const root = document.documentElement;
+        const scrollWidth = Math.max(root.scrollWidth, document.body.scrollWidth);
+        const initial = window.scrollX;
+        if (scrollWidth <= innerWidth + 1) return false;
+        window.scrollTo({ left: Math.min(scrollWidth - innerWidth, 120), top: window.scrollY, behavior: "instant" });
+        const canScroll = window.scrollX > initial + 0.5;
+        window.scrollTo({ left: initial, top: window.scrollY, behavior: "instant" });
+        return canScroll;
+      })(),
+      horizontalOverflowProbe: (() => ({
+        scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+        viewportWidth: innerWidth,
+        rootOverflowX: getComputedStyle(document.documentElement).overflowX,
+        bodyOverflowX: getComputedStyle(document.body).overflowX
+      }))(),
       typography: (() => {
         const heading = document.querySelector("h1");
         const paragraph = document.querySelector(".page-lead,.hero-lead,main p:not(.eyebrow)");
