@@ -165,6 +165,7 @@ async function metrics(page) {
           lines: rects.length,
           rects,
           ariaLabel: title.getAttribute("aria-label"),
+          accentTextFill: (() => { const accent = title.querySelector("em"); return accent ? getComputedStyle(accent).webkitTextFillColor : null; })(),
           minimumWordOpacity: (() => {
             const values = [...title.querySelectorAll(".hevae-title-word")].map(word => parseFloat(getComputedStyle(word).opacity));
             return values.length ? Math.min(...values) : 1;
@@ -241,6 +242,7 @@ try {
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.masks !== desktopMetrics.titleReveal.lines) failures.push("SplitText lines do not each have a clipping mask");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.rects.some((rect, i, all) => i > 0 && rect.top < all[i - 1].bottom - 2)) failures.push("SplitText title lines overlap vertically after the reveal");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.minimumWordOpacity < 0.98) failures.push("SplitText word fade did not reach its final opacity before evidence");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.accentTextFill === "rgba(0, 0, 0, 0)") failures.push("SplitText accent words still use transparent gradient text fill");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.activeLineTweens > 0) failures.push("SplitText line reveal is still animating at evidence time");
   if (desktopMetrics.textLayout.clipped.length) failures.push("one or more content panels clip text: " + JSON.stringify(desktopMetrics.textLayout.clipped));
   if (desktopMetrics.textLayout.minimumKeyTextPx !== null && desktopMetrics.textLayout.minimumKeyTextPx < 13) failures.push("homepage key descriptive text is smaller than 13px");
