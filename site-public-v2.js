@@ -328,7 +328,7 @@
     var sectionStart = window.scrollY + rect.top;
     var range = Math.max(1, flightSection.offsetHeight - window.innerHeight);
     var progress = clamp01((window.scrollY - sectionStart) / range);
-    flightSection.style.setProperty("--flight-progress", progress.toFixed(4));
+    flightSection.style.setProperty("--p", progress.toFixed(4));
   }
   var flightProgressQueued = false;
   if (flightSection && !reduceMotion) {
@@ -638,11 +638,6 @@
     }
   }
 
-
-  // Native named details remain functional without JavaScript.
-  document.querySelectorAll(".faq-premium details").forEach(function (item) {
-    item.setAttribute("name", "faq");
-  });
 
   // Contact form keeps the existing WhatsApp-first workflow; the site stores no lead data.
   var form = $("contactForm");
