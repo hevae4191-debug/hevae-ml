@@ -47,10 +47,23 @@ async function metrics(page) {
         const heading = document.querySelector("h1");
         const section = document.querySelector("main section");
         const image = document.querySelector(".page-hero-visual img,.method-photo,.flight-canvas");
+        const lightSurface = document.querySelector(".section-paper,.section-ivory,.page-hero,.intro-band");
+        const blueSurface = document.querySelector(".section-deep,.method-section,.faq-premium,.about-hero,.contact-hero,.closing-section,.home-hero.flight-hero");
+        const route = document.querySelector(".route-trail,.route-globe svg path");
+        const offerItem = document.querySelector(".offer-panel li");
+        const marker = offerItem && getComputedStyle(offerItem, "::before");
         return {
           sectionBackground: section && getComputedStyle(section).backgroundImage,
           headingShadow: heading && getComputedStyle(heading).textShadow,
-          imageShadow: image && getComputedStyle(image).boxShadow
+          imageShadow: image && getComputedStyle(image).boxShadow,
+          lightSurfaceBackground: lightSurface && getComputedStyle(lightSurface).backgroundImage,
+          lightSurfaceShadow: lightSurface && getComputedStyle(lightSurface).boxShadow,
+          blueSurfaceBackground: blueSurface && getComputedStyle(blueSurface).backgroundImage,
+          blueSurfaceShadow: blueSurface && getComputedStyle(blueSurface).boxShadow,
+          decorativeMarkCount: document.querySelectorAll(".eyebrow-mark").length,
+          visibleDashText: /[—–]/.test(document.body.innerText),
+          routeStrokeDash: route && getComputedStyle(route).strokeDasharray,
+          offerMarker: marker ? { content: marker.content, width: marker.width, height: marker.height, radius: marker.borderRadius } : null
         };
       })(),
       header: (() => {
@@ -106,6 +119,11 @@ try {
   if (Number(desktopMetrics.typography.headingWeight) < 700) failures.push("homepage heading is not using a professional display weight");
   if (!desktopMetrics.typography.headingShadow || desktopMetrics.typography.headingShadow === "none") failures.push("homepage heading has no dimensional depth");
   if (desktopMetrics.typography.loadedSatoshiFaces < 1) failures.push("Satoshi font files did not load");
+  if (!desktopMetrics.depth.lightSurfaceBackground || !desktopMetrics.depth.lightSurfaceBackground.includes("radial-gradient")) failures.push("homepage light sections have no layered background lighting");
+  if (!desktopMetrics.depth.lightSurfaceShadow || desktopMetrics.depth.lightSurfaceShadow === "none") failures.push("homepage light section has no surface depth");
+  if (desktopMetrics.depth.decorativeMarkCount) failures.push("homepage still contains a decorative eyebrow dash");
+  if (desktopMetrics.depth.visibleDashText) failures.push("homepage still contains decorative dash punctuation");
+  if (desktopMetrics.depth.routeStrokeDash && desktopMetrics.depth.routeStrokeDash !== "none") failures.push("homepage route illustration still uses a dashed stroke");
   await desktop.screenshot({ path: out + "/home-desktop.png", fullPage: false });
 
   if (!desktopMetrics.flight || desktopMetrics.flight.canvas.width < 1 || desktopMetrics.flight.canvas.height < 1) failures.push("desktop canvas missing or zero-sized");
@@ -203,6 +221,13 @@ try {
     if (Number(pageMetrics.typography.headingWeight) < 700) failures.push(item.name + " heading weight below 700");
     if (!pageMetrics.typography.headingShadow || pageMetrics.typography.headingShadow === "none") failures.push(item.name + " heading has no text depth");
     if (pageMetrics.typography.loadedSatoshiFaces < 1) failures.push(item.name + " Satoshi font files did not load");
+    if (!pageMetrics.depth.lightSurfaceBackground || !pageMetrics.depth.lightSurfaceBackground.includes("radial-gradient")) failures.push(item.name + " light sections have no layered background lighting");
+    if (!pageMetrics.depth.lightSurfaceShadow || pageMetrics.depth.lightSurfaceShadow === "none") failures.push(item.name + " light section has no surface depth");
+    if (pageMetrics.depth.blueSurfaceBackground && !pageMetrics.depth.blueSurfaceBackground.includes("radial-gradient")) failures.push(item.name + " blue areas have no layered background lighting");
+    if (pageMetrics.depth.blueSurfaceShadow && pageMetrics.depth.blueSurfaceShadow === "none") failures.push(item.name + " blue area has no surface depth");
+    if (pageMetrics.depth.decorativeMarkCount) failures.push(item.name + " still contains a decorative eyebrow dash");
+    if (pageMetrics.depth.visibleDashText) failures.push(item.name + " still contains decorative dash punctuation");
+    if (pageMetrics.depth.routeStrokeDash && pageMetrics.depth.routeStrokeDash !== "none") failures.push(item.name + " route illustration still uses a dashed stroke");
     if (pageMetrics.header.compact && pageMetrics.header.background === "rgb(255, 255, 255)") failures.push(item.name + " compact header turned white behind white navigation");
     if (item.name === "contact" && pageMetrics.contactPanel.rowBackground !== "rgba(0, 0, 0, 0)") failures.push("contact details row has a conflicting opaque tile background");
     await page.close();
