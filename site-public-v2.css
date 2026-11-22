@@ -1290,7 +1290,7 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
   .faq-premium .faq-list summary:after{right:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .home-hero.flight-hero{min-height:100svh;height:auto}
+  .home-hero.flight-hero{min-height:calc(100svh - var(--header-height));height:auto}
   .flight-stage{position:relative;top:auto;height:calc(100svh - var(--header-height));min-height:0}
   .flight-window{transform:none!important;will-change:auto}
   .flight-pause,.flight-scroll-cue{display:none}
