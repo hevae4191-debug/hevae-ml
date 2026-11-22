@@ -6,7 +6,10 @@ const dist = path.join(root, 'dist');
 
 const files = [
   'index.html',
+  'etudes-russie.html',
+  'voyage-tourisme.html',
   'a-propos.html',
+  'contact.html',
   'app.html',
   'admin.html',
   'cgu.html',
@@ -19,6 +22,10 @@ const files = [
   'public-v741.css',
   'public-v743.css',
   'public-v744.css',
+  'site-public-v2.css',
+  'site-public-v2.js',
+  'site-public-v26.css',
+  'site-public-v26.js',
   'app.css',
   'app-theme.css',
   'admin.css',
@@ -45,8 +52,8 @@ for (const rel of files) {
   await fs.copyFile(path.join(root, rel), path.join(dist, rel));
 }
 
-for (const dir of ['Image']) {
+for (const dir of ['Image', 'supabase-emails']) {
   await fs.cp(path.join(root, dir), path.join(dist, dir), { recursive: true });
 }
 
-console.log(`HEVAE build complete → ${path.relative(root, dist)}`);
+console.log('HEVAE public build complete -> ' + path.relative(root, dist));
