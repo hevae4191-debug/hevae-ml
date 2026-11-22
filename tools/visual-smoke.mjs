@@ -107,6 +107,7 @@ async function metrics(page) {
         return {
           headerActionText: action && action.innerText.trim(),
           headerActionHref: action && action.getAttribute("href"),
+          studentLinkColor: document.querySelector(".header-actions .student-link") && getComputedStyle(document.querySelector(".header-actions .student-link")).color,
           imageCard: imageCard && imageCardRect && imageHostRect ? {
             left: Math.round(imageCardRect.left),
             right: Math.round(imageCardRect.right),
@@ -169,6 +170,7 @@ try {
   if (desktopMetrics.depth.visibleDashText) failures.push("homepage still contains decorative dash punctuation");
   if (desktopMetrics.depth.routeStrokeDash && desktopMetrics.depth.routeStrokeDash !== "none") failures.push("homepage route illustration still uses a dashed stroke");
   if (desktopMetrics.conversion.headerActionHref !== "contact.html" || !desktopMetrics.conversion.headerActionText.includes("conseiller")) failures.push("homepage header primary action does not lead to a counsellor enquiry");
+  if (getComputedStyle(desktop.locator(".site-header").first) && !desktopMetrics.conversion.studentLinkColor.includes("222")) failures.push("homepage secondary student link lacks contrast on the navy header");
   if (desktopMetrics.conversion.imageCard) {
     const card = desktopMetrics.conversion.imageCard;
     if (card.left < card.hostLeft + 8 || card.right > card.hostRight - 8) failures.push("homepage image information card is clipped or outside its image");
