@@ -77,8 +77,10 @@ try {
   const faqTotal = await faqs.count();
   if (faqTotal < 4) failures.push("homepage FAQ has too few entries");
   await faqs.nth(0).locator("summary").click();
+  if (!(await faqs.nth(0).evaluate(node => node.open))) failures.push("FAQ item failed to open");
   await faqs.nth(1).locator("summary").click();
   if (await faqs.nth(0).evaluate(node => node.open)) failures.push("named FAQ did not close the previous item");
+  if (!(await faqs.nth(1).evaluate(node => node.open))) failures.push("second FAQ item failed to open");
   await desktop.screenshot({ path: out + "/home-faq-open.png", fullPage: false });
 
   // Scroll through the five-step method and ensure the camera state follows.
@@ -94,6 +96,9 @@ try {
   const studyMetrics = await metrics(study);
   results.study = studyMetrics;
   await study.screenshot({ path: out + "/studies-desktop.png", fullPage: false });
+  await study.locator(".criteria-steps").scrollIntoViewIfNeeded();
+  await study.waitForTimeout(250);
+  await study.screenshot({ path: out + "/studies-criteria.png", fullPage: false });
   if (studyMetrics.overflowX) failures.push("study desktop horizontal overflow");
   if (studyMetrics.arcPath === null || !studyMetrics.arcPath.includes("Q")) failures.push("study SVG path is empty");
   if (studyMetrics.faqCount < 4) failures.push("study FAQ missing native named details");
