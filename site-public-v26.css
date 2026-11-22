@@ -690,7 +690,7 @@ main .flight-copy h1[data-title-reveal] em{
 
 /* SplitText must own the line breaks; text-wrap:balance would reflow its measured lines. */
 [data-title-reveal]{
-  text-wrap:normal!important;
+  text-wrap:wrap!important;
   white-space:normal;
 }
 .home-hero h1[data-title-reveal] em{
