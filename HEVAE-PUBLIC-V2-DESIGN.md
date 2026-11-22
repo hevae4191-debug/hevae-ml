@@ -76,3 +76,5 @@ Les fichiers de police ne sont pas stockés dans le dépôt. La feuille de style
 - FAQ : accordéon natif details/summary nommé, verre dépoli liquide, focus intérieur, liens directs e-mail et téléphone, repli opaque.
 - Boutons pilules : flèche circulaire qui traverse le libellé sans changer la largeur du bouton.
 - Les photos de la méthode proviennent de Wikimedia Commons ; licences et crédits sont indiqués sous la section. Vérifier les URL de média au contrôle visuel du Deploy Preview.
+
+- Médias confirmés : Student on the desk (Hajjare, CC BY-SA 4.0), Classmate Taking Notes While Instructor Explains Concept (Heidy Garcia, CC BY 4.0), Passport documents desk (Alex Robert, CC0), Student Listening During Study Session (Heidy Garcia, CC BY 4.0), Luggage awaiting loading at airport (Billy Hathorn, CC BY 3.0). Dimensions originales confirmées sur Wikimedia Commons, largeur supérieure à 1 800 px.
