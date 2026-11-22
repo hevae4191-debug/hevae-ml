@@ -2014,3 +2014,11 @@ body{
 .home-hero.flight-hero{
   overflow:clip;
 }
+
+
+/* Paint containment is the final guard for the transformed hero artwork. */
+.page-hero,
+.page-hero-travel,
+.home-hero.flight-hero{
+  contain:paint;
+}
