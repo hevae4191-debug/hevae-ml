@@ -27,6 +27,32 @@ async function metrics(page) {
       title: document.title,
       viewport: { width: innerWidth, height: innerHeight },
       overflowX: document.documentElement.scrollWidth > innerWidth + 1,
+      typography: (() => {
+        const heading = document.querySelector("h1");
+        const paragraph = document.querySelector(".page-lead,.hero-lead,main p:not(.eyebrow)");
+        const h = heading ? getComputedStyle(heading) : null;
+        const p = paragraph ? getComputedStyle(paragraph) : null;
+        const loaded = [...document.fonts].filter(face => face.family.toLowerCase().includes("satoshi") && face.status === "loaded");
+        return {
+          headingFamily: h && h.fontFamily,
+          headingWeight: h && h.fontWeight,
+          headingStyle: h && h.fontStyle,
+          headingShadow: h && h.textShadow,
+          paragraphFamily: p && p.fontFamily,
+          loadedSatoshiFaces: loaded.length,
+          fontReady: document.fonts.status
+        };
+      })(),
+      depth: (() => {
+        const heading = document.querySelector("h1");
+        const section = document.querySelector("main section");
+        const image = document.querySelector(".page-hero-visual img,.method-photo,.flight-canvas");
+        return {
+          sectionBackground: section && getComputedStyle(section).backgroundImage,
+          headingShadow: heading && getComputedStyle(heading).textShadow,
+          imageShadow: image && getComputedStyle(image).boxShadow
+        };
+      })(),
       flight: flight ? {
         width: Math.round(flight.getBoundingClientRect().width),
         height: Math.round(flight.getBoundingClientRect().height),
@@ -57,6 +83,11 @@ try {
   const desktopMetrics = await metrics(desktop);
   desktopMetrics.methodImages = mediaStatus;
   results.desktop = desktopMetrics;
+  if (!desktopMetrics.typography.headingFamily.toLowerCase().includes("satoshi")) failures.push("homepage heading is not using Satoshi");
+  if (desktopMetrics.typography.headingStyle !== "normal") failures.push("homepage heading accent remains italic");
+  if (Number(desktopMetrics.typography.headingWeight) < 700) failures.push("homepage heading is not using a professional display weight");
+  if (!desktopMetrics.typography.headingShadow || desktopMetrics.typography.headingShadow === "none") failures.push("homepage heading has no dimensional depth");
+  if (desktopMetrics.typography.loadedSatoshiFaces < 1) failures.push("Satoshi font files did not load");
   await desktop.screenshot({ path: out + "/home-desktop.png", fullPage: false });
 
   if (!desktopMetrics.flight || desktopMetrics.flight.canvas.width < 1 || desktopMetrics.flight.canvas.height < 1) failures.push("desktop canvas missing or zero-sized");
@@ -136,6 +167,27 @@ try {
   if (studyMetrics.faqCount < 4) failures.push("study FAQ missing native named details");
 
   // Mobile view checks layout, no overflow and the pinned photo strip.
+  const secondaryPages = [
+    { path: "/voyage-tourisme.html", name: "travel" },
+    { path: "/a-propos.html", name: "about" },
+    { path: "/contact.html", name: "contact" }
+  ];
+  for (const item of secondaryPages) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+    await collectPageErrors(page, item.name);
+    await gotoPage(page, base + item.path);
+    const pageMetrics = await metrics(page);
+    results[item.name] = pageMetrics;
+    await page.screenshot({ path: out + "/" + item.name + "-desktop.png", fullPage: false });
+    if (pageMetrics.overflowX) failures.push(item.name + " page horizontal overflow");
+    if (!pageMetrics.typography.headingFamily.toLowerCase().includes("satoshi")) failures.push(item.name + " heading is not using Satoshi");
+    if (pageMetrics.typography.headingStyle !== "normal") failures.push(item.name + " heading accent remains italic");
+    if (Number(pageMetrics.typography.headingWeight) < 700) failures.push(item.name + " heading weight below 700");
+    if (!pageMetrics.typography.headingShadow || pageMetrics.typography.headingShadow === "none") failures.push(item.name + " heading has no text depth");
+    if (pageMetrics.typography.loadedSatoshiFaces < 1) failures.push(item.name + " Satoshi font files did not load");
+    await page.close();
+  }
+
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await collectPageErrors(mobile, "mobile");
   await gotoPage(mobile, base + "/");
