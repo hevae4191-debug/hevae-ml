@@ -96,6 +96,38 @@ async function metrics(page) {
           rowShadow: row && getComputedStyle(row).boxShadow
         };
       })(),
+      conversion: (() => {
+        const action = document.querySelector(".header-actions .portal-link");
+        const imageCard = document.querySelector(".image-caption-panel");
+        const imageHost = imageCard && imageCard.closest(".home-feature-image");
+        const imageCardRect = imageCard && imageCard.getBoundingClientRect();
+        const imageHostRect = imageHost && imageHost.getBoundingClientRect();
+        const offer = document.querySelector(".offer-panel");
+        const offerStyle = offer && getComputedStyle(offer);
+        return {
+          headerActionText: action && action.innerText.trim(),
+          headerActionHref: action && action.getAttribute("href"),
+          imageCard: imageCard && imageCardRect && imageHostRect ? {
+            left: Math.round(imageCardRect.left),
+            right: Math.round(imageCardRect.right),
+            hostLeft: Math.round(imageHostRect.left),
+            hostRight: Math.round(imageHostRect.right),
+            scrollWidth: imageCard.scrollWidth,
+            clientWidth: imageCard.clientWidth,
+            backdropFilter: getComputedStyle(imageCard).backdropFilter
+          } : null,
+          offerPanel: offerStyle ? {
+            backdropFilter: offerStyle.backdropFilter,
+            backgroundImage: offerStyle.backgroundImage,
+            borderColor: offerStyle.borderTopColor,
+            radius: offerStyle.borderTopLeftRadius
+          } : null,
+          studyYearField: !!document.querySelector("#studyYear"),
+          tourismDateField: !!document.querySelector("#tourismDates"),
+          tourismTravelerField: !!document.querySelector("#tourismTravelers"),
+          tourismBudgetField: !!document.querySelector("#tourismBudget")
+        };
+      })(),
       flight: flight ? {
         width: Math.round(flight.getBoundingClientRect().width),
         height: Math.round(flight.getBoundingClientRect().height),
@@ -136,6 +168,13 @@ try {
   if (desktopMetrics.depth.decorativeMarkCount) failures.push("homepage still contains a decorative eyebrow dash");
   if (desktopMetrics.depth.visibleDashText) failures.push("homepage still contains decorative dash punctuation");
   if (desktopMetrics.depth.routeStrokeDash && desktopMetrics.depth.routeStrokeDash !== "none") failures.push("homepage route illustration still uses a dashed stroke");
+  if (desktopMetrics.conversion.headerActionHref !== "contact.html" || !desktopMetrics.conversion.headerActionText.includes("conseiller")) failures.push("homepage header primary action does not lead to a counsellor enquiry");
+  if (desktopMetrics.conversion.imageCard) {
+    const card = desktopMetrics.conversion.imageCard;
+    if (card.left < card.hostLeft + 8 || card.right > card.hostRight - 8) failures.push("homepage image information card is clipped or outside its image");
+    if (card.scrollWidth > card.clientWidth + 1) failures.push("homepage image information card text is clipped");
+    if (!card.backdropFilter.includes("blur")) failures.push("homepage image information card is not using a frosted-glass surface");
+  }
   await desktop.screenshot({ path: out + "/home-desktop.png", fullPage: false });
 
   if (!desktopMetrics.flight || desktopMetrics.flight.canvas.width < 1 || desktopMetrics.flight.canvas.height < 1) failures.push("desktop canvas missing or zero-sized");
@@ -213,6 +252,8 @@ try {
   if (studyMetrics.overflowX) failures.push("study desktop horizontal overflow");
   if (studyMetrics.arcPath === null || !studyMetrics.arcPath.includes("Q")) failures.push("study SVG path is empty");
   if (studyMetrics.faqCount < 4) failures.push("study FAQ missing native named details");
+  if (!studyMetrics.conversion.offerPanel || !studyMetrics.conversion.offerPanel.backdropFilter.includes("blur")) failures.push("study offer panel is not a frosted-glass surface");
+  if (!studyMetrics.conversion.offerPanel || !studyMetrics.conversion.offerPanel.backgroundImage.includes("radial-gradient")) failures.push("study offer panel has no translucent layered lighting");
 
   // Mobile view checks layout, no overflow and the pinned photo strip.
   const secondaryPages = [
@@ -242,6 +283,19 @@ try {
     if (pageMetrics.depth.routeStrokeDash && pageMetrics.depth.routeStrokeDash !== "none") failures.push(item.name + " route illustration still uses a dashed stroke");
     if (pageMetrics.header.compact && pageMetrics.header.background === "rgb(255, 255, 255)") failures.push(item.name + " compact header turned white behind white navigation");
     if (item.name === "contact" && pageMetrics.contactPanel.rowBackground !== "rgba(0, 0, 0, 0)") failures.push("contact details row has a conflicting opaque tile background");
+    if (pageMetrics.conversion.headerActionHref !== "contact.html" || !pageMetrics.conversion.headerActionText.includes("conseiller")) failures.push(item.name + " header primary action does not lead to an enquiry");
+    if (item.name === "contact") {
+      for (const field of ["studyYearField", "tourismDateField", "tourismTravelerField", "tourismBudgetField"]) {
+        if (!pageMetrics.conversion[field]) failures.push("contact form is missing " + field);
+      }
+      await page.locator("#requestType").selectOption("tourism");
+      if (!(await page.locator("#tourismDates").isVisible())) failures.push("travel dates field is not shown for tourism enquiries");
+      if (!(await page.locator("#tourismTravelers").isVisible())) failures.push("traveller count field is not shown for tourism enquiries");
+      if (!(await page.locator("#tourismBudget").isVisible())) failures.push("travel budget field is not shown for tourism enquiries");
+      if (!(await page.locator("#studyYear").isHidden())) failures.push("study year field is not hidden for tourism enquiries");
+      await page.locator("#requestType").selectOption("study");
+      if (!(await page.locator("#studyYear").isVisible())) failures.push("study year field is not shown for study enquiries");
+    }
     await page.close();
   }
 
