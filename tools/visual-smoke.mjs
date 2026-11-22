@@ -139,7 +139,32 @@ async function metrics(page) {
       methodCurrent: methodSteps.findIndex(step => step.getAttribute("aria-current") === "step"),
       methodImages: methodPhotos.map(image => ({ src: image.currentSrc, loaded: image.complete && image.naturalWidth > 0, width: image.naturalWidth })),
       arcPath: arcs ? arcs.getAttribute("d") : null,
-      faqCount: document.querySelectorAll(".faq-premium details[name='faq']").length
+      faqCount: document.querySelectorAll(".faq-premium details[name='faq']").length,
+      textLayout: (() => {
+        const panels = [...document.querySelectorAll("main .offer-panel, main .destination-row, main .travel-services article, main .catalogue-card, main .check-list li, main .steps-list li")];
+        const clipped = panels.filter(el => {
+          const style = getComputedStyle(el);
+          return (style.overflowY === "hidden" || style.overflowY === "clip") && el.scrollHeight > el.clientHeight + 2;
+        }).map(el => ({ selector: el.className || el.tagName, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+        const copy = [...document.querySelectorAll("main .page-lead, main .hero-lead, main .home-feature-copy p:not(.eyebrow), main .body-copy p, main .destination-row p, main .offer-panel li, main .offer-clarity, main .offer-exclusion, main .faq-list details p, main .catalogue-card-description, main .travel-services p")].filter(el => getComputedStyle(el).display !== "none");
+        const sizes = copy.map(el => parseFloat(getComputedStyle(el).fontSize)).filter(Number.isFinite);
+        return { clipped, minimumKeyTextPx: sizes.length ? Math.min(...sizes) : null, checkedCopyBlocks: copy.length };
+      })(),
+      catalogue: (() => {
+        const catalogue = document.querySelector("[data-hevae-catalogue]");
+        const cards = catalogue ? [...catalogue.querySelectorAll("[data-catalogue-card]")] : [];
+        return {
+          totalCards: cards.length,
+          visibleCards: cards.filter(card => !card.hidden).length,
+          filtersVisible: !!(catalogue && [...catalogue.querySelectorAll("[data-catalogue-filter]")].every(button => !button.hidden)),
+          viewControlsVisible: !!(catalogue && [...catalogue.querySelectorAll("[data-catalogue-view]")].every(button => !button.hidden)),
+          status: catalogue && catalogue.querySelector("[data-catalogue-status]") ? catalogue.querySelector("[data-catalogue-status]").textContent : null,
+          gsapVersion: window.gsap && window.gsap.version,
+          flipLoaded: !!window.Flip,
+          splitTextLoaded: !!window.SplitText,
+          revealTitles: document.querySelectorAll("[data-title-reveal]").length
+        };
+      })()
     };
   });
 }
@@ -182,6 +207,44 @@ try {
   if (!desktopMetrics.flight || desktopMetrics.flight.canvas.width < 1 || desktopMetrics.flight.canvas.height < 1) failures.push("desktop canvas missing or zero-sized");
   if (desktopMetrics.methodSteps !== 5) failures.push("method must contain five steps");
   if (desktopMetrics.overflowX) failures.push("desktop horizontal overflow");
+
+  if (desktopMetrics.catalogue.totalCards !== 9) failures.push("homepage catalogue must contain exactly nine cards");
+  if (!desktopMetrics.catalogue.filtersVisible || !desktopMetrics.catalogue.viewControlsVisible) failures.push("catalogue controls did not become visible after JavaScript started");
+  if (desktopMetrics.catalogue.gsapVersion !== "3.15.0") failures.push("GSAP version is not pinned to 3.15.0");
+  if (!desktopMetrics.catalogue.flipLoaded || !desktopMetrics.catalogue.splitTextLoaded) failures.push("Flip or SplitText did not load");
+  if (desktopMetrics.catalogue.revealTitles < 2) failures.push("title reveal hooks are missing");
+  if (desktopMetrics.textLayout.clipped.length) failures.push("one or more content panels clip text: " + JSON.stringify(desktopMetrics.textLayout.clipped));
+  if (desktopMetrics.textLayout.minimumKeyTextPx !== null && desktopMetrics.textLayout.minimumKeyTextPx < 13) failures.push("homepage key descriptive text is smaller than 13px");
+
+  const catalogueRoot = desktop.locator("[data-hevae-catalogue]");
+  if (await catalogueRoot.count()) {
+    await catalogueRoot.scrollIntoViewIfNeeded();
+    await desktop.locator('[data-catalogue-filter="voyages"]').click();
+    await desktop.waitForTimeout(850);
+    const visibleTravelCards = await desktop.locator("[data-catalogue-card]:visible").count();
+    const travelStatus = await desktop.locator("[data-catalogue-status]").innerText();
+    results.catalogueFilter = { visibleTravelCards, status: travelStatus };
+    if (visibleTravelCards !== 3) failures.push("catalogue family filter did not show exactly three travel cards");
+    if (!travelStatus.includes("3 parcours") || !travelStatus.includes("voyages et séjours")) failures.push("catalogue status did not announce active family and count");
+
+    await desktop.locator('[data-catalogue-view="list"]').click();
+    await desktop.waitForTimeout(750);
+    const listClass = await desktop.locator("[data-catalogue-grid]").evaluate(el => el.classList.contains("en-liste"));
+    const priceAlign = await desktop.locator("[data-catalogue-card]:visible .catalogue-card-price").first().evaluate(el => getComputedStyle(el).textAlign);
+    results.catalogueList = { listClass, priceAlign };
+    if (!listClass) failures.push("catalogue list view did not activate");
+    if (priceAlign !== "right") failures.push("wide catalogue list price is not aligned to the right");
+    await desktop.screenshot({ path: out + "/catalogue-list-desktop.png", fullPage: false });
+
+    await desktop.locator('[data-catalogue-filter="all"]').click();
+    await desktop.locator('[data-catalogue-view="grid"]').click();
+    await desktop.waitForTimeout(700);
+    if (await desktop.locator("[data-catalogue-card]:visible").count() !== 9) failures.push("catalogue all filter did not restore nine cards");
+    if (await desktop.locator("[data-catalogue-grid]").evaluate(el => el.classList.contains("en-liste"))) failures.push("catalogue grid view did not restore");
+    await desktop.screenshot({ path: out + "/catalogue-grid-desktop.png", fullPage: false });
+  } else {
+    failures.push("homepage service catalogue is missing");
+  }
 
   // The animated arrow must not change the pill footprint.
   const pill = desktop.locator(".flight-copy .button-pill").first();
@@ -283,6 +346,8 @@ try {
     results[item.name] = pageMetrics;
     await page.screenshot({ path: out + "/" + item.name + "-desktop.png", fullPage: false });
     if (pageMetrics.overflowX) failures.push(item.name + " page horizontal overflow");
+    if (pageMetrics.textLayout.clipped.length) failures.push(item.name + " text panels clip content: " + JSON.stringify(pageMetrics.textLayout.clipped));
+    if (pageMetrics.textLayout.minimumKeyTextPx !== null && pageMetrics.textLayout.minimumKeyTextPx < 13) failures.push(item.name + " key descriptive text is smaller than 13px");
     if (!pageMetrics.typography.headingFamily.toLowerCase().includes("satoshi")) failures.push(item.name + " heading is not using Satoshi");
     if (pageMetrics.typography.headingStyle !== "normal") failures.push(item.name + " heading accent remains italic");
     if (Number(pageMetrics.typography.headingWeight) < 700) failures.push(item.name + " heading weight below 700");
@@ -320,6 +385,15 @@ try {
   results.mobile = mobileMetrics;
   await mobile.screenshot({ path: out + "/home-mobile.png", fullPage: false });
   if (mobileMetrics.overflowX) failures.push("mobile horizontal overflow");
+
+  if (mobileMetrics.catalogue.totalCards !== 9) failures.push("mobile catalogue must contain nine cards");
+  if (mobileMetrics.textLayout.clipped.length) failures.push("mobile page clips content: " + JSON.stringify(mobileMetrics.textLayout.clipped));
+  if (mobileMetrics.textLayout.minimumKeyTextPx !== null && mobileMetrics.textLayout.minimumKeyTextPx < 13) failures.push("mobile key descriptive text is smaller than 13px");
+  await mobile.locator("[data-hevae-catalogue]").scrollIntoViewIfNeeded();
+  await mobile.locator('[data-catalogue-view="list"]').click();
+  await mobile.waitForTimeout(150);
+  if (!(await mobile.locator("[data-catalogue-grid]").evaluate(el => el.classList.contains("en-liste")))) failures.push("mobile catalogue list mode failed");
+  if (await mobile.locator("[data-catalogue-card]:visible").count() !== 9) failures.push("mobile catalogue view hid cards unexpectedly");
   if (!mobileMetrics.flight || Math.abs(mobileMetrics.flight.aspect - (3 / 4.3)) > 0.04) failures.push("mobile porthole aspect ratio mismatch");
   if (mobileMetrics.methodSteps !== 5) failures.push("mobile method steps missing");
 
@@ -344,6 +418,11 @@ try {
   await reduced.screenshot({ path: out + "/home-reduced-motion.png", fullPage: false });
   if (results.reducedMotion.windowTransform !== "none") failures.push("reduced motion still transforms porthole");
   if (results.reducedMotion.stagePosition === "sticky") failures.push("reduced motion still pins flight stage");
+
+  const reducedCatalogueStatus = await reduced.locator("[data-catalogue-status]").innerText();
+  await reduced.locator('[data-catalogue-filter="etudes"]').click();
+  if (await reduced.locator("[data-catalogue-card]:visible").count() !== 3) failures.push("reduced-motion catalogue filter does not work without animation");
+  if (!(await reduced.locator("[data-catalogue-status]").innerText()).includes("études en Russie")) failures.push("reduced-motion catalogue status is not updated");
 
   // Detect broken method photography on the public home page.
   const brokenImages = desktopMetrics.methodImages.filter(image => !image.loaded || image.width < 800);
