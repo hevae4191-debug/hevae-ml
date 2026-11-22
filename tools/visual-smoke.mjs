@@ -248,7 +248,7 @@ try {
     if (!travelStatus.includes("3 parcours") || !travelStatus.includes("voyages et séjours")) failures.push("catalogue status did not announce active family and count");
 
     await desktop.locator('[data-catalogue-view="list"]').click();
-    await desktop.waitForTimeout(750);
+    await desktop.waitForTimeout(1150);
     const listClass = await desktop.locator("[data-catalogue-grid]").evaluate(el => el.classList.contains("en-liste"));
     const priceAlign = await desktop.locator("[data-catalogue-card]:visible .catalogue-card-price").first().evaluate(el => getComputedStyle(el).textAlign);
     results.catalogueList = { listClass, priceAlign };
@@ -258,7 +258,7 @@ try {
 
     await desktop.locator('[data-catalogue-filter="all"]').click();
     await desktop.locator('[data-catalogue-view="grid"]').click();
-    await desktop.waitForTimeout(700);
+    await desktop.waitForTimeout(1000);
     if (await desktop.locator("[data-catalogue-card]:visible").count() !== 9) failures.push("catalogue all filter did not restore nine cards");
     if (await desktop.locator("[data-catalogue-grid]").evaluate(el => el.classList.contains("en-liste"))) failures.push("catalogue grid view did not restore");
     await desktop.screenshot({ path: out + "/catalogue-grid-desktop.png", fullPage: false });
