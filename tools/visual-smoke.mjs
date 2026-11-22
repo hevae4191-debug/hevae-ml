@@ -91,18 +91,33 @@ try {
   await desktop.screenshot({ path: out + "/home-method-desktop.png", fullPage: false });
 
   // At the end of the 220svh scene the porthole returns to 1:1 scale.
-  const flightEnd = await desktop.evaluate(() => {
+  const flightEndTarget = await desktop.evaluate(() => {
     const section = document.querySelector(".flight-hero");
-    window.scrollTo(0, section.offsetTop + section.offsetHeight - innerHeight);
-    return section;
+    const rect = section.getBoundingClientRect();
+    const documentTop = window.scrollY + rect.top;
+    const target = documentTop + section.offsetHeight - innerHeight;
+    window.scrollTo(0, target);
+    return { documentTop, height: section.offsetHeight, target };
   });
   await desktop.waitForTimeout(350);
-  const finalProgress = await desktop.locator(".flight-hero").evaluate(element => Number(getComputedStyle(element).getPropertyValue("--p")));
-  const finalWindow = await desktop.locator(".flight-window").evaluate(element => {
-    const rect = element.getBoundingClientRect();
-    return { width: Math.round(rect.width), height: Math.round(rect.height), aspect: rect.width / rect.height };
+  const finalInfo = await desktop.evaluate(() => {
+    const section = document.querySelector(".flight-hero");
+    const stage = document.querySelector(".flight-stage");
+    const windowFrame = document.querySelector(".flight-window");
+    const sectionRect = section.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const frameRect = windowFrame.getBoundingClientRect();
+    return {
+      scrollY: window.scrollY,
+      section: { top: Math.round(sectionRect.top), bottom: Math.round(sectionRect.bottom), height: Math.round(sectionRect.height) },
+      stage: { top: Math.round(stageRect.top), bottom: Math.round(stageRect.bottom), position: getComputedStyle(stage).position },
+      window: { top: Math.round(frameRect.top), bottom: Math.round(frameRect.bottom), width: Math.round(frameRect.width), height: Math.round(frameRect.height), aspect: frameRect.width / frameRect.height },
+      progress: Number(getComputedStyle(section).getPropertyValue("--p"))
+    };
   });
-  results.flightEnd = { progress: finalProgress, window: finalWindow };
+  const finalProgress = finalInfo.progress;
+  const finalWindow = finalInfo.window;
+  results.flightEnd = { target: flightEndTarget, ...finalInfo };
   await desktop.screenshot({ path: out + "/home-hublot-final.png", fullPage: false });
   if (finalProgress < .95) failures.push("flight window did not complete its scroll transition");
   if (Math.abs(finalWindow.aspect - (3 / 4.3)) > .04) failures.push("final porthole aspect ratio mismatch");
