@@ -150,6 +150,22 @@ async function metrics(page) {
         const sizes = copy.map(el => parseFloat(getComputedStyle(el).fontSize)).filter(Number.isFinite);
         return { clipped, minimumKeyTextPx: sizes.length ? Math.min(...sizes) : null, checkedCopyBlocks: copy.length };
       })(),
+      titleReveal: (() => {
+        const title = document.querySelector("[data-title-reveal]");
+        if (!title) return null;
+        const rects = [...title.querySelectorAll(".hevae-title-line")].map(line => {
+          const rect = line.getBoundingClientRect();
+          return { top: Math.round(rect.top), bottom: Math.round(rect.bottom), text: line.innerText.trim() };
+        });
+        return {
+          text: title.innerText.trim(),
+          visible: getComputedStyle(title).visibility !== "hidden",
+          masks: title.querySelectorAll(".hevae-title-line-mask").length,
+          lines: rects.length,
+          rects,
+          ariaLabel: title.getAttribute("aria-label")
+        };
+      })(),
       catalogue: (() => {
         const catalogue = document.querySelector("[data-hevae-catalogue]");
         const cards = catalogue ? [...catalogue.querySelectorAll("[data-catalogue-card]")] : [];
@@ -173,6 +189,7 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await collectPageErrors(desktop, "desktop");
   await gotoPage(desktop, base + "/");
+  await desktop.waitForTimeout(1100); // Let the initial title reveal finish before taking evidence.
   const mediaStatus = await desktop.evaluate(async () => {
     const images = [...document.querySelectorAll(".method-photo")];
     return Promise.all(images.map(async image => {
@@ -213,6 +230,9 @@ try {
   if (desktopMetrics.catalogue.gsapVersion !== "3.15.0") failures.push("GSAP version is not pinned to 3.15.0");
   if (!desktopMetrics.catalogue.flipLoaded || !desktopMetrics.catalogue.splitTextLoaded) failures.push("Flip or SplitText did not load");
   if (desktopMetrics.catalogue.revealTitles < 2) failures.push("title reveal hooks are missing");
+  if (!desktopMetrics.titleReveal || !desktopMetrics.titleReveal.visible) failures.push("initial SplitText title is not visible after reveal");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.masks !== desktopMetrics.titleReveal.lines) failures.push("SplitText lines do not each have a clipping mask");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.rects.some((rect, i, all) => i > 0 && rect.top < all[i - 1].bottom - 2)) failures.push("SplitText title lines overlap vertically after the reveal");
   if (desktopMetrics.textLayout.clipped.length) failures.push("one or more content panels clip text: " + JSON.stringify(desktopMetrics.textLayout.clipped));
   if (desktopMetrics.textLayout.minimumKeyTextPx !== null && desktopMetrics.textLayout.minimumKeyTextPx < 13) failures.push("homepage key descriptive text is smaller than 13px");
 
