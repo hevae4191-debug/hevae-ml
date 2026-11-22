@@ -1309,3 +1309,21 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
 @media(max-width:620px){
   .flight-window{width:min(54.4svh,calc(100vw - 38px));height:auto}
 }
+
+/* The portal itself zooms; editorial copy stays at reading size. */
+.flight-stage{--flight-window-height:min(87.99svh,calc((100vw - 44px)*1.433333))}
+.flight-copy{
+  top:calc(50% - var(--flight-window-height)*.39);
+  left:50%;
+  right:auto;
+  width:min(78%,calc(var(--flight-window-height)*.57));
+  transform:translateX(-50%);
+}
+@media(max-width:860px){
+  .flight-stage{--flight-window-height:min(82.85svh,calc((100vw - 42px)*1.433333))}
+  .flight-copy{top:calc(50% - var(--flight-window-height)*.39);width:min(79%,calc(var(--flight-window-height)*.57))}
+}
+@media(max-width:620px){
+  .flight-stage{--flight-window-height:min(77.99svh,calc((100vw - 38px)*1.433333))}
+  .flight-copy{top:calc(50% - var(--flight-window-height)*.39);width:min(82%,calc(var(--flight-window-height)*.57))}
+}
