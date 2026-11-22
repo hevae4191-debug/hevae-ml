@@ -700,3 +700,26 @@ main .flight-copy h1[data-title-reveal] em{
 [data-title-reveal] .hevae-title-line-mask{
   width:100%;
 }
+
+
+/* SplitText wraps every word; solid fills avoid gradient text being re-painted per fragment. */
+main [data-title-reveal] em{
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:#075ee8!important;
+  -webkit-text-fill-color:#075ee8!important;
+  text-shadow:0 2px 8px rgba(7,94,232,.14);
+}
+main .home-hero [data-title-reveal] em,
+main .flight-copy [data-title-reveal] em,
+main .about-hero [data-title-reveal] em,
+main .contact-hero [data-title-reveal] em,
+main .section-deep [data-title-reveal] em,
+main .method-section [data-title-reveal] em,
+main .faq-premium [data-title-reveal] em{
+  color:#cbe0ff!important;
+  -webkit-text-fill-color:#cbe0ff!important;
+  text-shadow:0 2px 8px rgba(39,123,255,.18);
+}
