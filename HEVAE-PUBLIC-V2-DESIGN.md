@@ -87,3 +87,15 @@ Les fichiers de police ne sont pas stockés dans le dépôt. La feuille de style
 - Les zones claires utilisent des gradients froids, des reliefs, des ombres portées et des reflets internes ; les zones sombres reçoivent plusieurs couches lumineuses bleues.
 - Le contenu des pages Accueil, Études, Voyage, À propos et Contact a été développé pour expliciter le rôle, les étapes, les informations à préparer et les limites de l’accompagnement.
 - Le contrôle Chromium vérifie désormais le chargement des fichiers Satoshi, la graisse et le style des titres, les ombres, l’absence de débordement et les captures des cinq pages publiques.
+
+
+## V2.5 — conversion, visual integrity and enquiry qualification
+
+- The desktop header now prioritizes direct contact with a HEVAE adviser; the student portal remains available as a secondary destination.
+- The homepage clearly separates the three visitor paths: adviser contact, studies in Russia, and travel/tourism.
+- The image information card is positioned fully inside its image container at desktop and mobile widths.
+- The study accompaniment price panel uses a translucent frosted-glass treatment, with readable scope, exclusions and a request for detailed terms before commitment.
+- The enquiry form captures the intended study intake year, or travel period, traveller count and optional budget, then passes those fields into the WhatsApp message. Sending remains under the visitor's control; no lead is stored by the site.
+- The study page links to the official Study in Russia portal so applicants can cross-check university and admissions guidance.
+- Public CSS and JS asset query versions are advanced to 2.5.0.
+- Do not add unverified awards, accreditation claims, customer testimonials, response-time promises or live inventory claims.
