@@ -164,7 +164,12 @@ async function metrics(page) {
           textWrap: getComputedStyle(title).textWrap,
           lines: rects.length,
           rects,
-          ariaLabel: title.getAttribute("aria-label")
+          ariaLabel: title.getAttribute("aria-label"),
+          minimumWordOpacity: (() => {
+            const values = [...title.querySelectorAll(".hevae-title-word")].map(word => parseFloat(getComputedStyle(word).opacity));
+            return values.length ? Math.min(...values) : 1;
+          })(),
+          activeLineTweens: window.gsap ? [...title.querySelectorAll(".hevae-title-line")].filter(line => gsap.isTweening(line)).length : 0
         };
       })(),
       catalogue: (() => {
@@ -190,7 +195,7 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await collectPageErrors(desktop, "desktop");
   await gotoPage(desktop, base + "/");
-  await desktop.waitForTimeout(1100); // Let the initial title reveal finish before taking evidence.
+  await desktop.waitForTimeout(2600); // Allow font readiness and the complete initial title reveal before evidence.
   const mediaStatus = await desktop.evaluate(async () => {
     const images = [...document.querySelectorAll(".method-photo")];
     return Promise.all(images.map(async image => {
@@ -235,6 +240,8 @@ try {
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.textWrap !== "wrap") failures.push("SplitText title still uses an unsupported balanced text-wrap mode");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.masks !== desktopMetrics.titleReveal.lines) failures.push("SplitText lines do not each have a clipping mask");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.rects.some((rect, i, all) => i > 0 && rect.top < all[i - 1].bottom - 2)) failures.push("SplitText title lines overlap vertically after the reveal");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.minimumWordOpacity < 0.98) failures.push("SplitText word fade did not reach its final opacity before evidence");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.activeLineTweens > 0) failures.push("SplitText line reveal is still animating at evidence time");
   if (desktopMetrics.textLayout.clipped.length) failures.push("one or more content panels clip text: " + JSON.stringify(desktopMetrics.textLayout.clipped));
   if (desktopMetrics.textLayout.minimumKeyTextPx !== null && desktopMetrics.textLayout.minimumKeyTextPx < 13) failures.push("homepage key descriptive text is smaller than 13px");
 
