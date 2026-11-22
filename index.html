@@ -16,8 +16,10 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap">
-<link rel="stylesheet" href="site-public-v2.css?v=2.5.0">
+<link rel="stylesheet" href="site-public-v2.css?v=2.6.0">
 <title>HEVAE ML | Études en Russie, voyage et mobilité depuis Bamako</title>
+<link rel="stylesheet" href="site-public-v26.css?v=2.6.0">
+<script>(function(){try{if(window.matchMedia("(prefers-reduced-motion: no-preference)").matches){var r=document.documentElement;r.classList.add("hevae-title-pending");window.setTimeout(function(){r.classList.remove("hevae-title-pending");},2500);}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -61,7 +63,7 @@
     </div>
     <div class="flight-copy">
       <p class="eyebrow eyebrow-light">HEVAE · BAMAKO, MALI</p>
-      <h1 id="flight-title">Études, voyages et mobilité. <em>Préparons votre projet.</em></h1>
+      <h1 id="flight-title" data-title-reveal="load">Études, voyages et mobilité. <em>Préparons votre projet.</em></h1>
       <p class="hero-lead">Depuis Bamako, HEVAE accompagne les projets d’études en Russie et les demandes de voyage ou de tourisme. Nous vous aidons à clarifier votre besoin, à organiser les démarches et à identifier les points qui doivent être confirmés avant tout engagement. Pour la billetterie, Heva Billets prend le relais.</p>
       <div class="hero-actions">
         <a class="button button-accent button-pill" href="contact.html"><span class="pill-icon pill-icon-start" aria-hidden="true">↗</span><span class="pill-label">Parler à un conseiller</span><span class="pill-icon pill-icon-end" aria-hidden="true">↗</span></a>
@@ -101,13 +103,160 @@
         <div class="image-caption-panel"><small>À ÉTUDIER AVEC VOTRE CONSEILLER</small><strong>Filière · Ville · Établissement · Budget</strong></div>
       </figure>
     </div>
+
+  </section>
+
+  <section class="section catalogue-section" id="catalogue-hevae" aria-labelledby="catalogue-title">
+    <div class="container" data-hevae-catalogue>
+      <div class="catalogue-heading">
+        <div>
+          <p class="eyebrow">Services HEVAE · études, voyage et mobilité</p>
+          <h2 id="catalogue-title" data-title-reveal="scroll">Le bon accompagnement commence <em>par le bon parcours.</em></h2>
+        </div>
+        <p class="catalogue-intro">Chaque projet est différent. Parcourez nos domaines d’intervention, choisissez la famille qui vous concerne et découvrez les premières étapes à préparer. Après votre demande, un conseiller pourra préciser le périmètre, les pièces utiles, le calendrier et le devis applicable.</p>
+      </div>
+
+      <div class="catalogue-toolbar">
+        <div class="catalogue-control-group" role="group" aria-label="Filtrer les parcours HEVAE" data-catalogue-controls>
+          <button type="button" data-catalogue-filter="all" aria-pressed="true" hidden>Tous les parcours</button>
+          <button type="button" data-catalogue-filter="etudes" aria-pressed="false" hidden>Études en Russie</button>
+          <button type="button" data-catalogue-filter="voyages" aria-pressed="false" hidden>Voyages et séjours</button>
+          <button type="button" data-catalogue-filter="mobilite" aria-pressed="false" hidden>Mobilité et formalités</button>
+        </div>
+        <div class="catalogue-control-group" role="group" aria-label="Modifier l’affichage des parcours" data-catalogue-controls>
+          <button type="button" data-catalogue-view="grid" aria-pressed="true" hidden>Grille</button>
+          <button type="button" data-catalogue-view="list" aria-pressed="false" hidden>Liste</button>
+        </div>
+        <p class="catalogue-status" data-catalogue-status role="status" aria-live="polite" aria-atomic="true">9 parcours · toutes les familles</p>
+      </div>
+
+      <div class="catalogue-grid" data-catalogue-grid>
+        <article class="catalogue-card" data-catalogue-card data-family="etudes">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7a/Student_on_the_desk.jpg" alt="Étudiant travaillant à son bureau" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Études en Russie</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Accompagnement études en Russie</h3>
+            <p class="catalogue-card-description">Un parcours global, de l’analyse du profil à la préparation du départ.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarif actuellement affiché</span><strong class="catalogue-card-price">2 500 000 FCFA*</strong></div></div>
+            <a class="catalogue-card-action" href="etudes-russie.html#tarif-accompagnement">Consulter l’accompagnement ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="etudes">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" alt="Panorama urbain de Moscou" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Études en Russie</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Orientation et choix de filière</h3>
+            <p class="catalogue-card-description">Comparer votre profil, les prérequis, les langues et les formations.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html?projet=etudes">Présenter mon profil ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="etudes">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Classmate_Taking_Notes_While_Instructor_Explains_Concept.jpg" alt="Prise de notes pendant un cours" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Études en Russie</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Préparation du dossier de candidature</h3>
+            <p class="catalogue-card-description">Organiser les documents et suivre les demandes de complément.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html?projet=etudes">Parler de mon dossier ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="voyages">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Bandiagara_Escarpment_Mali.jpg" alt="Escarpement de Bandiagara au Mali" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Voyages et séjours</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Découverte du Mali</h3>
+            <p class="catalogue-card-description">Construire une découverte culturelle selon vos envies et vos dates.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="voyage-tourisme.html">Explorer les demandes voyage ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="voyages">
+          <div class="catalogue-card-media">
+            <img src="https://images.unsplash.com/photo-1763965367191-6455ef032c79?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=1400" alt="Vue urbaine d’une destination internationale" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Voyages et séjours</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Séjour personnalisé</h3>
+            <p class="catalogue-card-description">Définir le rythme, les dates et les besoins pratiques du séjour.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html?projet=tourisme">Décrire mon séjour ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="voyages">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Luggage_awaiting_loading_at_airport_IMG_3140.JPG" alt="Bagages prêts pour un trajet aérien" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Voyages et séjours</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Voyage en famille ou en groupe</h3>
+            <p class="catalogue-card-description">Coordonner les voyageurs, les dates et les contraintes du groupe.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html?projet=tourisme">Préparer une demande ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="mobilite">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Passport_documents_desk_%28Unsplash%29.jpg" alt="Passeport et documents de voyage sur un bureau" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Mobilité et formalités</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Formalités et documents</h3>
+            <p class="catalogue-card-description">Identifier les pièces et vérifications adaptées à votre situation.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html">Faire le point avec HEVAE ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="mobilite">
+          <div class="catalogue-card-media">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Student_Listening_During_Study_Session.jpg" alt="Échange et accompagnement pendant une séance de travail" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Mobilité et formalités</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Conseil et préparation du départ</h3>
+            <p class="catalogue-card-description">Anticiper les étapes, les bagages et les repères à l’arrivée.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Sur devis</strong></div></div>
+            <a class="catalogue-card-action" href="contact.html">Préparer mon départ ↗</a>
+          </div>
+        </article>
+
+        <article class="catalogue-card" data-catalogue-card data-family="mobilite">
+          <div class="catalogue-card-media">
+            <img src="Image/heva-billets-mark.JPG" alt="Identité visuelle de la plateforme Heva Billets" loading="lazy" decoding="async">
+            <span class="catalogue-card-tag">Mobilité et formalités</span>
+          </div>
+          <div class="catalogue-card-body">
+            <h3>Billetterie et réservation</h3>
+            <p class="catalogue-card-description">Accéder au service dédié pour consulter les trajets et réservations.</p>
+            <div class="catalogue-card-meta"><div><span class="catalogue-card-price-label">Tarification</span><strong class="catalogue-card-price">Selon trajet</strong></div></div>
+            <a class="catalogue-card-action" href="https://heva-billets.com" target="_blank" rel="noopener noreferrer">Découvrir Heva Billets ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="catalogue-note">* Le montant de 2 500 000 FCFA reprend le tarif actuellement affiché pour l’accompagnement des études en Russie. Le détail des prestations, les modalités de règlement et les frais externes doivent être confirmés dans une proposition écrite avant tout engagement. Les autres montants sont communiqués après étude de la demande ; aucune disponibilité n’est présumée.</p>
+    </div>
   </section>
 
   <section class="method-section section-deep" id="parcours" aria-labelledby="method-title">
   <div class="container">
     <div class="method-heading" data-reveal>
       <p class="eyebrow eyebrow-light">Le parcours HEVAE · de Bamako à votre destination</p>
-      <h2 id="method-title">Un projet se construit <em>étape après étape.</em></h2>
+      <h2 id="method-title" data-title-reveal="scroll">Un projet se construit <em>étape après étape.</em></h2>
       <p>Un interlocuteur, des points de contrôle concrets et une prochaine action identifiable. Voici comment l’accompagnement prend forme.</p>
     </div>
     <div class="method-layout" data-method-section>
@@ -310,8 +459,11 @@
   <div class="container footer-bottom"><span>© 2026 HEVAE ML · Filiale de MMD FARAFINNA YIRIWA</span><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">Conditions d’utilisation</a></nav></div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="site-public-v2.js?v=2.5.0" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
+<script src="site-public-v2.js?v=2.6.0" defer></script>
+<script src="site-public-v26.js?v=2.6.0" defer></script>
 </body>
 </html>
