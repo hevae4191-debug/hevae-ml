@@ -1300,3 +1300,12 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
   .criteria-arc-mask-path{stroke-dashoffset:0!important}
   .faq-premium .faq-list details::details-content{transition:none}
 }
+
+/* Preserve the 3:4.3 porthole shape at narrow viewport widths. */
+.flight-window{width:min(61.4svh,calc(100vw - 44px));height:auto;aspect-ratio:3 / 4.3}
+@media(max-width:860px){
+  .flight-window{width:min(57.8svh,calc(100vw - 42px));height:auto}
+}
+@media(max-width:620px){
+  .flight-window{width:min(54.4svh,calc(100vw - 38px));height:auto}
+}
