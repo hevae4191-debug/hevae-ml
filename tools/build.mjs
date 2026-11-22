@@ -24,6 +24,8 @@ const files = [
   'public-v744.css',
   'site-public-v2.css',
   'site-public-v2.js',
+  'site-public-v26.css',
+  'site-public-v26.js',
   'app.css',
   'app-theme.css',
   'admin.css',
