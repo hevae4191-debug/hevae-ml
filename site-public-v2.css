@@ -2292,3 +2292,8 @@ html{
   outline:3px solid rgba(7,94,232,.18);
   outline-offset:1px;
 }
+
+
+/* The secondary student portal link remains legible on the scrolled navy header. */
+.site-header.is-solide .student-link{color:rgba(222,237,255,.84)}
+.site-header.is-solide .student-link:hover{color:#fff}
