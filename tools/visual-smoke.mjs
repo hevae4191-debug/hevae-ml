@@ -240,6 +240,15 @@ try {
   if (finalProgress < .95) failures.push("flight window did not complete its scroll transition");
   if (Math.abs(finalWindow.aspect - (3 / 4.3)) > .04) failures.push("final porthole aspect ratio mismatch");
 
+  const imageInfoCard = desktop.locator(".image-caption-panel");
+  if (await imageInfoCard.count()) {
+    await imageInfoCard.scrollIntoViewIfNeeded();
+    await desktop.waitForTimeout(200);
+    await desktop.screenshot({ path: out + "/home-image-card.png", fullPage: false });
+  } else {
+    failures.push("homepage image information card is missing");
+  }
+
   const study = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await collectPageErrors(study, "study");
   await gotoPage(study, base + "/etudes-russie.html");
@@ -249,6 +258,9 @@ try {
   await study.locator(".criteria-steps").scrollIntoViewIfNeeded();
   await study.waitForTimeout(250);
   await study.screenshot({ path: out + "/studies-criteria.png", fullPage: false });
+  await study.locator(".offer-panel").scrollIntoViewIfNeeded();
+  await study.waitForTimeout(200);
+  await study.screenshot({ path: out + "/studies-offer-glass.png", fullPage: false });
   if (studyMetrics.overflowX) failures.push("study desktop horizontal overflow");
   if (studyMetrics.arcPath === null || !studyMetrics.arcPath.includes("Q")) failures.push("study SVG path is empty");
   if (studyMetrics.faqCount < 4) failures.push("study FAQ missing native named details");
