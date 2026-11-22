@@ -46,7 +46,9 @@
     }
 
     function announce() {
-      var count = cards.filter(function (card) { return !card.hidden; }).length;
+      var count = cards.filter(function (card) {
+        return activeFamily === "all" || card.getAttribute("data-family") === activeFamily;
+      }).length;
       if (status) {
         status.textContent = count + " parcours · " + familyLabel(activeFamily);
       }
@@ -54,10 +56,37 @@
 
     function filterCards(nextFamily) {
       var state = canFlip ? Flip.getState(cards) : null;
+      var leaving = [];
       activeFamily = nextFamily;
+
       cards.forEach(function (card) {
-        card.hidden = nextFamily !== "all" && card.getAttribute("data-family") !== nextFamily;
+        var shouldShow = nextFamily === "all" || card.getAttribute("data-family") === nextFamily;
+        var wasVisible = !card.hidden && card.style.display !== "none";
+
+        if (shouldShow) {
+          card.hidden = false;
+          card.style.display = "";
+          card.inert = false;
+          card.removeAttribute("aria-hidden");
+          card.style.pointerEvents = "";
+        } else if (state && wasVisible) {
+          /* Keep the leaving card measurable for Flip, then apply hidden after its fade. */
+          card.hidden = true;
+          card.hidden = false;
+          card.style.display = "none";
+          card.inert = true;
+          card.setAttribute("aria-hidden", "true");
+          card.style.pointerEvents = "none";
+          leaving.push(card);
+        } else {
+          card.hidden = true;
+          card.style.display = "";
+          card.inert = true;
+          card.setAttribute("aria-hidden", "true");
+          card.style.pointerEvents = "";
+        }
       });
+
       updatePressed(filterButtons, nextFamily, "data-catalogue-filter");
       announce();
 
@@ -72,10 +101,41 @@
             });
           },
           onLeave: function (elements) {
+            gsap.set(elements, { display: "flex" });
             gsap.to(elements, {
-              autoAlpha: 0, scale: 0.92, duration: 0.24, stagger: 0.018, ease: "power1.in", overwrite: true
+              autoAlpha: 0,
+              scale: 0.92,
+              duration: 0.24,
+              stagger: 0.018,
+              ease: "power1.in",
+              overwrite: true,
+              onComplete: function () {
+                elements.forEach(function (card) {
+                  card.hidden = true;
+                  card.style.display = "";
+                  card.inert = true;
+                  card.style.pointerEvents = "";
+                });
+              }
+            });
+          },
+          onComplete: function () {
+            leaving.forEach(function (card) {
+              card.hidden = true;
+              card.style.display = "";
+              card.inert = true;
+              card.style.pointerEvents = "";
             });
           }
+        });
+      } else {
+        cards.forEach(function (card) {
+          var shouldShow = nextFamily === "all" || card.getAttribute("data-family") === nextFamily;
+          card.hidden = !shouldShow;
+          card.style.display = "";
+          card.inert = !shouldShow;
+          if (shouldShow) card.removeAttribute("aria-hidden");
+          else card.setAttribute("aria-hidden", "true");
         });
       }
     }
