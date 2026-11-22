@@ -10,14 +10,14 @@ const htmlFiles = [
 ];
 const jsFiles = [
   'heva-extras.js', 'public-v71.js', 'public-v72.js', 'public-v74.js',
-  'public-v741.js', 'public-v744.js', 'site-public-v2.js', 'app.js', 'admin.js'
+  'public-v741.js', 'public-v744.js', 'site-public-v2.js', 'site-public-v26.js', 'app.js', 'admin.js'
 ];
 const required = [
   'index.html', 'etudes-russie.html', 'voyage-tourisme.html', 'a-propos.html',
   'contact.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html',
   'mentions-legales.html', 'styles.css', 'public-v71.css', 'public-v72.css',
   'public-v74.css', 'public-v741.css', 'public-v743.css', 'public-v744.css',
-  'site-public-v2.css', 'site-public-v2.js', 'app.css', 'app-theme.css',
+  'site-public-v2.css', 'site-public-v2.js', 'site-public-v26.css', 'site-public-v26.js', 'app.css', 'app-theme.css',
   'admin.css', 'heva-extras.js', 'public-v71.js', 'public-v72.js', 'app.js',
   'admin.js', 'supabase-config.js', 'manifest.json', 'robots.txt', 'sitemap.xml',
   '_headers', 'Image/logo.JPG', 'Image/logo-hd.webp', 'Image/MMD.png',
