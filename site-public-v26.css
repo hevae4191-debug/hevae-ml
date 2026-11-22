@@ -686,3 +686,17 @@ main .flight-copy h1[data-title-reveal]{
 main .flight-copy h1[data-title-reveal] em{
   text-shadow:0 2px 9px rgba(39,123,255,.16);
 }
+
+
+/* SplitText must own the line breaks; text-wrap:balance would reflow its measured lines. */
+[data-title-reveal]{
+  text-wrap:normal!important;
+  white-space:normal;
+}
+.home-hero h1[data-title-reveal] em{
+  display:inline!important;
+  margin:0!important;
+}
+[data-title-reveal] .hevae-title-line-mask{
+  width:100%;
+}
