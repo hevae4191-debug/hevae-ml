@@ -1994,3 +1994,7 @@ h1 em,h2 em,h3 em,h4 em,
 html{
   overflow-x:clip;
 }
+
+body{
+  overflow-x:clip;
+}
