@@ -565,3 +565,25 @@ html.hevae-title-pending [data-title-reveal]{visibility:hidden}
   }
   .catalogue-grid.en-liste .catalogue-card-price{text-align:right}
 }
+
+
+/* Final readability pass for photographic captions and the cinematic mobile lead. */
+main .flight-copy .hero-lead{
+  color:rgba(242,248,255,.94);
+  font-size:1rem;
+  line-height:1.78;
+}
+main .home-feature-image figcaption,
+main .travel-editorial-image figcaption,
+main .page-hero-visual figcaption,
+main .feature-visual figcaption,
+main .method-foot p,
+main .method-credits,
+main .trust-ribbon small,
+main .portal-editorial-note,
+main .image-caption-panel small{
+  font-size:.78rem;
+  line-height:1.6;
+}
+main .method-credits{font-size:.74rem;color:rgba(235,245,255,.72)}
+main .portal-editorial-note{color:rgba(235,245,255,.75)}
