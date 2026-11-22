@@ -595,3 +595,39 @@ main .home-feature-copy p:not(.eyebrow){
 }
 .catalogue-card-tag{font-size:.8rem}
 .catalogue-card-price-label{font-size:.79rem}
+
+
+/* Editorial text depth: clearer contrast on light blue and deep-navy surfaces. */
+main .study-criteria-list p,
+main .travel-brief-list p,
+main .destination-side article p,
+main .team-list p:last-child,
+main .contact-aside-note p,
+main .method-step>p,
+main .organization-main p{
+  color:#294665;
+  font-size:.94rem;
+  font-weight:500;
+  line-height:1.78;
+  text-shadow:0 1px 0 rgba(255,255,255,.32);
+}
+main .body-copy-light,
+main .section-deep p:not(.eyebrow):not(.method-credits):not(.notice),
+main .method-section p:not(.eyebrow):not(.method-credits),
+main .faq-premium p:not(.eyebrow),
+main .about-hero p:not(.eyebrow),
+main .contact-hero p:not(.eyebrow),
+main .closing-section p:not(.eyebrow),
+main .portal-editorial-copy>p:not(.eyebrow){
+  color:rgba(246,250,255,.9);
+  font-size:.96rem;
+  font-weight:500;
+  line-height:1.82;
+  text-shadow:0 1px 3px rgba(0,8,28,.32);
+}
+main .notice{
+  color:rgba(247,250,255,.92);
+  font-size:.9rem;
+  font-weight:550;
+}
+main .destination-side article p{color:#45617f}
