@@ -161,6 +161,7 @@ async function metrics(page) {
           text: title.innerText.trim(),
           visible: getComputedStyle(title).visibility !== "hidden",
           masks: title.querySelectorAll(".hevae-title-line-mask").length,
+          textWrap: getComputedStyle(title).textWrap,
           lines: rects.length,
           rects,
           ariaLabel: title.getAttribute("aria-label")
@@ -231,6 +232,7 @@ try {
   if (!desktopMetrics.catalogue.flipLoaded || !desktopMetrics.catalogue.splitTextLoaded) failures.push("Flip or SplitText did not load");
   if (desktopMetrics.catalogue.revealTitles < 2) failures.push("title reveal hooks are missing");
   if (!desktopMetrics.titleReveal || !desktopMetrics.titleReveal.visible) failures.push("initial SplitText title is not visible after reveal");
+  if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.textWrap !== "wrap") failures.push("SplitText title still uses an unsupported balanced text-wrap mode");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.masks !== desktopMetrics.titleReveal.lines) failures.push("SplitText lines do not each have a clipping mask");
   if (desktopMetrics.titleReveal && desktopMetrics.titleReveal.rects.some((rect, i, all) => i > 0 && rect.top < all[i - 1].bottom - 2)) failures.push("SplitText title lines overlap vertically after the reveal");
   if (desktopMetrics.textLayout.clipped.length) failures.push("one or more content panels clip text: " + JSON.stringify(desktopMetrics.textLayout.clipped));
