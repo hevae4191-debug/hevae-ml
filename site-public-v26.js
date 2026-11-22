@@ -9,6 +9,10 @@
   var SplitText = window.SplitText;
   var ScrollTrigger = window.ScrollTrigger;
 
+  if (gsap && typeof gsap.registerPlugin === "function") {
+    [Flip, SplitText, ScrollTrigger].filter(Boolean).forEach(function (plugin) { gsap.registerPlugin(plugin); });
+  }
+
   function updatePressed(buttons, selected, attribute) {
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.getAttribute(attribute) === selected));
