@@ -2022,3 +2022,9 @@ body{
 .home-hero.flight-hero{
   contain:paint;
 }
+
+
+/* The document root blocks horizontal panning while preserving normal vertical scrolling. */
+html{
+  overflow-x:hidden !important;
+}
