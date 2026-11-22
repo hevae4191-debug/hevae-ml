@@ -1988,3 +1988,9 @@ h1 em,h2 em,h3 em,h4 em,
     opacity:.56;
   }
 }
+
+
+/* Decorative glass volumes may intentionally extend past a section edge, never the viewport. */
+html{
+  overflow-x:clip;
+}
