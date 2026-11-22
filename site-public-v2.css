@@ -2039,7 +2039,7 @@ html{
   align-items:center;
   justify-content:center;
   padding:10px 2px;
-  color:#26466d;
+  color:rgba(222,237,255,.84);
   font-size:.72rem;
   font-weight:800;
   white-space:nowrap;
