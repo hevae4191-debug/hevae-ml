@@ -66,3 +66,13 @@ Les fichiers de police ne sont pas stockés dans le dépôt. La feuille de style
 7. Contrôle du formulaire WhatsApp, de ses champs conditionnels, des liens de l'espace étudiant et de Heva Billets.
 8. Vérification des médias et des crédits.
 9. Confirmer que le tarif affiché de 2 500 000 FCFA et le périmètre exact de l'offre sont toujours à jour avant publication.
+
+
+## HEVAE 2.2 — compositions réalisées
+- Hero de départ : fenêtre d’avion en perspective, canvas 2D avec quatre textures de nuages FBM périodiques de 512 × 160 px, aile dessinée en canvas, éclairage bleu-lavande et mise à l’échelle au défilement.
+- Pause explicite, rendu suspendu hors écran et onglet masqué ; version statique sans épinglage avec mouvement réduit.
+- Méthode : cinq étapes d’accompagnement mises en regard d’un viseur photo sticky, cinq photographies avec crédits et activation de l’étape la plus proche du centre de l’écran.
+- Orientation : quatre repères reliés par arcs SVG, centres mesurés avec les offsets des cartes et recalculés par ResizeObserver ; progression ScrollTrigger en scrub.
+- FAQ : accordéon natif details/summary nommé, verre dépoli liquide, focus intérieur, liens directs e-mail et téléphone, repli opaque.
+- Boutons pilules : flèche circulaire qui traverse le libellé sans changer la largeur du bouton.
+- Les photos de la méthode proviennent de Wikimedia Commons ; licences et crédits sont indiqués sous la section. Vérifier les URL de média au contrôle visuel du Deploy Preview.
