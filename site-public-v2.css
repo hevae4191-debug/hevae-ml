@@ -1998,3 +1998,11 @@ html{
 body{
   overflow-x:clip;
 }
+
+
+/* Keep the cinematic hero transforms inside their own horizontal canvas. */
+.page-hero,
+.page-hero-travel,
+.home-hero.flight-hero{
+  overflow-x:clip;
+}
