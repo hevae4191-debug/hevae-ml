@@ -29,3 +29,31 @@ jobs:
 
       - name: Build static site for Netlify
         run: npm run build
+
+      - name: Install browser smoke-test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start the built site
+        run: |
+          python3 -m http.server 4173 --directory dist > /tmp/hevae-preview.log 2>&1 &
+          echo $! > /tmp/hevae-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/hevae-preview.log
+          exit 1
+
+      - name: Run Chromium visual and interaction checks
+        run: node tools/visual-smoke.mjs
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: hevae-visual-evidence
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
