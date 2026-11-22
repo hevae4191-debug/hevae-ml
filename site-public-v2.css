@@ -743,7 +743,7 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
     0 0 0 200vmax rgba(2,10,27,.76),
     inset 0 0 24px rgba(255,255,255,.34),
     inset 0 0 0 2px rgba(255,255,255,.25);
-  transform:scale(calc(3 - 2 * var(--flight-progress,0)));
+  transform:scale(calc(3 - 2 * var(--p,0)));
   transform-origin:center;
   will-change:transform;
   isolation:isolate;
@@ -877,7 +877,7 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
   --pill-gap:8px;
   position:relative;
   min-height:52px;
-  padding:12px calc(var(--pill-size) + var(--pill-gap) + 5px) 12px 12px;
+  padding:12px 12px 12px calc(var(--pill-size) + var(--pill-gap) + 5px);
   border-radius:999px;
   overflow:hidden;
   white-space:nowrap;
@@ -1169,6 +1169,7 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
 }
 .faq-premium .faq-list details[open] summary:after{content:"+";transform:rotate(45deg)}
 .faq-premium .faq-list details[open] summary{color:#fff}
+.faq-premium .faq-list details > summary,.faq-premium .faq-list details > p{position:relative;z-index:3}
 .faq-premium .faq-list details p{
   max-width:none;
   margin:0;
