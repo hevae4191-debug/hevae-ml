@@ -2006,3 +2006,11 @@ body{
 .home-hero.flight-hero{
   overflow-x:clip;
 }
+
+
+/* These decorative hero transforms stay inside the section paint box on both axes. */
+.page-hero,
+.page-hero-travel,
+.home-hero.flight-hero{
+  overflow:clip;
+}
