@@ -90,6 +90,23 @@ try {
   if (results.methodActiveAfterScroll === null) failures.push("method does not expose an active step");
   await desktop.screenshot({ path: out + "/home-method-desktop.png", fullPage: false });
 
+  // At the end of the 220svh scene the porthole returns to 1:1 scale.
+  const flightEnd = await desktop.evaluate(() => {
+    const section = document.querySelector(".flight-hero");
+    window.scrollTo(0, section.offsetTop + section.offsetHeight - innerHeight);
+    return section;
+  });
+  await desktop.waitForTimeout(350);
+  const finalProgress = await desktop.locator(".flight-hero").evaluate(element => Number(getComputedStyle(element).getPropertyValue("--p")));
+  const finalWindow = await desktop.locator(".flight-window").evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return { width: Math.round(rect.width), height: Math.round(rect.height), aspect: rect.width / rect.height };
+  });
+  results.flightEnd = { progress: finalProgress, window: finalWindow };
+  await desktop.screenshot({ path: out + "/home-hublot-final.png", fullPage: false });
+  if (finalProgress < .95) failures.push("flight window did not complete its scroll transition");
+  if (Math.abs(finalWindow.aspect - (3 / 4.3)) > .04) failures.push("final porthole aspect ratio mismatch");
+
   const study = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await collectPageErrors(study, "study");
   await gotoPage(study, base + "/etudes-russie.html");
