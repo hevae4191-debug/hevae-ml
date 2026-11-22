@@ -587,3 +587,11 @@ main .image-caption-panel small{
 }
 main .method-credits{font-size:.74rem;color:rgba(235,245,255,.72)}
 main .portal-editorial-note{color:rgba(235,245,255,.75)}
+
+main .home-feature-copy p:not(.eyebrow){
+  color:#294665;
+  font-size:1rem;
+  line-height:1.8;
+}
+.catalogue-card-tag{font-size:.8rem}
+.catalogue-card-price-label{font-size:.79rem}
