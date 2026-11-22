@@ -38,3 +38,9 @@
 
 /heva-extras.js
   Cache-Control: public, max-age=31536000, immutable
+
+/site-public-v2.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/site-public-v2.js
+  Cache-Control: public, max-age=31536000, immutable
