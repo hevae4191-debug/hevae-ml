@@ -1,0 +1,31 @@
+name: HEVAE public V2 CI
+
+on:
+  push:
+    branches:
+      - feat/hevae-public-redesign-v2
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  public-site:
+    name: Public site checks and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+
+      - name: Check existing and new site assets
+        run: npm run check
+
+      - name: Build static site for Netlify
+        run: npm run build
