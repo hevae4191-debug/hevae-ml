@@ -631,3 +631,37 @@ main .notice{
   font-weight:550;
 }
 main .destination-side article p{color:#45617f}
+
+
+/* Title reveal polish: one line owns one clipping mask; keep Satoshi upright throughout. */
+main h1 em,
+main h2 em,
+main h3 em{
+  font-family:inherit!important;
+  font-style:normal!important;
+  font-weight:inherit;
+  letter-spacing:inherit;
+}
+[data-title-reveal] .hevae-title-line-mask{
+  display:block;
+  position:relative;
+  overflow:hidden!important;
+  padding-block-start:.14em;
+  margin-block-start:-.14em;
+}
+[data-title-reveal] .hevae-title-line{
+  display:block;
+  position:relative;
+  transform-origin:50% 100%;
+}
+.catalogue-heading h2 em{
+  background:none!important;
+  -webkit-background-clip:initial!important;
+  background-clip:initial!important;
+  -webkit-text-fill-color:#075ee8!important;
+  color:#075ee8!important;
+  font-family:inherit!important;
+  font-style:normal!important;
+  font-weight:inherit;
+  text-shadow:0 6px 18px rgba(7,94,232,.12);
+}
