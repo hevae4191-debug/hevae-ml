@@ -713,6 +713,9 @@
         "WhatsApp : " + phone,
         "Type de projet : " + $("tourismService").value,
         "Destination / zone : " + ($("tourismDestination").value.trim() || "À préciser"),
+        "Période souhaitée : " + ($("tourismDates").value.trim() || "À préciser"),
+        "Nombre de voyageurs : " + ($("tourismTravelers").value || "À préciser"),
+        "Budget indicatif : " + ($("tourismBudget").value.trim() || "Non communiqué"),
         message ? "Projet / question : " + message : "",
         "",
         "Merci de m’indiquer les prochaines possibilités."
@@ -728,6 +731,7 @@
         "WhatsApp : " + phone,
         "Niveau : " + $("level").value,
         "Filière : " + $("field").value,
+        "Année de rentrée envisagée : " + ($("studyYear").value || "À préciser"),
         "Ville envisagée : " + ($("city").value || "Je ne sais pas encore"),
         message ? "Projet / question : " + message : "",
         "",
