@@ -1,62 +1,68 @@
-# HEVAE ML — Refonte de la vitrine publique V2
+# HEVAE ML — Direction artistique V2.1
 
-## Décision de conception
-La vitrine publique passe d'une page longue organisée en ancres à cinq pages spécialisées : Accueil, Études en Russie, Voyage & tourisme, À propos et Contact.
+## Retour utilisateur
+La première V2 a été jugée trop générique : elle éloignait l'identité HEVAE de ses couleurs de marque et manquait de mouvement, de profondeur éditoriale et de personnalité. Cette V2.1 corrige ces points.
 
-L'espace étudiant (app.html) et le back-office (admin.html) restent des applications séparées. Leur code, leurs permissions, leur configuration Supabase, les migrations et les données ne font pas partie de cette refonte.
+## Référence de conception
+Référence principale : dépôt GitHub hevae4191-debug/lancetonsite.
+Règles effectivement reprises :
+- choisir une composition au regard du métier et de l'action attendue ;
+- éviter le gabarit générique hero photo + deux boutons + trois cartes ;
+- concevoir un sujet visuel vivant et une scène qui évolue au défilement ;
+- faire suivre la narration à une progression réelle du service ;
+- conserver les textes visibles sans animation et respecter prefers-reduced-motion ;
+- limiter les effets, utiliser une grille éditoriale, varier les tailles de visuels et ne jamais fabriquer de preuve sociale ;
+- rendre la pause de l'animation accessible.
 
-## Référence de méthode
-Le dépôt hevae4191-debug/lancetonsite sert de référence de qualité de conception :
-- comprendre les parcours et les objections avant de dessiner ;
-- donner à chaque page sa composition propre au lieu de dupliquer un même gabarit ;
-- choisir des photographies contextualisées et créditer les sources ;
-- définir une hiérarchie typographique, une palette à rôles clairs et des composants réutilisables ;
-- refuser les dégradés décoratifs, les grilles de cartes identiques, les blobs, les animations gratuites et les faux éléments de preuve ;
-- concevoir pour le clavier, les petits écrans et la réduction du mouvement.
+Composition HEVAE : récit éditorial et scène de mobilité. Le visuel principal illustre le départ depuis Bamako et le parcours vers les études en Russie ; il ne prétend pas représenter une route aérienne réelle. Les pages de détail restent plus calmes et privilégient les listes, explications et questions.
 
-La direction visuelle HEVAE est distincte de celle de la vitrine de référence : bleu profond, ivoire, terre cuite et ocre. La composition est éditoriale, avec des titres affirmés et des images traitées comme des contenus plutôt que des fonds décoratifs.
+## Identité de marque
+HEVAE conserve exclusivement sa famille chromatique bleue et blanche :
+- Bleu nuit #041A39 / #082B5C : profondeur, fonds institutionnels et textes.
+- Bleu principal #0A6CF5 : action et liens.
+- Bleu secondaire #2D83FF : lumière, mouvement et accents.
+- Bleu clair #8DBAFF et #DCEFFF : reflets, surfaces et profondeur.
+- Blanc #FFFFFF et fond froid #F6F9FC.
 
-## Identité visuelle V2
+La sensation de volume vient de plusieurs niveaux de bleu, de reflets, de dégradés de lumière froide, d'ombres bleues et de surfaces translucides. Aucune couleur chaude n'est introduite dans l'identité.
 
-### Couleurs
-- Encre profonde #0D2230 : fonds institutionnels et titres inversés.
-- Bleu HEVAE #1C536D : liens et sections d'action.
-- Papier #F4F0E8 : fond principal.
-- Ivoire #FAF8F2 : surfaces de lecture.
-- Terre cuite #B96D49 : repères éditoriaux et accents.
-- Ocre #D5A05D : action principale sur fond sombre.
+## Typographie
+- Satoshi, via le service officiel Fontshare : titres, corps, navigation et interface.
+- Hiérarchie créée par les graisses, les tailles, la longueur des lignes et les espacements, pas par une accumulation de polices.
+- Pas d'interlettrage excessif ; les grands titres doivent rester lisibles sur téléphone.
 
-### Typographies
-- Bricolage Grotesque : titres, navigation de marque et chiffres.
-- Manrope : texte courant, formulaires et informations pratiques.
-- Instrument Serif : accent éditorial ponctuel dans les titres, jamais pour les paragraphes longs.
+Les fichiers de police ne sont pas stockés dans le dépôt. La feuille de style est appelée depuis Fontshare.
 
-### Règles d'interface
-- Largeur de lecture limitée et marges généreuses.
-- Un seul appel à l'action dominant par bloc.
-- Les listes structurées remplacent les cartes répétitives lorsque l'information est séquentielle.
-- Pas de parallax, de tilt, de halo, de blob ou de fausse interface client.
-- Transitions courtes et discrètes ; respect de prefers-reduced-motion.
-- Focus clavier visible, libellés de formulaire explicites et navigation mobile native via details.
+## Mouvement et profondeur
+- Hero : halo bleu animé, globe stylisé avec éclairage, grille et trajectoire visuelle, cartes flottantes discrètes.
+- Interaction de souris à deux plans, uniquement sur appareils à pointeur fin.
+- Un visiteur peut mettre en pause l'animation du hero.
+- Récit au défilement : les étapes du parcours actualisent le visuel et la légende.
+- Révélations de sections et images au défilement, mouvements doux et courts.
+- Aucun lissage artificiel du défilement, aucun curseur personnalisé global, aucun mouvement décoratif sur chaque carte.
+- Mode réduction du mouvement : pas d'animations continues ni d'épinglage ; le contenu est intégralement lisible.
 
 ## Contenu et conversion
-Le contenu reprend les activités et coordonnées déjà affichées sur la vitrine HEVAE. Il ne crée pas de témoignages, de chiffres d'activité, de taux de réussite, de partenaires universitaires ou de disponibilités fictives.
+- Home structurée autour de deux activités séparées : études en Russie, voyage & tourisme.
+- Neuf étapes détaillées du parcours étudiant.
+- Comparaison de destinations présentée comme pistes à examiner, pas comme promesse d'admission.
+- Exigences de visa et limites de l'accompagnement visibles.
+- Heva Billets reste une plateforme distincte pour la réservation.
+- Aucun taux de réussite, faux avis, chiffre d'activité, tarif inventé ou disponibilité supposée.
+- Le formulaire WhatsApp n'enregistre pas les informations sur le site ; il prépare un message que le visiteur choisit d'envoyer.
 
-Les décisions de visa sont explicitement laissées aux autorités compétentes. Les prix de transport, de logement et de scolarité sont distingués du tarif d'accompagnement. Les conditions de l'offre à 2 500 000 FCFA doivent être détaillées au client avant engagement.
+## Préservation technique
+- app.html, admin.html, scripts d'espace étudiant et de back-office, configuration Supabase et migrations ne sont pas modifiés.
+- La vitrine statique continue d'être construite vers dist/ pour Netlify.
+- Le CSP autorise les ressources de police Fontshare et les scripts GSAP/ScrollTrigger depuis jsDelivr.
 
-Le formulaire de contact prépare un message WhatsApp ; il ne stocke pas la demande sur le site. Cette différence est indiquée à proximité du formulaire.
-
-## Médias
-- Les photographies de Moscou et Saint-Pétersbourg reprennent les images déjà employées par HEVAE et conservent un lien vers leur source Wikimedia Commons.
-- La photographie de la falaise de Bandiagara est attribuée à Jialiang Gao, Wikimedia Commons, licence CC BY-SA 3.0 : https://commons.wikimedia.org/wiki/File:Bandiagara_Escarpment_Mali.jpg
-- Les logos HEVAE, MMD et Heva Billets existants sont conservés.
-- Aucun faux portrait d'équipe ni faux témoignage n'est introduit.
-
-## Contrôles attendus avant publication
+## Contrôles avant fusion
 1. npm run check
 2. npm run build
-3. Vérifier les pages à 1440 px, 768 px et 375 px.
-4. Vérifier la navigation mobile, les liens vers l'espace étudiant et le formulaire WhatsApp.
-5. Vérifier les images distantes, leur attribution et les aperçus Open Graph.
-6. Vérifier les pages légales, le sitemap et les en-têtes Netlify.
-7. Comparer la vitrine en prévisualisation avant de promouvoir ou fusionner la branche.
+3. Contrôle visuel 1440, 1280, 768, 390 et 360 px.
+4. Contrôle du hero et de son bouton pause.
+5. Contrôle du récit au défilement sur ordinateur et de son repli vertical sur mobile.
+6. Contrôle avec prefers-reduced-motion.
+7. Contrôle du formulaire WhatsApp, de ses champs conditionnels, des liens de l'espace étudiant et de Heva Billets.
+8. Vérification des médias et des crédits.
+9. Confirmer que le tarif affiché de 2 500 000 FCFA et le périmètre exact de l'offre sont toujours à jour avant publication.
