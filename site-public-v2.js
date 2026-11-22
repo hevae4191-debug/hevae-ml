@@ -517,7 +517,7 @@
     var ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    var heroItems = document.querySelectorAll(".home-hero [data-intro]");
+    var heroItems = document.querySelectorAll(".home-hero [data-intro]:not([data-title-reveal])");
     if (heroItems.length) {
       gsap.from(heroItems, {
         y: 26,
@@ -574,7 +574,7 @@
     });
 
     // Secondary pages keep their own composition while sharing the same restrained reveal rhythm.
-    var pageHeroItems = document.querySelectorAll(".page-hero-copy > *, .about-hero-grid > div:first-child > *, .contact-hero-grid > div:first-child > *");
+    var pageHeroItems = document.querySelectorAll(".page-hero-copy > *:not([data-title-reveal]), .about-hero-grid > div:first-child > *:not([data-title-reveal]), .contact-hero-grid > div:first-child > *:not([data-title-reveal])");
     if (pageHeroItems.length) {
       gsap.from(pageHeroItems, {
         y: 24, opacity: 0, duration: 0.82, stagger: 0.1,
