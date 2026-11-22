@@ -1680,3 +1680,36 @@ h1 em,h2 em,h3 em,h4 em,
   .page-hero-visual img,.hero-image img,.feature-visual img,.study-criteria-list article{transition:none}
   .study-criteria-list article:hover,.steps-list li:hover,.approach-list li:hover,.page-hero-visual:hover img,.hero-image:hover img,.feature-visual:hover img{transform:none}
 }
+
+
+/* Compact header uses the same deep-blue surface as the expanded header.
+   The header target is not present on secondary pages, so they start compact. */
+.site-header.is-solide{
+  background:rgba(2,13,36,.96);
+  border-bottom-color:rgba(141,186,255,.2);
+  box-shadow:0 12px 38px rgba(1,12,34,.23),inset 0 -1px 0 rgba(255,255,255,.035);
+}
+.site-header.is-solide .brand,
+.site-header.is-solide .brand-name,
+.site-header.is-solide .primary-nav a{color:#fff}
+.site-header.is-solide .brand-name small{color:rgba(210,229,255,.62)}
+.site-header.is-solide .primary-nav a:not([aria-current=page]){color:rgba(222,237,255,.72)}
+.site-header.is-solide .primary-nav a:hover,
+.site-header.is-solide .primary-nav a[aria-current=page]{color:#fff}
+.site-header.is-solide .mobile-nav summary{color:#fff;border-color:rgba(180,211,255,.35)}
+
+/* Contact details sit directly on the dark glass panel; no pale tiles. */
+.contact-direct>div{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:16px 0;
+  border:0;
+  border-bottom:1px solid rgba(190,218,255,.18);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.contact-direct>div:last-child{border-bottom:0}
+.contact-direct span{color:rgba(197,222,255,.68)}
+.contact-direct a,.contact-direct strong{color:#fff}
