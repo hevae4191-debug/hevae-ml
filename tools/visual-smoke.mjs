@@ -36,12 +36,46 @@ async function metrics(page) {
         window.scrollTo({ left: initial, top: window.scrollY, behavior: "instant" });
         return canScroll;
       })(),
-      horizontalOverflowProbe: (() => ({
-        scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
-        viewportWidth: innerWidth,
-        rootOverflowX: getComputedStyle(document.documentElement).overflowX,
-        bodyOverflowX: getComputedStyle(document.body).overflowX
-      }))(),
+      horizontalOverflowProbe: (() => {
+        const offenders = [...document.querySelectorAll("body *")].map(element => {
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          return {
+            tag: element.tagName.toLowerCase(),
+            className: typeof element.className === "string" ? element.className : "",
+            id: element.id || "",
+            left: Number(rect.left.toFixed(1)),
+            right: Number(rect.right.toFixed(1)),
+            width: Number(rect.width.toFixed(1)),
+            position: style.position,
+            transform: style.transform
+          };
+        }).filter(item => item.width > 0 && (item.left < -1 || item.right > innerWidth + 1))
+          .sort((a, b) => Math.max(b.right - innerWidth, -b.left) - Math.max(a.right - innerWidth, -a.left))
+          .slice(0, 10);
+        const edgePseudo = [...document.querySelectorAll("body *")].map(element => {
+          const rect = element.getBoundingClientRect();
+          if (rect.left > 120 && rect.right < innerWidth - 120) return null;
+          const before = getComputedStyle(element, "::before");
+          const after = getComputedStyle(element, "::after");
+          const hasPseudo = pseudo => pseudo.content !== "none" && pseudo.content !== "normal" && pseudo.display !== "none";
+          if (!hasPseudo(before) && !hasPseudo(after)) return null;
+          return {
+            className: typeof element.className === "string" ? element.className : "",
+            id: element.id || "",
+            before: hasPseudo(before) ? { content: before.content, left: before.left, right: before.right, width: before.width, transform: before.transform } : null,
+            after: hasPseudo(after) ? { content: after.content, left: after.left, right: after.right, width: after.width, transform: after.transform } : null
+          };
+        }).filter(Boolean).slice(0, 18);
+        return {
+          scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+          viewportWidth: innerWidth,
+          rootOverflowX: getComputedStyle(document.documentElement).overflowX,
+          bodyOverflowX: getComputedStyle(document.body).overflowX,
+          offenders,
+          edgePseudo
+        };
+      })(),
       typography: (() => {
         const heading = document.querySelector("h1");
         const paragraph = document.querySelector(".page-lead,.hero-lead,main p:not(.eyebrow)");
