@@ -78,3 +78,12 @@ Les fichiers de police ne sont pas stockés dans le dépôt. La feuille de style
 - Les photos de la méthode proviennent de Wikimedia Commons ; licences et crédits sont indiqués sous la section. Vérifier les URL de média au contrôle visuel du Deploy Preview.
 
 - Médias confirmés : Student on the desk (Hajjare, CC BY-SA 4.0), Classmate Taking Notes While Instructor Explains Concept (Heidy Garcia, CC BY 4.0), Passport documents desk (Alex Robert, CC0), Student Listening During Study Session (Heidy Garcia, CC BY 4.0), Luggage awaiting loading at airport (Billy Hathorn, CC BY 3.0). Dimensions originales confirmées sur Wikimedia Commons, largeur supérieure à 1 800 px.
+
+
+## HEVAE V2.3 — typographie, profondeur et contenu
+- Satoshi est chargée sur toutes les pages publiques dans les graisses 400, 500, 600, 700, 800 et 900.
+- Les emphases de titres restent droites : aucun italique serif automatique. Les accents utilisent un dégradé bleu et une profondeur typographique discrète.
+- Palette renforcée vers les bleus profonds, les surfaces froides, les fonds bleu nuit et les halos cobalt.
+- Les zones claires utilisent des gradients froids, des reliefs, des ombres portées et des reflets internes ; les zones sombres reçoivent plusieurs couches lumineuses bleues.
+- Le contenu des pages Accueil, Études, Voyage, À propos et Contact a été développé pour expliciter le rôle, les étapes, les informations à préparer et les limites de l’accompagnement.
+- Le contrôle Chromium vérifie désormais le chargement des fichiers Satoshi, la graisse et le style des titres, les ombres, l’absence de débordement et les captures des cinq pages publiques.
