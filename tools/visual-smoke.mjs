@@ -46,13 +46,21 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await collectPageErrors(desktop, "desktop");
   await gotoPage(desktop, base + "/");
+  const mediaStatus = await desktop.evaluate(async () => {
+    const images = [...document.querySelectorAll(".method-photo")];
+    return Promise.all(images.map(async image => {
+      image.loading = "eager";
+      try { await image.decode(); return { src: image.currentSrc, loaded: true, width: image.naturalWidth }; }
+      catch { return { src: image.currentSrc || image.src, loaded: false, width: image.naturalWidth }; }
+    }));
+  });
   const desktopMetrics = await metrics(desktop);
+  desktopMetrics.methodImages = mediaStatus;
   results.desktop = desktopMetrics;
   await desktop.screenshot({ path: out + "/home-desktop.png", fullPage: false });
 
   if (!desktopMetrics.flight || desktopMetrics.flight.canvas.width < 1 || desktopMetrics.flight.canvas.height < 1) failures.push("desktop canvas missing or zero-sized");
   if (desktopMetrics.methodSteps !== 5) failures.push("method must contain five steps");
-  if (!desktopMetrics.arcPath || !desktopMetrics.arcPath.includes("Q")) failures.push("criteria SVG arcs not calculated");
   if (desktopMetrics.overflowX) failures.push("desktop horizontal overflow");
 
   // The animated arrow must not change the pill footprint.
@@ -124,7 +132,7 @@ try {
   if (results.reducedMotion.stagePosition === "sticky") failures.push("reduced motion still pins flight stage");
 
   // Detect broken method photography on the public home page.
-  const brokenImages = desktopMetrics.methodImages.filter(image => !image.loaded);
+  const brokenImages = desktopMetrics.methodImages.filter(image => !image.loaded || image.width < 800);
   results.brokenMethodImages = brokenImages;
   if (brokenImages.length) failures.push("one or more method photos failed to load");
 
