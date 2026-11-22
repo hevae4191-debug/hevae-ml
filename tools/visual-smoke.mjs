@@ -96,7 +96,7 @@ try {
     const rect = section.getBoundingClientRect();
     const documentTop = window.scrollY + rect.top;
     const target = documentTop + section.offsetHeight - innerHeight;
-    window.scrollTo(0, target);
+    window.scrollTo({ top: target, behavior: "instant" });
     return { documentTop, height: section.offsetHeight, target };
   });
   await desktop.waitForTimeout(350);
