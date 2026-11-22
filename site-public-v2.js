@@ -92,13 +92,22 @@
     var context = texture.getContext("2d");
     var pixels = context.createImageData(512, 160);
     var data = pixels.data;
+    var densityField = new Float32Array(512 * 160);
+    var thresholdShift = layer * .012;
     var far = layer === 0;
+
+    // Bake the base density once, then compare three cached samples toward the light.
     for (var y = 0; y < 160; y++) {
       for (var x = 0; x < 512; x++) {
-        var density = cloudDensity(x, y, layer, layer * .012);
-        var lightA = cloudDensity(x + 3, y - 2, layer, layer * .012);
-        var lightB = cloudDensity(x + 6, y - 4, layer, layer * .012);
-        var lightC = cloudDensity(x + 9, y - 6, layer, layer * .012);
+        densityField[y * 512 + x] = cloudDensity(x, y, layer, thresholdShift);
+      }
+    }
+    for (var py = 0; py < 160; py++) {
+      for (var px = 0; px < 512; px++) {
+        var density = densityField[py * 512 + px];
+        var lightA = densityField[Math.max(0, py - 2) * 512 + ((px + 3) % 512)];
+        var lightB = densityField[Math.max(0, py - 4) * 512 + ((px + 6) % 512)];
+        var lightC = densityField[Math.max(0, py - 6) * 512 + ((px + 9) % 512)];
         var relief = (density - lightA) * .48 + (density - lightB) * .34 + (density - lightC) * .18;
         var lit = clamp01(.43 + relief * 3.6);
         var hollow = clamp01(.55 - relief * 2.8);
@@ -113,7 +122,7 @@
         r += (crest[0] - r) * highlight;
         g += (crest[1] - g) * highlight;
         b += (crest[2] - b) * highlight;
-        var index = (y * 512 + x) * 4;
+        var index = (py * 512 + px) * 4;
         data[index] = r;
         data[index + 1] = g;
         data[index + 2] = b;
@@ -130,9 +139,11 @@
   function sizeFlightCanvas() {
     if (!flightCanvas || !flightCtx || !flightWindow) return;
     var rect = flightWindow.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    flightWidth = rect.width;
-    flightHeight = rect.height;
+    var layoutWidth = flightWindow.clientWidth || rect.width;
+    var layoutHeight = flightWindow.clientHeight || rect.height;
+    if (!layoutWidth || !layoutHeight) return;
+    flightWidth = layoutWidth;
+    flightHeight = layoutHeight;
     flightDpr = Math.min(window.devicePixelRatio || 1, 1.65);
     var width = Math.round(flightWidth * flightDpr);
     var height = Math.round(flightHeight * flightDpr);
@@ -260,9 +271,9 @@
 
     // A cool vertical veil is painted into the canvas behind the live HTML copy.
     var veil = ctx.createLinearGradient(0, 0, 0, h * .7);
-    veil.addColorStop(0, "rgba(3,12,42,.58)");
-    veil.addColorStop(.46, "rgba(5,17,51,.32)");
-    veil.addColorStop(.72, "rgba(5,17,51,0)");
+    veil.addColorStop(0, "rgba(3,12,42,.64)");
+    veil.addColorStop(.60, "rgba(5,17,51,.48)");
+    veil.addColorStop(.76, "rgba(5,17,51,0)");
     ctx.fillStyle = veil;
     ctx.fillRect(0, 0, w, h);
 
@@ -382,8 +393,7 @@
       if (methodLabel) methodLabel.textContent = methodTitles[best];
       if (methodTimecode) {
         var bounds = methodSection.getBoundingClientRect();
-        var travel = Math.max(1, methodSection.offsetHeight - window.innerHeight);
-        var progress = clamp01((window.innerHeight * .5 - bounds.top) / (methodSection.offsetHeight + window.innerHeight * .5));
+        var progress = clamp01((window.innerHeight * .5 - bounds.top) / Math.max(1, methodSection.offsetHeight));
         var frames = Math.round(progress * 24 * 60 * 60);
         var hours = Math.floor(frames / 86400);
         var minutes = Math.floor((frames % 86400) / 1440);
@@ -609,7 +619,10 @@
     });
 
     window.addEventListener("load", function () { ScrollTrigger.refresh(); }, { once: true });
-  } else if ("IntersectionObserver" in window) {
+  } else {
+    var criteriaFallback = document.querySelector(".criteria-steps");
+    if (criteriaFallback) initCriteriaArc(criteriaFallback, null, null);
+    if ("IntersectionObserver" in window) {
     // Graceful non-animated fallback: no content is hidden.
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -622,6 +635,7 @@
     document.querySelectorAll("[data-reveal],[data-image-reveal]").forEach(function (element) {
       observer.observe(element);
     });
+    }
   }
 
 
