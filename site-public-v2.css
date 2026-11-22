@@ -1327,3 +1327,356 @@ h1 em,h2 em,h3 em{font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-
   .flight-stage{--flight-window-height:min(77.99svh,calc((100vw - 38px)*1.433333))}
   .flight-copy{top:calc(50% - var(--flight-window-height)*.39);width:min(82%,calc(var(--flight-window-height)*.57))}
 }
+
+
+/* ==========================================================
+   HEVAE V2.3 — typographic system, chromatic depth and relief
+   ========================================================== */
+:root{
+  color-scheme:light;
+  --ink:#061d42;
+  --ink-deep:#020d24;
+  --blue:#075ee8;
+  --blue-electric:#267bff;
+  --blue-mid:#0a4fbb;
+  --paper:#edf3fb;
+  --ivory:#f8fbff;
+  --white:#ffffff;
+  --clay:#2d83ff;
+  --ochre:#a8caff;
+  --text:#172e4d;
+  --muted:#526b89;
+  --line:#d1dfef;
+  --line-dark:rgba(203,224,255,.18);
+  --display:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --container:1216px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{font-synthesis:none}
+body,button,input,select,textarea{
+  font-family:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(45,131,255,.055),transparent 28%),
+    linear-gradient(180deg,#f6f9ff 0%,#edf3fb 52%,#f8fbff 100%);
+  color:#1b3555;
+  font-size:16px;
+  font-weight:450;
+  letter-spacing:-.012em;
+}
+p{font-weight:450;letter-spacing:-.009em}
+h1,h2,h3,h4{
+  font-family:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:800;
+  letter-spacing:-.045em;
+  font-synthesis:none;
+}
+h1 em,h2 em,h3 em,h4 em,
+.page-hero h1 em,.home-hero h1 em,.about-hero h1 em,.contact-hero h1 em,
+.section-heading h2 em,.two-column-intro h2 em,.method-heading h2 em,
+.offer-grid h2 em,.faq-layout h2 em,.team-layout h2 em,.contact-aside h2 em{
+  font-family:"Satoshi","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-style:normal!important;
+  font-weight:800!important;
+  letter-spacing:-.045em;
+  background:linear-gradient(180deg,#338cff 0%,#0a63ed 48%,#0646aa 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(255,255,255,.4),0 3px 12px rgba(7,94,232,.2),0 10px 25px rgba(7,58,142,.09);
+}
+::selection{color:#fff;background:#075ee8}
+
+/* A dark, glass-like navigation bar makes the brand feel anchored. */
+.site-header{
+  background:rgba(2,13,36,.91);
+  border-bottom:1px solid rgba(141,186,255,.2);
+  box-shadow:0 12px 38px rgba(1,12,34,.2),inset 0 -1px 0 rgba(255,255,255,.035);
+  -webkit-backdrop-filter:blur(20px) saturate(1.35);
+  backdrop-filter:blur(20px) saturate(1.35);
+}
+.brand{color:#fff}
+.brand-name small{color:rgba(210,229,255,.62)}
+.primary-nav a{color:rgba(222,237,255,.68);font-weight:650}
+.primary-nav a:hover,.primary-nav a[aria-current=page]{color:#fff}
+.primary-nav a:after{background:linear-gradient(90deg,#8dbaff,#0a6cf5)}
+.portal-link{
+  border:1px solid rgba(173,207,255,.26);
+  background:linear-gradient(145deg,#1377ff 0%,#0751c4 56%,#063a8e 100%);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(0,82,204,.28),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 5px rgba(0,17,62,.34);
+}
+.portal-link:hover{background:linear-gradient(145deg,#3b91ff,#075ee8)}
+.mobile-nav summary{border-color:rgba(180,211,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.mobile-nav nav{background:#071a3a;border-color:rgba(141,186,255,.23);box-shadow:0 24px 55px rgba(0,8,26,.38)}
+.mobile-nav nav a{color:#eaf3ff;border-color:rgba(255,255,255,.1)}
+.mobile-nav nav a:last-child{color:#9fc7ff}
+
+/* Headlines are solid, upright Satoshi — no default italic serif treatment. */
+.home-hero h1,.about-hero h1,.contact-hero h1,.flight-copy h1{
+  font-family:"Satoshi","Inter",system-ui,sans-serif;
+  font-weight:800;
+  letter-spacing:-.055em;
+  line-height:.99;
+  text-shadow:0 1px 0 rgba(255,255,255,.17),0 3px 0 rgba(0,16,49,.22),0 10px 24px rgba(0,0,0,.38),0 0 36px rgba(39,123,255,.2);
+}
+.page-hero h1{
+  font-weight:800;
+  letter-spacing:-.055em;
+  color:#061d42;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 2px 0 rgba(6,29,66,.035),0 8px 19px rgba(6,48,107,.13),0 20px 38px rgba(4,37,89,.08);
+}
+.section-heading h2,.two-column-intro h2,.offer-grid h2,.faq-layout h2,.about-story-grid h2,.team-layout h2,.contact-aside h2,.method-heading h2{
+  font-weight:800;
+  letter-spacing:-.052em;
+  text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 0 rgba(6,29,66,.035),0 8px 20px rgba(4,37,89,.1),0 17px 35px rgba(4,37,89,.065);
+}
+.flight-copy h1 em,.home-hero h1 em,.about-hero h1 em,.contact-hero h1 em,
+.section-deep h1 em,.section-deep h2 em,.method-heading h2 em,.faq-premium h2 em{
+  background:linear-gradient(180deg,#fff 0%,#d7eaff 42%,#79b2ff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 1px 0 rgba(255,255,255,.17),0 3px 16px rgba(52,133,255,.28),0 10px 24px rgba(0,0,0,.22);
+}
+.flight-copy h1 em{font-weight:800!important;font-style:normal!important}
+.flight-copy h1{font-size:clamp(2.4rem,4.25vw,4.35rem)}
+
+/* Copy has body weight and line length, not washed-out placeholder grey. */
+.hero-lead,.page-lead{
+  font-size:clamp(1.02rem,1.25vw,1.17rem);
+  font-weight:500;
+  line-height:1.82;
+  letter-spacing:-.012em;
+  text-shadow:0 1px 12px rgba(0,11,39,.18);
+}
+.page-lead{color:#435e7e}
+.section-heading>p,.section-heading-split>p,.body-copy p,
+.feature-copy p:not(.feature-index),.two-column-intro .body-copy p,
+.approach-list p,.steps-list p,.destination-row p,.travel-brief-list p,
+.travel-services p,.team-list p,.organization-main p,.contact-aside>p{
+  color:#4b6380;
+  font-size:.96rem;
+  font-weight:450;
+  line-height:1.9;
+  text-shadow:0 .5px 0 rgba(255,255,255,.72);
+}
+.body-copy p{max-width:680px}
+.method-heading>p:last-child,.method-step>p{
+  color:rgba(235,244,255,.78);
+  text-shadow:0 1px 7px rgba(0,0,0,.18);
+}
+.method-step.is-active>p{color:rgba(247,251,255,.92)}
+.method-step .method-deliverable{color:#e1eeff}
+.faq-premium .faq-list details p{color:rgba(247,251,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.18)}
+
+/* Layered blue lighting turns flat sections into dimensional surfaces. */
+.home-hero.flight-hero{
+  background:
+    radial-gradient(ellipse 65% 52% at 50% 2%,rgba(32,108,233,.34),transparent 72%),
+    radial-gradient(ellipse 44% 76% at 0% 56%,rgba(9,72,169,.22),transparent 75%),
+    radial-gradient(ellipse 46% 62% at 100% 85%,rgba(26,96,204,.22),transparent 72%),
+    linear-gradient(145deg,#010919 0%,#03132f 35%,#061d49 66%,#020d24 100%);
+}
+.flight-stage{
+  background:
+    radial-gradient(ellipse 60% 65% at 50% 42%,rgba(29,102,224,.23),transparent 73%),
+    radial-gradient(ellipse 36% 55% at 15% 90%,rgba(19,75,166,.21),transparent 75%),
+    linear-gradient(180deg,#020b21 0%,#04183d 57%,#020d24 100%);
+}
+.section-paper{
+  background:
+    radial-gradient(ellipse 33% 50% at 0% 0%,rgba(72,142,244,.11),transparent 100%),
+    radial-gradient(ellipse 35% 50% at 100% 94%,rgba(36,114,226,.08),transparent 100%),
+    linear-gradient(135deg,#f8fbff 0%,#edf4fc 48%,#f6f9ff 100%);
+}
+.section-ivory{
+  background:
+    radial-gradient(ellipse 42% 60% at 96% 5%,rgba(80,150,246,.12),transparent 100%),
+    radial-gradient(ellipse 35% 50% at 2% 95%,rgba(74,130,218,.075),transparent 100%),
+    linear-gradient(145deg,#fff 0%,#f4f8ff 54%,#eaf2fc 100%);
+}
+.intro-band{
+  background:
+    radial-gradient(ellipse at 8% 15%,rgba(67,138,234,.11),transparent 34%),
+    linear-gradient(115deg,#fff,#edf4ff 55%,#e3efff);
+  border-bottom:1px solid #cbdcf1;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.86);
+}
+.section-deep,.method-section{
+  background:
+    radial-gradient(ellipse 46% 58% at 10% 0%,rgba(27,100,220,.35),transparent 100%),
+    radial-gradient(ellipse 43% 60% at 95% 85%,rgba(17,78,173,.25),transparent 100%),
+    linear-gradient(145deg,#01091c 0%,#031638 42%,#061f4d 72%,#020d24 100%);
+}
+.faq-premium{
+  background-color:#020d24;
+  background-image:
+    radial-gradient(ellipse 34% 52% at 13% 21%,rgba(18,100,232,.56),transparent 100%),
+    radial-gradient(ellipse 38% 52% at 90% 25%,rgba(65,91,205,.46),transparent 100%),
+    radial-gradient(ellipse 44% 50% at 50% 105%,rgba(10,77,180,.54),transparent 100%),
+    radial-gradient(circle,rgba(198,222,255,.32) .65px,transparent .9px);
+  background-size:auto,auto,auto,14px 14px;
+}
+.closing-section{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 32% 120% at 100% 0%,rgba(122,184,255,.31),transparent 100%),
+    radial-gradient(ellipse 35% 100% at 0% 100%,rgba(2,34,98,.35),transparent 100%),
+    linear-gradient(115deg,#052b6b 0%,#075ee8 48%,#063b9b 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -18px 45px rgba(1,20,69,.2);
+}
+.closing-grid h2{
+  font-weight:800;
+  text-shadow:0 1px 0 rgba(255,255,255,.14),0 4px 0 rgba(2,31,91,.23),0 12px 28px rgba(0,13,47,.32);
+}
+.page-hero,.page-hero-travel{
+  background:
+    radial-gradient(ellipse 34% 52% at 95% 10%,rgba(61,134,239,.2),transparent 100%),
+    radial-gradient(ellipse 28% 54% at 4% 100%,rgba(60,121,212,.1),transparent 100%),
+    linear-gradient(135deg,#fafdff 0%,#eef5ff 58%,#e3efff 100%);
+}
+.about-hero,.contact-hero{
+  background:
+    radial-gradient(ellipse 46% 100% at 100% 0%,rgba(45,131,255,.35),transparent 100%),
+    radial-gradient(ellipse 44% 85% at 0% 100%,rgba(12,71,166,.4),transparent 100%),
+    linear-gradient(135deg,#010b20 0%,#041b43 48%,#062d6e 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -20px 55px rgba(0,0,0,.22);
+}
+.page-hero-visual,.hero-image,.travel-visual{
+  perspective:1200px;
+  filter:drop-shadow(0 28px 32px rgba(4,31,76,.18));
+}
+.page-hero-visual img,.hero-image img,.feature-visual img{
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 2px 4px rgba(5,33,81,.08),0 14px 30px rgba(3,31,80,.15),0 34px 65px rgba(3,31,80,.13),inset 0 1px 0 rgba(255,255,255,.8);
+  transform:perspective(1200px) rotateY(-1.2deg) translateZ(0);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s ease;
+}
+.page-hero-visual:hover img,.hero-image:hover img,.feature-visual:hover img{
+  transform:perspective(1200px) rotateY(0) translateY(-5px) translateZ(8px);
+  box-shadow:0 5px 10px rgba(5,33,81,.1),0 25px 48px rgba(3,31,80,.22),0 48px 80px rgba(3,31,80,.14);
+}
+.feature-row{border-color:rgba(12,54,111,.15)}
+.feature-row+.feature-row{border-color:rgba(12,54,111,.15)}
+.feature-copy h3,.steps-list h3,.destination-row h3,.method-step h3{
+  font-weight:800;
+  text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 10px rgba(4,39,95,.12);
+}
+.approach-list li,.steps-list li,.study-criteria-list article,.travel-brief-list>div,
+.travel-services>article,.team-list>article,.organization-facts>div,.contact-direct>div,
+.offer-panel,.contact-form,.portal-detail{
+  border:1px solid rgba(25,79,153,.12);
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.98),rgba(232,241,253,.92)),
+    #f4f8ff;
+  box-shadow:0 2px 3px rgba(4,32,78,.035),0 12px 25px rgba(4,37,89,.075),0 28px 45px rgba(4,37,89,.055),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(31,95,183,.04);
+}
+.approach-list li,.steps-list li,.study-criteria-list article{
+  border-radius:16px;
+  padding:24px 22px;
+  margin-bottom:12px;
+}
+.approach-list,.steps-list{border-top:0}
+.approach-list li:last-child,.steps-list li:last-child{border-bottom:0}
+.study-criteria-list article{transition:transform .35s ease,box-shadow .35s ease}
+.study-criteria-list article:hover,.steps-list li:hover,.approach-list li:hover{
+  transform:translateY(-4px);
+  box-shadow:0 5px 8px rgba(4,32,78,.06),0 24px 42px rgba(4,37,89,.13),inset 0 1px 0 #fff;
+}
+.destination-row{
+  border-bottom:1px solid rgba(22,68,135,.16);
+  transition:padding .3s ease,background .3s ease;
+}
+.destination-row:hover{
+  padding-inline:18px;
+  background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(224,238,255,.56));
+}
+.offer-panel{
+  border-radius:22px;
+  border-color:rgba(31,102,202,.2);
+  box-shadow:0 6px 12px rgba(3,30,75,.055),0 28px 65px rgba(3,30,75,.13),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.58);
+}
+.contact-form{
+  border-radius:24px;
+  padding:clamp(24px,4vw,42px);
+  box-shadow:0 10px 20px rgba(3,30,75,.06),0 34px 74px rgba(3,30,75,.15),inset 0 1px 0 #fff;
+}
+.contact-direct{
+  border-radius:22px;
+  padding:clamp(22px,3.4vw,34px);
+  background:linear-gradient(145deg,rgba(7,35,84,.7),rgba(3,15,40,.52));
+  border:1px solid rgba(174,209,255,.24);
+  box-shadow:0 25px 60px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -12px 35px rgba(0,7,26,.22);
+}
+.contact-direct span{color:#a9c9f4}
+.contact-direct a,.contact-direct strong{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.22)}
+
+/* Elevation on fine detail text: legibility first, depth second. */
+.eyebrow,.feature-index,.criteria-index,.destination-label,.offer-label{
+  color:#075ee8;
+  font-weight:850;
+  letter-spacing:.16em;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 3px 10px rgba(7,94,232,.12);
+}
+.eyebrow-light,.method-section .eyebrow,.faq-premium .eyebrow,.closing-grid .eyebrow{
+  color:#bcd8ff;
+  text-shadow:0 1px 8px rgba(0,0,0,.22),0 0 18px rgba(66,145,255,.28);
+}
+.feature-index span,.intro-facts span,.footer-brand>p,.footer-column a,.footer-column span{
+  text-shadow:0 1px 8px rgba(3,21,52,.1);
+}
+.body-copy p strong,.section p strong{color:#0a397f;font-weight:750}
+.hero-footnote,.flight-window-bottom,.viewfinder-topline,.viewfinder-bottomline{letter-spacing:.15em}
+.button{font-family:"Satoshi","Inter",system-ui,sans-serif;font-weight:750;letter-spacing:-.005em}
+.button-dark,.button-accent,.portal-link{
+  box-shadow:0 8px 18px rgba(1,27,75,.16),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -2px 5px rgba(1,17,48,.14);
+}
+.text-link{font-weight:750;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.criteria-step h3{
+  font-weight:800;
+  text-shadow:0 1px 0 #fff,0 4px 14px rgba(4,39,95,.13);
+}
+.criteria-step p{color:#385371;font-weight:450;line-height:1.83;text-shadow:0 .5px 0 rgba(255,255,255,.85)}
+.criteria-dot{box-shadow:0 0 0 5px rgba(10,108,245,.16),0 4px 14px rgba(10,108,245,.3),inset 0 1px 0 #fff}
+.method-viewfinder{box-shadow:0 18px 30px rgba(0,0,0,.26),0 35px 90px rgba(0,0,0,.3),0 0 0 7px rgba(255,255,255,.045),inset 0 1px 0 rgba(255,255,255,.28)}
+.method-step.is-active{
+  border:1px solid rgba(150,196,255,.25);
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -14px 30px rgba(0,10,35,.15);
+}
+.verre{
+  --glass-opacity:.16;
+  --glass-blur:25px;
+  border-color:rgba(187,214,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.07),0 9px 20px rgba(0,7,28,.16),0 24px 50px rgba(0,7,28,.2);
+}
+.faq-premium .faq-list details{background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(111,163,236,.065));box-shadow:0 12px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.19)}
+.faq-premium .faq-list summary{font-weight:700;letter-spacing:-.018em}
+.site-footer{
+  background:
+    radial-gradient(ellipse 34% 90% at 100% 0%,rgba(15,77,172,.28),transparent 100%),
+    linear-gradient(135deg,#010918,#031638 70%,#020d24);
+}
+.site-footer .footer-column h2{color:#a9ccff}
+@media(max-width:860px){
+  .site-header .primary-nav{background:transparent}
+  .flight-copy h1{font-size:clamp(2.1rem,6vw,3.5rem)}
+  .body-copy p,.section-heading>p,.section-heading-split>p{font-size:.94rem}
+}
+@media(max-width:620px){
+  .body-copy p,.section-heading>p,.section-heading-split>p{font-size:.91rem;line-height:1.82}
+  .home-hero h1,.about-hero h1,.contact-hero h1,.flight-copy h1{letter-spacing:-.045em}
+  .page-hero h1{letter-spacing:-.045em}
+  .contact-form{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-hero-visual img,.hero-image img,.feature-visual img,.study-criteria-list article{transition:none}
+  .study-criteria-list article:hover,.steps-list li:hover,.approach-list li:hover,.page-hero-visual:hover img,.hero-image:hover img,.feature-visual:hover img{transform:none}
+}
