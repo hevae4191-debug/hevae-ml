@@ -424,7 +424,24 @@ try {
   if (await reduced.locator("[data-catalogue-card]:visible").count() !== 3) failures.push("reduced-motion catalogue filter does not work without animation");
   if (!(await reduced.locator("[data-catalogue-status]").innerText()).includes("études en Russie")) failures.push("reduced-motion catalogue status is not updated");
 
-  // Detect broken method photography on the public home page.
+    // The catalogue must remain usable when every GSAP CDN script is unavailable.
+  const noGsap = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  await noGsap.route("**/gsap@3.15.0/dist/**", route => route.abort());
+  await gotoPage(noGsap, base + "/");
+  results.noGsap = await noGsap.evaluate(() => ({
+    gsapMissing: !window.gsap,
+    catalogueButtonsVisible: [...document.querySelectorAll("[data-catalogue-filter]")].every(button => !button.hidden),
+    titleVisible: !!document.querySelector("[data-title-reveal]") && getComputedStyle(document.querySelector("[data-title-reveal]")).visibility !== "hidden"
+  }));
+  if (!results.noGsap.gsapMissing) failures.push("GSAP CDN block did not remove GSAP");
+  if (!results.noGsap.catalogueButtonsVisible) failures.push("catalogue controls remain hidden without GSAP");
+  if (!results.noGsap.titleVisible) failures.push("title does not fall back to static text without GSAP");
+  await noGsap.locator('[data-catalogue-filter="mobilite"]').click();
+  if (await noGsap.locator("[data-catalogue-card]:visible").count() !== 3) failures.push("catalogue filter does not work without GSAP");
+  if (!(await noGsap.locator("[data-catalogue-status]").innerText()).includes("mobilité et formalités")) failures.push("catalogue status does not update without GSAP");
+  await noGsap.close();
+
+// Detect broken method photography on the public home page.
   const brokenImages = desktopMetrics.methodImages.filter(image => !image.loaded || image.width < 800);
   results.brokenMethodImages = brokenImages;
   if (brokenImages.length) failures.push("one or more method photos failed to load");
