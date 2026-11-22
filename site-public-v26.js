@@ -222,16 +222,16 @@
 
             timeline.from(self.lines, {
               yPercent: 105,
-              duration: 0.82,
-              stagger: 0.12,
+              duration: 0.68,
+              stagger: 0.07,
               ease: "power3.out"
             });
             timeline.from(self.words, {
               opacity: 0.22,
-              duration: 0.38,
-              stagger: 0.014,
+              duration: 0.28,
+              stagger: 0.01,
               ease: "none"
-            }, "-=0.24");
+            }, "-=0.18");
             return timeline;
           }
         });
