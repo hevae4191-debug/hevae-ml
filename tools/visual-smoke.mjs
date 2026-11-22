@@ -53,6 +53,24 @@ async function metrics(page) {
           imageShadow: image && getComputedStyle(image).boxShadow
         };
       })(),
+      header: (() => {
+        const header = document.querySelector(".site-header");
+        const nav = document.querySelector(".primary-nav a");
+        return {
+          compact: header && header.classList.contains("is-solide"),
+          background: header && getComputedStyle(header).backgroundColor,
+          navColor: nav && getComputedStyle(nav).color
+        };
+      })(),
+      contactPanel: (() => {
+        const panel = document.querySelector(".contact-direct");
+        const row = panel && panel.querySelector(":scope > div");
+        return {
+          panelBackground: panel && getComputedStyle(panel).backgroundColor,
+          rowBackground: row && getComputedStyle(row).backgroundColor,
+          rowShadow: row && getComputedStyle(row).boxShadow
+        };
+      })(),
       flight: flight ? {
         width: Math.round(flight.getBoundingClientRect().width),
         height: Math.round(flight.getBoundingClientRect().height),
@@ -185,6 +203,8 @@ try {
     if (Number(pageMetrics.typography.headingWeight) < 700) failures.push(item.name + " heading weight below 700");
     if (!pageMetrics.typography.headingShadow || pageMetrics.typography.headingShadow === "none") failures.push(item.name + " heading has no text depth");
     if (pageMetrics.typography.loadedSatoshiFaces < 1) failures.push(item.name + " Satoshi font files did not load");
+    if (pageMetrics.header.compact && pageMetrics.header.background === "rgb(255, 255, 255)") failures.push(item.name + " compact header turned white behind white navigation");
+    if (item.name === "contact" && pageMetrics.contactPanel.rowBackground !== "rgba(0, 0, 0, 0)") failures.push("contact details row has a conflicting opaque tile background");
     await page.close();
   }
 
