@@ -665,3 +665,24 @@ main h3 em{
   font-weight:inherit;
   text-shadow:0 6px 18px rgba(7,94,232,.12);
 }
+
+
+/* Keep the title dimensional without casting a second, ghost-like text silhouette. */
+main h1[data-title-reveal]{
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.14),
+    0 3px 9px rgba(0,12,35,.18),
+    0 12px 25px rgba(0,12,35,.12);
+}
+main h1[data-title-reveal] em{
+  text-shadow:0 2px 9px rgba(39,123,255,.16);
+}
+main .flight-copy h1[data-title-reveal]{
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.13),
+    0 3px 9px rgba(0,12,35,.19),
+    0 12px 24px rgba(0,12,35,.13);
+}
+main .flight-copy h1[data-title-reveal] em{
+  text-shadow:0 2px 9px rgba(39,123,255,.16);
+}
