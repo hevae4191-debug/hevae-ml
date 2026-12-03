@@ -1,0 +1,128 @@
+/* HEVAE ML — Design system v8 (étape 1)
+   Une seule source de vérité : couleurs, typographie, rayons, profondeur.
+   Chargé en dernier : il remplace les valeurs des anciennes couches sans toucher à la logique. */
+
+:root{
+  /* Bleu HEVAE, avec de la profondeur */
+  --abyss:#030d22;
+  --navy-2:#061a3d;
+  --navy:#0a2a5e;
+  --cobalt:#0a6cf5;
+  --blue:#0a6cf5;
+  --blue-2:#3b8cff;
+  --sky:#8fcbff;
+  --blue-soft:#eaf3ff;
+  --paper:#f3f7fd;
+  --bg:#f3f7fd;
+  --ink:#0b1e3b;
+  --muted:#5b6f8a;
+  --line:#d9e4f2;
+
+  /* Typographie */
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* Rayons hiérarchisés : petit, carte, grand panneau */
+  --r-sm:10px;
+  --r-md:18px;
+  --r-lg:30px;
+  --radius:18px;
+  --radius-sm:10px;
+
+  /* Ombres en deux couches : contact + diffusion */
+  --shadow-sm:0 1px 2px rgba(6,26,61,.06),0 6px 16px rgba(6,26,61,.06);
+  --shadow-md:0 2px 4px rgba(6,26,61,.05),0 18px 40px -8px rgba(6,26,61,.16);
+  --shadow-lg:0 4px 8px rgba(6,26,61,.06),0 40px 80px -16px rgba(6,26,61,.28);
+  --glow:0 0 0 1px rgba(143,203,255,.18),0 24px 60px -12px rgba(10,108,245,.45);
+
+  /* Surfaces profondes */
+  --deep:radial-gradient(1100px 520px at 12% -10%,rgba(59,140,255,.34),transparent 60%),
+         radial-gradient(900px 480px at 100% 110%,rgba(143,203,255,.16),transparent 55%),
+         linear-gradient(165deg,#0a2a5e 0%,#061a3d 55%,#030d22 100%);
+  --glass:rgba(255,255,255,.07);
+  --glass-line:rgba(255,255,255,.16);
+}
+
+/* ——— Base ——— */
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body h1,body h2,body h3,body .brand-copy strong{font-family:var(--font-display);letter-spacing:-.022em;font-optical-sizing:auto}
+body h1{font-weight:800;line-height:1.02}
+body h2{font-weight:700;line-height:1.08}
+body h3{font-weight:650;line-height:1.2}
+body p{line-height:1.65;max-width:68ch}
+body h1 em,body h2 em{font-style:normal;font-weight:500;color:var(--blue-2)}
+body .section-dark h2 em,body .section-blue h2 em,body .hero-section h1 em,body .cta-section h2 em{color:var(--sky)}
+
+/* Étiquettes : phrase normale, plus de majuscules espacées */
+body .eyebrow,body .eyebrow-dark{text-transform:none;letter-spacing:0;font-weight:600;font-size:.88rem}
+
+/* Focus clavier visible partout */
+body :focus-visible{outline:3px solid var(--blue-2);outline-offset:3px;border-radius:6px}
+
+/* ——— En-tête en verre ——— */
+body .site-header{background:rgba(243,247,253,.72);backdrop-filter:saturate(1.6) blur(20px);-webkit-backdrop-filter:saturate(1.6) blur(20px)}
+body .site-header.scrolled{box-shadow:0 1px 0 var(--line),0 16px 40px -20px rgba(6,26,61,.25)}
+
+/* ——— Boutons ——— */
+body .btn{font-family:var(--font-body);font-weight:700;font-size:.9rem;min-height:48px;padding:0 22px;transition:transform .2s,box-shadow .2s,background .2s}
+body .btn-primary{background:linear-gradient(180deg,#2d82ff 0%,#0a6cf5 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -6px rgba(10,108,245,.55)}
+body .btn-primary:hover{background:linear-gradient(180deg,#4a95ff 0%,#0a6cf5 100%);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 30px -6px rgba(10,108,245,.6)}
+body .btn-light,body .btn-outline{background:rgba(255,255,255,.9);border-color:var(--line);box-shadow:var(--shadow-sm)}
+
+/* ——— Sections : rythme par la matière, pas par la répétition ——— */
+body .section{position:relative;padding-block:clamp(72px,10vw,128px)}
+body .section-white{background:#fff}
+body .section-light{background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
+body .section-soft{background:linear-gradient(180deg,var(--paper) 0%,#e8f0fb 100%)}
+body .section-dark,body .section-blue,body .partner-section,body .cta-section{background:var(--deep);color:#e8f1ff;isolation:isolate}
+body .section-dark::after,body .section-blue::after,body .partner-section::after,body .cta-section::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(143,203,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(143,203,255,.07) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
+body .section-dark h2,body .section-blue h2,body .partner-section h2,body .cta-section h2{color:#fff}
+body .section-dark p,body .section-blue p,body .partner-section p,body .cta-section p{color:rgba(232,241,255,.78)}
+
+/* ——— Cartes : trois niveaux de profondeur ——— */
+body .journey-card,body .service-card,body .tourism-card,body .team-card,body .info-card,body .entity-fact,body .faq-item,body .testimonial-placeholder{
+  background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);
+  border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:inset 0 1px 0 #fff,var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s,border-color .35s}
+body .service-card:hover,body .tourism-card:hover,body .team-card:hover,body .journey-card:hover{
+  transform:translateY(-4px);border-color:#b9d2f2;box-shadow:inset 0 1px 0 #fff,var(--shadow-md)}
+body .city-card{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+body .portal-panel{border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+
+/* Cartes sur fond sombre : verre dépoli */
+body .section-dark .info-card,body .section-dark .portal-panel,body .section-blue .info-card,body .partner-section .info-card,body .cta-section .info-card{
+  background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glow);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+
+/* Icônes : petites pastilles lumineuses */
+body .journey-icon,body .feature-icon,body .quick-action-icon{
+  border-radius:var(--r-sm);color:#fff;
+  background:linear-gradient(145deg,#3b8cff,#0a4fc4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -6px rgba(10,108,245,.55)}
+
+/* Étapes du parcours : le seul vrai numéro de séquence du site */
+body .journey-number{font-family:var(--font-display);font-weight:800;letter-spacing:-.04em;color:rgba(10,108,245,.14)}
+
+/* ——— FAQ ——— */
+body .faq-item{border-radius:var(--r-md)}
+body .faq-trigger{font-family:var(--font-display);font-weight:600}
+
+/* ——— Pied de page ——— */
+body .site-footer{background:linear-gradient(180deg,#061a3d,#030d22);color:rgba(232,241,255,.78)}
+
+/* ——— Mouvement : réduit si la personne le demande ——— */
+@media (prefers-reduced-motion:reduce){
+  body .journey-card,body .service-card,body .tourism-card,body .team-card,body .btn{transition:none}
+  body .service-card:hover,body .tourism-card:hover,body .team-card:hover,body .journey-card:hover,body .btn-primary:hover{transform:none}
+}
+
+/* ——— Mobile : on allège la matière ——— */
+@media (max-width:720px){
+  body .section-dark::after,body .section-blue::after,body .partner-section::after,body .cta-section::after{background-size:40px 40px}
+  body .section-dark .info-card,body .section-dark .portal-panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.1)}
+}
