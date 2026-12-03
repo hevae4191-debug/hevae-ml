@@ -240,22 +240,22 @@
   var heroTitle=qs('#heroTitle'), heroLead=qs('#heroLead'), heroEyebrow=qs('#heroEyebrow'), heroPrimary=qs('#heroPrimaryCta'), heroSecondary=qs('#heroSecondaryCta'), heroMeta=qs('#heroMeta');
   var heroCopy={
     study:{
-      eyebrow:'Mali → Russie · accompagnement structuré',
-      title:'Votre projet d\'études.<br><em>Un parcours</em> géré de bout en bout.',
-      lead:'HEVAE ML transforme une démarche complexe en un parcours lisible : orientation, dossier, admission, visa, départ et suivi étudiant.',
+      eyebrow:'Mali → Russie · de l’orientation à l’installation',
+      title:'Étudier en Russie.<br><em>Un parcours clair,</em> de l’orientation à l’arrivée.',
+      lead:'HEVAE ML vous accompagne depuis Bamako : choix de la filière et de la ville, constitution du dossier, admission, visa, préparation du départ et premiers repères sur place. Un conseiller à votre écoute, une feuille de route claire et un espace en ligne pour suivre chaque étape.',
       primary:'Construire mon dossier <i class="fa-solid fa-arrow-right"></i>',
       secondary:'<i class="fa-regular fa-circle-play"></i> Voir comment ça marche',
       secondaryHref:'#parcours',
-      meta:['Un interlocuteur','Une feuille de route','Un espace de suivi']
+      meta:['Un conseiller dédié','Une feuille de route en 9 étapes','Un espace de suivi en ligne']
     },
     tourism:{
       eyebrow:'Mali · tourisme & voyage · projet sur mesure',
-      title:'Votre prochain voyage.<br><em>Une expérience</em> pensée avec vous.',
-      lead:'HEVAE vous aide à structurer un projet de voyage ou de tourisme : destination, dates, rythme, besoins pratiques et mise en relation.',
+      title:'Votre prochain voyage.<br><em>Une organisation</em> pensée avec vous.',
+      lead:'Destination, dates, budget, rythme, besoins pratiques : HEVAE vous aide à structurer votre projet de voyage ou de séjour et à le mettre en relation avec les bons interlocuteurs, avec un suivi simple et un contact direct.',
       primary:'Parler de mon voyage <i class="fa-solid fa-arrow-right"></i>',
       secondary:'<i class="fa-solid fa-earth-africa"></i> Découvrir l’offre tourisme',
       secondaryHref:'#tourisme',
-      meta:['Une demande claire','Des options à étudier','Un contact direct']
+      meta:['Une demande bien cadrée','Des options à comparer','Un contact direct']
     }
   };
   function setHeroMode(mode,initial){

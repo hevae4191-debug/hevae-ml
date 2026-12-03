@@ -268,3 +268,73 @@ body .portal-preview{display:grid;justify-items:center;align-content:center;gap:
 
 /* Petits libellés des cartes : phrase normale */
 body .info-card small,body .entity-fact small,body .entity-fact span{text-transform:none;letter-spacing:0}
+
+/* ═══════════ ÉTAPE 4 — Lisibilité, menu, fond vivant ═══════════ */
+
+/* Menu : le bouton hamburger va à droite */
+body .nav-wrap{display:flex;align-items:center;gap:12px}
+body .menu-btn{margin-left:auto;flex:none}
+@media (max-width:1024px){body .nav-wrap .brand{flex:1 1 auto;min-width:0}}
+
+/* Titres : plus d'italique, espacement lisible (on bat les anciennes règles) */
+body h1 em,body h2 em,body h3 em,body .hero-content h1 em{font-style:normal!important;font-weight:500!important}
+body .hero-content h1{letter-spacing:-.028em!important;word-spacing:.05em;line-height:1.04!important}
+body .hero-content h1 em::after{display:none!important}
+body .hero-content h1 em{color:var(--sky)!important}
+body .hero-section .eyebrow{text-transform:none!important;letter-spacing:0!important}
+
+/* Textes qui débordent : on casse proprement, partout */
+body h1,body h2,body h3,body p,body li,body small,body strong,body span{overflow-wrap:break-word}
+body .container *{min-width:0}
+body img,body svg,body video{max-width:100%}
+@media (max-width:520px){
+  body .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:10px}
+  body .hero-meta{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;font-size:.82rem!important}
+  body .hero-meta span{white-space:normal}
+  body .hero-status-rail{grid-template-columns:1fr!important}
+  body .hero-content h1{font-size:clamp(2.35rem,10.5vw,3.2rem)!important}
+}
+
+/* Petits libellés des cartes : phrase normale */
+body .entity-fact small,body .quick-action small,body .hero-status-rail small{text-transform:none!important;letter-spacing:0!important}
+
+/* ——— Fond vivant : il bouge avec le scroll ——— */
+.hv-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hv-bg i{position:absolute;border-radius:50%;will-change:transform}
+.hv-bg i:nth-child(1){width:78vmax;height:78vmax;left:-30vmax;top:-26vmax;
+  background:radial-gradient(circle,rgba(10,108,245,.24),transparent 62%);
+  transform:translate3d(calc(var(--sp,0)*46vw),calc(var(--sp,0)*70vh),0)}
+.hv-bg i:nth-child(2){width:64vmax;height:64vmax;right:-26vmax;top:6vh;
+  background:radial-gradient(circle,rgba(143,203,255,.42),transparent 62%);
+  transform:translate3d(calc(var(--sp,0)*-34vw),calc(var(--sp,0)*-26vh),0)}
+.hv-bg i:nth-child(3){width:56vmax;height:56vmax;left:18vw;bottom:-28vmax;
+  background:radial-gradient(circle,rgba(86,70,214,.20),transparent 62%);
+  transform:translate3d(calc(var(--sp,0)*-30vw),calc(var(--sp,0)*-44vh),0)}
+@media (max-width:760px){.hv-bg i:nth-child(3){display:none}}
+
+/* Sections claires translucides : le fond se devine derrière */
+body .section-white{background:rgba(255,255,255,.74)}
+body .section-light{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(243,247,253,.55))}
+body .section-soft{background:linear-gradient(180deg,rgba(243,247,253,.62),rgba(226,236,250,.78))}
+
+/* Sections sombres : la grille glisse avec le scroll, une lueur suit */
+body .section-dark::after,body .section-blue::after,body .partner-section::after,body .cta-section::after{
+  background-position:0 calc(var(--sy,0)*-.14px),calc(var(--sy,0)*.05px) 0}
+body .section-dark::before,body .section-blue::before,body .partner-section::before,body .cta-section::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:60vmax;height:60vmax;right:-20vmax;top:-18vmax;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,140,255,.34),transparent 62%);
+  transform:translate3d(0,calc(var(--sy,0)*.05px),0)}
+
+/* Mots d'accent dans les titres : ils passent à la ligne comme le reste du texte */
+body h1 em,body h2 em,body h3 em{white-space:normal!important;max-width:100%}
+body .hero-section .eyebrow::after{display:none!important}
+
+/* ——— Repères chiffrés (À propos) ——— */
+body .hv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(32px,5vw,56px)}
+body .hv-stat{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,3vw,30px);border-radius:var(--r-md);color:#e8f1ff;overflow:hidden;
+  background:var(--deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--shadow-md)}
+body .hv-stat strong{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff}
+body .hv-stat>span{font-size:.95rem;line-height:1.45;color:rgba(232,241,255,.8)}
+@media (max-width:760px){body .hv-stats{grid-template-columns:1fr}body .hv-stat{flex-direction:row;align-items:center;gap:16px}body .hv-stat strong{flex:none;min-width:84px;font-size:2.2rem}}
+
+body .hv-stat .hv-count{font:inherit;color:inherit;letter-spacing:inherit}

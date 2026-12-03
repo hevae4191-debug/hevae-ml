@@ -3,9 +3,45 @@
    titres mot par mot, textes en fondu, cartes en cascade, photos en révélation.
    Si le script échoue ou si l'appareil demande moins de mouvement, tout reste visible. */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fond vivant : trois halos qui se déplacent avec la progression du scroll
+  const bg = document.createElement('div');
+  bg.className = 'hv-bg';
+  bg.setAttribute('aria-hidden', 'true');
+  bg.innerHTML = '<i></i><i></i><i></i>';
+  document.body.prepend(bg);
+  if (!reduce) {
+    let ticking = false;
+    const update = () => {
+      const max = Math.max(1, root.scrollHeight - innerHeight);
+      root.style.setProperty('--sp', Math.min(1, scrollY / max).toFixed(4));
+      root.style.setProperty('--sy', String(Math.round(scrollY)));
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  // Compteurs : les chiffres montent jusqu'à leur valeur quand on les voit
+  const counters = $$('.hv-count[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+      cio.unobserve(el);
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        el.textContent = v + (k === 1 ? suf : '');
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => { el.textContent = '0'; cio.observe(el); });
 
   function splitWords(el) {
     if (el.dataset.hvSplit) return;
@@ -54,7 +90,7 @@
     });
 
     // 2. Cartes : cascade, avec une direction d'entrée différente selon la colonne
-    const cardSel = '.journey-card,.service-card,.tourism-card,.team-card,.info-card,.faq-item,.price-box,.partner-card,.testimonial-placeholder,.check-item,.entity-fact,.study-field,.tourism-field';
+    const cardSel = '.journey-card,.service-card,.tourism-card,.team-card,.info-card,.hv-stat,.faq-item,.price-box,.partner-card,.testimonial-placeholder,.check-item,.entity-fact,.study-field,.tourism-field';
     const seen = new Map();
     $$(cardSel).forEach((c) => {
       if (c.closest('.hero-section')) return;
