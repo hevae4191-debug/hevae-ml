@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="public-v74.css?v=7.4.0">
   <link rel="stylesheet" href="public-v741.css?v=7.4.2">
   <link rel="stylesheet" href="public-v743.css?v=7.4.3">
-  <link rel="stylesheet" href="hevae-design.css?v=8.0.0">
+  <link rel="stylesheet" href="hevae-design.css?v=8.1.0">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -168,44 +168,27 @@
         </div>
 
         <div class="portal-preview reveal delay-1" aria-label="Aperçu de l'Espace Étudiant">
-          <div class="portal-window">
-            <div class="portal-top">
-              <div class="portal-brand"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" alt=""><span>HEVAE <b>PORTAIL</b></span></div>
-              <span class="online-dot"><i class="fa-solid fa-circle"></i> connecté</span>
+          <div class="hv-device" role="img" aria-label="Aperçu illustratif de l'application HEVAE : suivi d'un dossier étudiant">
+            <span class="hv-notch" aria-hidden="true"></span>
+            <div class="hv-screen" aria-hidden="true">
+              <div class="hv-bar"><span>9:41</span><span class="hv-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+              <div class="hv-head"><img src="Image/logo-hd.webp" width="38" height="38" alt=""><div><b>Mon dossier</b><small>Études en Russie · Krasnodar</small></div><span class="hv-avatar">AD</span></div>
+              <div class="hv-status">
+                <svg class="hv-ring" viewBox="0 0 80 80"><circle class="t" cx="40" cy="40" r="32" pathLength="100"/><circle class="p" cx="40" cy="40" r="32" pathLength="100"/></svg>
+                <div><small>Étape en cours</small><b>Visa et formalités</b><span>5 étapes sur 9</span></div>
+              </div>
+              <div class="hv-label">Documents</div>
+              <ul class="hv-docs">
+                <li><i class="fa-solid fa-circle-check"></i>Passeport<em class="ok">Validé</em></li>
+                <li><i class="fa-solid fa-circle-check"></i>Diplômes<em class="ok">Validé</em></li>
+                <li><i class="fa-solid fa-hourglass-half"></i>Acte de naissance<em class="wait">En vérification</em></li>
+                <li><i class="fa-regular fa-circle"></i>Photos d’identité<em class="todo">À fournir</em></li>
+              </ul>
+              <div class="hv-next"><span class="hv-next-i"><i class="fa-regular fa-calendar-check"></i></span><div><b>Prochaine action</b><small>Déposer les pièces du visa</small></div><i class="fa-solid fa-chevron-right"></i></div>
             </div>
-            <div class="portal-body">
-              <div class="portal-welcome">
-                <div><small>ESPACE ÉTUDIANT</small><h3>Bonjour, Aïssata 👋</h3><p>Voici ce qui se passe sur votre dossier.</p></div>
-                <span class="mini-avatar">AD</span>
-              </div>
-              <div class="portal-status-card">
-                <div class="status-card-head"><span>Votre parcours</span><b>Étape en cours</b></div>
-                <div class="progress"><span style="width:58%"></span></div>
-                <div class="status-tags"><span><i class="fa-solid fa-location-dot"></i> Krasnodar</span><span><i class="fa-solid fa-graduation-cap"></i> Médecine</span></div>
-              </div>
-              <div class="portal-grid">
-                <div class="portal-panel">
-                  <div class="panel-title">Prochaine action <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-                  <strong>Voir votre prochaine action</strong><small>Depuis votre espace étudiant</small>
-                </div>
-                <div class="portal-panel">
-                  <div class="panel-title">Documents <span class="count-badge">Exemple</span></div>
-                  <div class="doc-mini-list"><span><i class="fa-solid fa-circle-check"></i> Passeport</span><span><i class="fa-solid fa-circle-check"></i> Diplômes</span><span><i class="fa-regular fa-circle"></i> Pièce à fournir</span></div>
-                </div>
-              </div>
-              <div class="timeline-mini">
-                <span class="done"><i class="fa-solid fa-check"></i></span><span class="line done"></span>
-                <span class="done"><i class="fa-solid fa-check"></i></span><span class="line done"></span>
-                <span class="active"><i class="fa-solid fa-hourglass-half"></i></span><span class="line"></span>
-                <span><i class="fa-regular fa-circle"></i></span><span class="line"></span>
-                <span><i class="fa-regular fa-circle"></i></span>
-              </div>
-              <div class="timeline-labels"><span>Orientation</span><span>Admission</span><span class="current">Visa</span><span>Voyage</span><span>Arrivée</span></div>
-              <div class="portal-command-row" aria-label="Aperçu des actions du portail">
-                <span><i class="fa-regular fa-folder-open"></i> Dossier</span><span><i class="fa-regular fa-file-lines"></i> Documents</span><span><i class="fa-regular fa-bell"></i> Alertes</span><span><i class="fa-regular fa-comment-dots"></i> Support</span>
-              </div>
-            </div>
+            <div class="hv-tabs" aria-hidden="true"><span class="on"><i class="fa-solid fa-folder-open"></i>Dossier</span><span><i class="fa-regular fa-file-lines"></i>Documents</span><span><i class="fa-regular fa-comment-dots"></i>Messages</span><span><i class="fa-regular fa-user"></i>Profil</span></div>
           </div>
+          <p class="hv-caption">Aperçu illustratif de l’espace étudiant</p>
           <div class="floating-chip chip-one"><i class="fa-solid fa-shield-heart"></i> Dossier sécurisé</div>
           <div class="floating-chip chip-two"><i class="fa-regular fa-bell"></i> Suivi de votre dossier</div>
         </div>
@@ -231,7 +214,7 @@
 
     <section class="platform-bar" aria-label="Les briques du parcours HEVAE">
       <div class="container platform-bar-grid">
-        <div class="platform-bar-intro"><span class="eyebrow">UNE EXPÉRIENCE PLUS SIMPLE</span><strong>Tout le parcours, sans multiplier les échanges.</strong></div>
+        <div class="platform-bar-intro"><span class="eyebrow">Une expérience plus simple</span><strong>Tout le parcours, sans multiplier les échanges.</strong></div>
         <div class="platform-pill"><i class="fa-solid fa-route"></i><span><strong>Parcours structuré</strong><small>Une étape à la fois</small></span></div>
         <div class="platform-pill"><i class="fa-solid fa-folder-closed"></i><span><strong>Documents centralisés</strong><small>Dans votre espace étudiant</small></span></div>
         <div class="platform-pill"><i class="fa-solid fa-ticket"></i><span><strong>Voyage connecté</strong><small>Avec Heva Billets</small></span></div>
@@ -241,7 +224,7 @@
     <section class="section section-white entity-section" id="a-propos" aria-labelledby="a-propos-title">
       <div class="container entity-grid">
         <div class="entity-copy reveal">
-          <span class="eyebrow">HEVAE ML EN BREF</span>
+          <span class="eyebrow">HEVAE ML en bref</span>
           <h2 id="a-propos-title">Une agence de voyage et d’accompagnement étudiant <em>au départ du Mali.</em></h2>
           <p>HEVAE ML accompagne les étudiants dans leurs projets d’études en Russie et accueille aussi les projets de tourisme, de séjour et de voyage. L’expérience est organisée autour d’un parcours clair, d’un contact direct et d’un espace de suivi en ligne.</p>
           <p><strong>HEVAE ML est l’une des filiales de MMD FARAFINNA YIRIWA</strong>, entreprise individuelle malienne. HEVAE conserve son identité et son activité propres tout en s’inscrivant dans la structure MMD.</p>
@@ -263,7 +246,7 @@
     <section class="section section-light" id="parcours">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">LE PARCOURS HEVAE</span>
+          <span class="eyebrow">Le parcours HEVAE</span>
           <h2>Plus qu'une procédure.<br><em>Un véritable parcours.</em></h2>
           <p>Chaque étape a son objectif, ses documents et sa prochaine action. Vous savez où vous en êtes sans avoir à relancer plusieurs personnes.</p>
         </div>
@@ -290,7 +273,7 @@
     <section class="section section-dark" id="espace">
       <div class="container feature-split">
         <div class="feature-copy reveal">
-          <span class="eyebrow eyebrow-dark">ESPACE ÉTUDIANT</span>
+          <span class="eyebrow eyebrow-dark">Espace étudiant</span>
           <h2>Votre dossier ne devrait jamais être une boîte noire.</h2>
           <p>Le portail HEVAE donne à l'étudiant une vue claire sur son parcours et à l'équipe un cadre de suivi plus rigoureux.</p>
           <div class="feature-list">
@@ -324,7 +307,7 @@
     <section class="section section-light" id="services">
       <div class="container">
         <div class="section-head section-head-row reveal">
-          <div><span class="eyebrow">UNE OFFRE PLUS CLAIRE</span><h2>Des services pensés autour du <em>parcours.</em></h2></div>
+          <div><span class="eyebrow">Une offre plus claire</span><h2>Des services pensés autour du <em>parcours.</em></h2></div>
           <p>Au lieu d'une longue liste de prestations, HEVAE structure l'accompagnement autour des moments qui comptent vraiment.</p>
         </div>
         <div class="service-grid">
@@ -341,7 +324,7 @@
     <section class="section section-soft tourism-section" id="tourisme">
       <div class="container">
         <div class="section-head section-head-row reveal">
-          <div><span class="eyebrow">VOUS NE VENEZ PAS POUR LES ÉTUDES ?</span><h2>HEVAE accompagne aussi vos projets de <em>tourisme &amp; voyage.</em></h2></div>
+          <div><span class="eyebrow">Vous ne venez pas pour les études ?</span><h2>HEVAE accompagne aussi vos projets de <em>tourisme &amp; voyage.</em></h2></div>
           <p>Notre activité ne s’arrête pas à l’accompagnement étudiant. Pour les voyageurs et clients particuliers, HEVAE peut étudier un projet de séjour, de découverte ou de mobilité selon votre besoin.</p>
         </div>
         <div class="tourism-layout">
@@ -365,7 +348,7 @@
       <div class="section-photo-bg" aria-hidden="true"><img class="site-photo" width="1600" height="900" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1600&q=82" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
       <div class="container">
         <div class="section-head light-head reveal">
-          <span class="eyebrow eyebrow-light">DESTINATIONS</span>
+          <span class="eyebrow eyebrow-light">Destinations</span>
           <h2>Choisir une ville, c'est aussi choisir un <em>quotidien.</em></h2>
           <p>L'orientation ne se limite pas au nom de l'université. Nous mettons en regard votre formation, votre budget, vos objectifs et la ville visée.</p>
         </div>
@@ -425,7 +408,7 @@
     <section class="section section-soft" id="tarifs">
       <div class="container pricing-layout">
         <div class="pricing-copy reveal">
-          <span class="eyebrow">INVESTISSEMENT</span>
+          <span class="eyebrow">Investissement</span>
           <h2>Un accompagnement avec un périmètre <em>clair.</em></h2>
           <p>La présentation de l'offre doit permettre de comprendre ce qui est inclus, ce qui reste externe et à quel moment l'engagement intervient.</p>
           <div class="price-box"><small>OFFRE D'ACCOMPAGNEMENT</small><strong>2 500 000 <span>F CFA</span></strong><p>Tarif global communiqué avant engagement.</p></div>
@@ -445,7 +428,7 @@
     <section class="section partner-section" id="partenaire">
       <div class="container partner-card reveal">
         <div class="partner-copy">
-          <span class="eyebrow">PARTENAIRE VOYAGE</span>
+          <span class="eyebrow">Partenaire voyage</span>
           <h2>HEVAE accompagne le projet.<br><em>Heva Billets simplifie le trajet.</em></h2>
           <p>Pour les besoins de transport au départ ou au retour, le parcours HEVAE peut s'appuyer sur <strong>Heva Billets</strong>, la plateforme de réservation de MMD Farafinna Yiriwa, avec billets électroniques et réservation de transport.</p>
           <div class="partner-points"><span><i class="fa-solid fa-ticket"></i> Réservation de billets</span><span><i class="fa-solid fa-qrcode"></i> E-billet QR code</span><span><i class="fa-solid fa-mobile-screen"></i> Paiement mobile</span></div>
@@ -478,7 +461,7 @@
           <div class="mmd-logo-wrap" aria-label="Logo officiel MMD FARAFINNA YIRIWA">
             <img class="mmd-logo" src="Image/MMD.png" alt="Logo officiel MMD FARAFINNA YIRIWA" width="1814" height="1841" loading="lazy" decoding="async">
           </div>
-          <span class="eyebrow">NOTRE STRUCTURE</span>
+          <span class="eyebrow">Notre structure</span>
           <h2>HEVAE ML est l’une des filiales de <em>MMD FARAFINNA YIRIWA.</em></h2>
           <p>HEVAE ML conserve sa propre identité et son activité d’accompagnement des étudiants, de voyage et de tourisme, tout en faisant partie des filiales de <strong>MMD FARAFINNA YIRIWA</strong>.</p>
           <div class="mmd-site-card">
@@ -507,7 +490,7 @@
       <div class="container">
         <div class="section-heading split-heading reveal">
           <div>
-            <span class="eyebrow">TÉMOIGNAGES</span>
+            <span class="eyebrow">Témoignages</span>
             <h2 id="temoignages-title">Des expériences réelles.<br><em>Des retours vérifiés.</em></h2>
           </div>
           <p>HEVAE publiera ici les retours d’expérience de clients ayant accepté de les partager. Aucun témoignage n’est inventé ou présenté sans l’accord de son auteur.</p>
@@ -601,7 +584,7 @@
       <div class="container cta-grid">
         <div class="cta-copy reveal">
           <div class="contact-copy-panel">
-            <span class="eyebrow eyebrow-dark">PROCHAINE ÉTAPE</span>
+            <span class="eyebrow eyebrow-dark">Prochaine étape</span>
             <h2>On commence par votre projet.<br><em>Pas par une montagne de formalités.</em></h2>
             <p>Quelques informations suffisent. Votre demande sera transformée en message WhatsApp clair pour faciliter le premier échange avec l'équipe.</p>
             <div class="contact-lines"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div>
@@ -662,5 +645,6 @@
   <script src="public-v72.js?v=7.2.0"></script>
   <script src="public-v74.js?v=7.4.0" defer></script>
   <script src="public-v741.js?v=7.4.2" defer></script>
+  <script src="hevae-motion.js?v=8.1.0" defer></script>
 </body>
 </html>

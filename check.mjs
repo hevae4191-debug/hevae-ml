@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const root = process.cwd();
 const htmlFiles = ['index.html', 'a-propos.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html', 'mentions-legales.html'];
-const jsFiles = ['heva-extras.js', 'public-v71.js', 'public-v72.js', 'public-v74.js', 'public-v741.js', 'public-v744.js', 'app.js', 'admin.js'];
+const jsFiles = ['heva-extras.js', 'public-v71.js', 'public-v72.js', 'public-v74.js', 'public-v741.js', 'public-v744.js', 'hevae-motion.js', 'app.js', 'admin.js'];
 
 const required = [
   'index.html', 'a-propos.html', 'app.html', 'admin.html',

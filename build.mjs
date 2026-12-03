@@ -29,6 +29,7 @@ const files = [
   'public-v74.js',
   'public-v741.js',
   'public-v744.js',
+  'hevae-motion.js',
   'app.js',
   'admin.js',
   'supabase-config.js',
