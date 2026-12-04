@@ -20,8 +20,7 @@
   <link rel="preconnect" href="https://vdfqqzzfgqazajumccdu.supabase.co">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <script>document.documentElement.classList.add('js-enabled');</script>
   <link rel="stylesheet" href="styles.css?v=7.1.0">
@@ -30,7 +29,7 @@
   <link rel="stylesheet" href="public-v74.css?v=7.4.0">
   <link rel="stylesheet" href="public-v741.css?v=7.4.2">
   <link rel="stylesheet" href="public-v743.css?v=7.4.3">
-  <link rel="stylesheet" href="heva-v8.css">
+  <link rel="stylesheet" href="hevae-design.css?v=8.4.0">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -84,7 +83,6 @@
     ]
   }
   </script>
-<script>(function(d){if(!matchMedia("(prefers-reduced-motion: no-preference)").matches)return;d.classList.add("v8-pending");setTimeout(function(){d.classList.remove("v8-pending")},2500)})(document.documentElement)</script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -115,8 +113,6 @@
         <a href="#espace">Espace Étudiant</a>
         <a href="#partenaire">Heva Billets</a>
         <a href="#equipe">Équipe</a>
-        <a href="#temoignages">Témoignages</a>
-        <a href="#mmd">Notre structure</a>
       </nav>
 
       <div class="nav-actions">
@@ -133,100 +129,83 @@
       <a href="#destinations">Destinations</a>
       <a href="#espace">Espace Étudiant</a>
       <a href="#partenaire">Heva Billets</a>
-      <a href="#mmd">Notre structure</a>
       <a class="btn btn-primary" href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a>
       <a class="btn btn-light" href="app.html"><i class="fa-regular fa-user"></i> Ouvrir l'Espace Étudiant</a>
     </div>
   </header>
 
   <main id="accueil">
-    <section class="v8-hero" id="hero-v8" aria-label="Introduction">
-      <div class="v8-track">
-        <div class="v8-stage">
-          <canvas class="v8-sky" aria-hidden="true"></canvas>
-          <div class="v8-intro">
-            <p class="v8-label">Mali → Russie · accompagnement structuré</p>
-            <h1 id="heroTitle">Étudier en Russie. <em>Un parcours qui avance avec vous.</em></h1>
-            <p class="v8-lead">Orientation, filière, dossier, admission, visa et départ : HEVAE structure chaque étape et vous donne un espace pour suivre votre projet.</p>
-            <div class="v8-cta">
-              <a class="v8-btn v8-btn--action" href="#contact">Construire mon dossier</a>
-              <a class="v8-btn" href="#parcours">Voir comment ça marche</a>
-            </div>
+    <section class="hero-section">
+      <div class="hero-photo-bg" aria-hidden="true"><img class="site-photo" width="1600" height="900" data-fallback="https://images.unsplash.com/photo-1520106212299-d99c443e4568?auto=format&fit=crop&w=1600&q=82" src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" alt="" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+      <div class="hero-grid container">
+        <div class="hero-content reveal">
+          <div class="hero-mode-switch" role="tablist" aria-label="Choisir votre projet">
+            <button class="hero-mode active" type="button" role="tab" aria-selected="true" data-mode="study"><i class="fa-solid fa-graduation-cap"></i> Études en Russie</button>
+            <button class="hero-mode" type="button" role="tab" aria-selected="false" data-mode="tourism"><i class="fa-solid fa-earth-africa"></i> Tourisme &amp; voyage</button>
           </div>
-          <ol class="v8-moments">
-            <li><small>Moment 1</small><b>On commence par votre projet.</b><span>Niveau, filière, ville, budget : un conseiller cadre votre orientation avant tout dépôt.</span></li>
-            <li><small>Moment 2</small><b>Vos pièces au même endroit.</b><span>Passeport, diplômes, traductions : chaque document a un état, visible de vous comme de nous.</span></li>
-            <li><small>Moment 3</small><b>Visa, billet, départ.</b><span>Vous partez avec une feuille de route claire, de l’admission à l’installation.</span></li>
-          </ol>
-          <div class="v8-window" role="group" aria-label="Interface de démonstration de l’Espace Étudiant">
-            <div class="v8-inner">
-            <div class="v8-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Espace Étudiant</span></div>
-            <div class="v8-screens" aria-hidden="true">
-              <div class="v8-screen on"><h3>Votre projet</h3>
-                <div class="v8-chips"><span>Niveau <b>Baccalauréat</b></span><span>Filière <b>Médecine</b></span><span>Ville <b>à choisir</b></span></div>
-                <div class="v8-row ok">Orientation validée avec un conseiller</div><div class="v8-row now">Choix de l’université<small>en cours</small></div></div>
-              <div class="v8-screen"><h3>Votre dossier</h3>
-                <div class="v8-bar"><span style="width:50%"></span></div>
-                <div class="v8-row ok">Passeport</div><div class="v8-row ok">Diplômes</div><div class="v8-row now">Traductions<small>en cours</small></div><div class="v8-row">Assurance</div></div>
-              <div class="v8-screen"><h3>Visa &amp; départ</h3>
-                <div class="v8-row ok">Admission confirmée</div><div class="v8-row now">Dossier de visa<small>en préparation</small></div><div class="v8-row">Billet d’avion</div><div class="v8-row">Accueil à l’arrivée</div></div>
-            </div>
-            </div>
+          <span class="eyebrow" id="heroEyebrow"><span class="status-dot"></span> Mali → Russie · accompagnement structuré</span>
+          <h1 id="heroTitle">Étudier en Russie.<br><em>Un parcours</em> qui avance avec vous.</h1>
+          <p class="hero-lead" id="heroLead">Orientation, filière, dossier, admission, visa et départ : HEVAE structure chaque étape et vous donne un espace pour suivre votre projet.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="heroPrimaryCta" href="#contact">Construire mon dossier <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-outline btn-lg" id="heroSecondaryCta" href="#parcours"><i class="fa-regular fa-circle-play"></i> Voir comment ça marche</a>
           </div>
-          <p class="v8-demo">Interface de démonstration</p>
-          <div class="v8-final">
-            <p>Votre départ se prépare dès aujourd’hui.</p>
-            <a class="v8-btn v8-btn--action" href="#contact">Démarrer mon dossier</a>
+          <div class="hero-meta" id="heroMeta">
+            <span><i class="fa-solid fa-check"></i> Un interlocuteur</span>
+            <span><i class="fa-solid fa-check"></i> Une feuille de route</span>
+            <span><i class="fa-solid fa-check"></i> Un espace de suivi</span>
           </div>
-          <div class="v8-front" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
-          <button class="v8-pause" type="button" aria-pressed="false" aria-label="Mettre en pause les nuages"><span>Mettre en pause</span></button>
+          <div class="hero-status-rail" aria-label="Repères du produit HEVAE">
+            <span><i class="fa-solid fa-route"></i><b>9 étapes</b><small>du projet à l’installation</small></span>
+            <span><i class="fa-solid fa-folder-open"></i><b>Dossier centralisé</b><small>documents &amp; notifications</small></span>
+          </div>
+          <div class="hero-scroll-cue"><span>Découvrir l’expérience</span><i class="fa-solid fa-arrow-down"></i></div>
+        </div>
+
+        <div class="portal-preview reveal delay-1" aria-label="Aperçu de l'Espace Étudiant">
+          <div class="hv-device" role="img" aria-label="Aperçu illustratif de l'application HEVAE : suivi d'un dossier étudiant">
+            <span class="hv-notch" aria-hidden="true"></span>
+            <div class="hv-screen" aria-hidden="true">
+              <div class="hv-bar"><span>9:41</span><span class="hv-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div>
+              <div class="hv-head"><img src="Image/logo-hd.webp" width="38" height="38" alt=""><div><b>Mon dossier</b><small>Études en Russie · Krasnodar</small></div><span class="hv-avatar">AD</span></div>
+              <div class="hv-status">
+                <svg class="hv-ring" viewBox="0 0 80 80"><circle class="t" cx="40" cy="40" r="32" pathLength="100"/><circle class="p" cx="40" cy="40" r="32" pathLength="100"/></svg>
+                <div><small>Étape en cours</small><b>Visa et formalités</b><span>5 étapes sur 9</span></div>
+              </div>
+              <div class="hv-label">Documents</div>
+              <ul class="hv-docs">
+                <li><i class="fa-solid fa-circle-check"></i>Passeport<em class="ok">Validé</em></li>
+                <li><i class="fa-solid fa-circle-check"></i>Diplômes<em class="ok">Validé</em></li>
+                <li><i class="fa-solid fa-hourglass-half"></i>Acte de naissance<em class="wait">En vérification</em></li>
+                <li><i class="fa-regular fa-circle"></i>Photos d’identité<em class="todo">À fournir</em></li>
+              </ul>
+              <div class="hv-next"><span class="hv-next-i"><i class="fa-regular fa-calendar-check"></i></span><div><b>Prochaine action</b><small>Déposer les pièces du visa</small></div><i class="fa-solid fa-chevron-right"></i></div>
+            </div>
+            <div class="hv-tabs" aria-hidden="true"><span class="on"><i class="fa-solid fa-folder-open"></i>Dossier</span><span><i class="fa-regular fa-file-lines"></i>Documents</span><span><i class="fa-regular fa-comment-dots"></i>Messages</span><span><i class="fa-regular fa-user"></i>Profil</span></div>
+          </div>
+          <p class="hv-caption">Aperçu illustratif de l’espace étudiant</p>
+          <div class="floating-chip chip-one"><i class="fa-solid fa-shield-heart"></i> Dossier sécurisé</div>
+          <div class="floating-chip chip-two"><i class="fa-regular fa-bell"></i> Suivi de votre dossier</div>
         </div>
       </div>
     </section>
 
-        <section class="v8-dark v8-dest" id="destinations" aria-labelledby="v8-dest-title">
-      <div class="v8-wrap v8-center">
-        <p class="v8-eyebrow">Destinations</p>
-        <h2 id="v8-dest-title" class="v8-title">Choisir une ville, c’est aussi choisir un quotidien.</h2>
-        <div class="v8-word" id="v8Word"><span class="v8-word-halo" aria-hidden="true"></span><span class="v8-word-text">Russie</span><canvas aria-hidden="true"></canvas></div>
-        <p class="v8-lead-dark">L’orientation ne se limite pas au nom de l’université. Nous mettons en regard votre formation, votre budget, vos objectifs et la ville visée.</p>
-      </div>
-      <div class="v8-m-bar v8-wrap"><button class="v8-m-pause" type="button" aria-pressed="false">Mettre en pause le défilement</button></div>
-      <div class="v8-marquee" id="v8Marquee" style="--dur:60s;--gap:18px;--h:380px;--fade:90px" role="region" aria-label="Villes d’études en Russie">
-        <ul class="v8-m-track">
-          <li class="v8-m-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1000&q=82" width="900" height="1125" alt="Moscou, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"><span class="v8-m-cap"><small>Capitale</small><b>Moscou</b><em>Grand écosystème universitaire et vie métropolitaine.</em></span></li>
-          <li class="v8-m-item"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/35505-StPetersburg.jpg" data-fallback="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=1000&q=82" width="900" height="1125" alt="Saint-Pétersbourg, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"><span class="v8-m-cap"><small>Ville universitaire</small><b>Saint-Pétersbourg</b><em>Un cadre d’études avec une forte identité culturelle.</em></span></li>
-          <li class="v8-m-item"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Krasnodar.jpg" data-fallback="https://images.unsplash.com/photo-1494522358652-f30e61a60313?auto=format&fit=crop&w=1000&q=82" width="900" height="1125" alt="Krasnodar, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"><span class="v8-m-cap"><small>Destination étudiante</small><b>Krasnodar</b><em>Une option souvent étudiée pour son environnement étudiant.</em></span></li>
-          <li class="v8-m-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" data-fallback="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=82" width="900" height="1125" alt="Sotchi, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"><span class="v8-m-cap"><small>Autre option</small><b>Sotchi</b><em>Une autre ville à envisager selon votre projet.</em></span></li>
-        </ul>
-      </div>
-      <div class="v8-wrap v8-center"><p class="photo-credits">Photos : <a href="https://commons.wikimedia.org/wiki/File:Moscow_Skyline.jpg" target="_blank" rel="noopener">Moscou</a> · <a href="https://commons.wikimedia.org/wiki/File:35505-StPetersburg.jpg" target="_blank" rel="noopener">Saint-Pétersbourg</a> · <a href="https://commons.wikimedia.org/wiki/File:Krasnodar.jpg" target="_blank" rel="noopener">Krasnodar</a> · <a href="https://commons.wikimedia.org/wiki/File:Sochi_view.jpg" target="_blank" rel="noopener">Sotchi</a> — licences indiquées sur leurs pages source.</p><p><a class="v8-btn v8-btn--action" href="#contact">Évaluer ma destination</a></p></div>
-    </section>
-
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <div><strong>Depuis 2022</strong><span>Accompagnement au départ de Bamako</span></div>
-        <div><strong>9 étapes</strong><span>De l’orientation à l’installation</span></div>
-        <div><strong>1 espace</strong><span>Pour suivre votre dossier en ligne</span></div>
-        <div><strong>1 réseau</strong><span>HEVAE + Heva Billets</span></div>
-      </div>
-    </section>
-
-    <section class="platform-bar" aria-label="Les briques du parcours HEVAE">
-      <div class="container platform-bar-grid">
-        <div class="platform-bar-intro"><span class="eyebrow">UNE EXPÉRIENCE PLUS SIMPLE</span><strong>Tout le parcours, sans multiplier les échanges.</strong></div>
-        <div class="platform-pill"><i class="fa-solid fa-route"></i><span><strong>Parcours structuré</strong><small>Une étape à la fois</small></span></div>
-        <div class="platform-pill"><i class="fa-solid fa-folder-closed"></i><span><strong>Documents centralisés</strong><small>Dans votre espace étudiant</small></span></div>
-        <div class="platform-pill"><i class="fa-solid fa-ticket"></i><span><strong>Voyage connecté</strong><small>Avec Heva Billets</small></span></div>
+    <section class="quick-actions" aria-label="Accès rapide">
+      <div class="container quick-actions-grid">
+        <a class="quick-action reveal" href="#parcours"><span class="quick-action-icon"><i class="fa-solid fa-route"></i></span><span><strong>Voir le parcours</strong><small>Les 9 étapes, en un coup d'œil</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
+        <a class="quick-action reveal delay-1" href="#tourisme"><span class="quick-action-icon"><i class="fa-solid fa-earth-africa"></i></span><span><strong>Préparer un voyage</strong><small>Tourisme, séjour et mobilité</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
+        <a class="quick-action reveal delay-2" href="app.html"><span class="quick-action-icon"><i class="fa-regular fa-user"></i></span><span><strong>Ouvrir mon espace</strong><small>Suivre un dossier ou un ticket</small></span><i class="fa-solid fa-arrow-right quick-action-arrow"></i></a>
       </div>
     </section>
 
     <section class="section section-white entity-section" id="a-propos" aria-labelledby="a-propos-title">
       <div class="container entity-grid">
         <div class="entity-copy reveal">
-          <span class="eyebrow">HEVAE ML EN BREF</span>
+          <span class="eyebrow">HEVAE ML en bref</span>
           <h2 id="a-propos-title">Une agence de voyage et d’accompagnement étudiant <em>au départ du Mali.</em></h2>
-          <p>HEVAE ML accompagne les étudiants dans leurs projets d’études en Russie et accueille aussi les projets de tourisme, de séjour et de voyage. L’expérience est organisée autour d’un parcours clair, d’un contact direct et d’un espace de suivi en ligne.</p>
+          <p>HEVAE ML accompagne les étudiants maliens qui souhaitent étudier en Russie, et accueille aussi les projets de tourisme, de séjour et de voyage. Chaque projet suit un parcours clair : un premier échange pour comprendre votre situation, une feuille de route par étapes, un contact direct avec l’équipe et un espace en ligne pour garder vos documents et vos échéances au même endroit. Nous orientons les candidatures vers les universités de Moscou, Saint-Pétersbourg, Krasnodar et Sotchi, et nous conseillons aussi sur les études et les bourses internationales.</p>
           <p><strong>HEVAE ML est l’une des filiales de MMD FARAFINNA YIRIWA</strong>, entreprise individuelle malienne. HEVAE conserve son identité et son activité propres tout en s’inscrivant dans la structure MMD.</p>
           <div class="entity-tags" aria-label="Identité HEVAE ML">
             <span><i class="fa-solid fa-graduation-cap"></i> Études en Russie</span>
@@ -241,27 +220,44 @@
           <div class="entity-fact"><small>EN LIGNE</small><strong>Plateforme HEVAE</strong><span>Site public + espace étudiant + espace conseiller</span></div>
         </div>
       </div>
-    </section>
+        <div class="container hv-stats" aria-label="HEVAE ML en quelques repères">
+      <div class="hv-stat"><strong><span class="hv-count" data-count="10" data-suffix="+">10+</span></strong><span>étudiants accompagnés vers la Russie</span></div>
+      <div class="hv-stat"><strong><span class="hv-count" data-count="4">4</span></strong><span>villes universitaires : Moscou, Saint-Pétersbourg, Krasnodar, Sotchi</span></div>
+      <div class="hv-stat"><strong>Bourses</strong><span>conseils sur les études et les bourses internationales</span></div>
+    </div>
+  </section>
 
-        <section class="v8-dark v8-steps" id="parcours" aria-labelledby="v8-steps-title">
-      <div class="v8-wrap">
-        <p class="v8-eyebrow">Le parcours HEVAE</p>
-        <h2 id="v8-steps-title" class="v8-title">Plus qu’une procédure. Un véritable parcours.</h2>
-        <p class="v8-lead-dark">Chaque étape a son objectif, ses documents et sa prochaine action. La durée de chacune varie selon votre dossier, l’établissement et la période : votre conseiller vous la confirme au fil du parcours.</p>
-        <ol class="v8-stair" id="v8Stair">
-          <li class="v8-step"><span class="v8-dot" aria-hidden="true"></span><span class="v8-step-n">01</span><h3>Orientation</h3><p>Niveau, filière, budget, ville : un conseiller cadre votre projet et écarte les options irréalistes avant tout dépôt.</p></li>
-          <li class="v8-step"><span class="v8-dot" aria-hidden="true"></span><span class="v8-step-n">02</span><h3>Dossier</h3><p>Passeport, diplômes, traductions : la liste est adaptée à votre profil et chaque pièce est contrôlée dans votre espace.</p></li>
-          <li class="v8-step"><span class="v8-dot" aria-hidden="true"></span><span class="v8-step-n">03</span><h3>Admission</h3><p>Dépôt auprès de l’établissement visé, puis suivi des réponses avec la prochaine action toujours indiquée.</p></li>
-          <li class="v8-step"><span class="v8-dot" aria-hidden="true"></span><span class="v8-step-n">04</span><h3>Visa et voyage</h3><p>Préparation des formalités, puis billet et assurance avec Heva Billets. Aucune décision de visa ne peut être garantie.</p></li>
-          <li class="v8-step"><span class="v8-dot" aria-hidden="true"></span><span class="v8-step-n">05</span><h3>Départ et installation</h3><p>Départ, arrivée en Russie, première installation : vous gardez un interlocuteur et un espace de suivi.</p></li>
-        </ol>
+    <section class="section section-light" id="parcours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Le parcours HEVAE</span>
+          <h2>Plus qu'une procédure.<br><em>Un véritable parcours.</em></h2>
+          <p>Chaque étape a son objectif, ses documents et sa prochaine action. Vous savez où vous en êtes sans avoir à relancer plusieurs personnes.</p>
+        </div>
+
+        <div class="journey-grid journey-interactive">
+          <article class="journey-card journey-feature reveal" data-step="1" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Orientation"><div class="journey-number">01</div><div class="journey-icon"><i class="fa-solid fa-compass"></i></div><h3>Orientation</h3><p>Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.</p><span>Diagnostic du projet</span></article>
+          <article class="journey-card reveal delay-1" data-step="2" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Choix de filière"><div class="journey-number">02</div><div class="journey-icon"><i class="fa-solid fa-graduation-cap"></i></div><h3>Choix de filière</h3><p>Structurer le choix de filière et conserver cette information comme repère du dossier.</p><span>Projet · filière</span></article>
+          <article class="journey-card reveal delay-2" data-step="3" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Préparation du dossier"><div class="journey-number">03</div><div class="journey-icon"><i class="fa-solid fa-folder-tree"></i></div><h3>Préparation du dossier</h3><p>Rassembler, organiser et suivre les pièces nécessaires à la candidature.</p><span>Pièces · préparation</span></article>
+          <article class="journey-card reveal" data-step="4" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Admission"><div class="journey-number">04</div><div class="journey-icon"><i class="fa-solid fa-paper-plane"></i></div><h3>Admission</h3><p>Suivre la candidature et les éventuelles demandes complémentaires de l’établissement.</p><span>Candidature · réponse</span></article>
+          <article class="journey-card reveal delay-1" data-step="5" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Visa et formalités"><div class="journey-number">05</div><div class="journey-icon"><i class="fa-solid fa-passport"></i></div><h3>Visa &amp; formalités</h3><p>Organiser les pièces et les démarches liées au visa selon les consignes applicables.</p><span>Formalités · contrôle</span></article>
+          <article class="journey-card reveal delay-2" data-step="6" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Préparation du voyage"><div class="journey-number">06</div><div class="journey-icon"><i class="fa-solid fa-suitcase-rolling"></i></div><h3>Préparation du voyage</h3><p>Préparer le billet, les bagages, l’adresse d’arrivée et les contacts utiles.</p><span>Logistique · voyage</span></article>
+          <article class="journey-card reveal" data-step="7" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Départ"><div class="journey-number">07</div><div class="journey-icon"><i class="fa-solid fa-plane-departure"></i></div><h3>Départ</h3><p>Partir avec les documents essentiels accessibles et une feuille de route claire.</p><span>Embarquement · départ</span></article>
+          <article class="journey-card reveal delay-1" data-step="8" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Arrivée en Russie"><div class="journey-number">08</div><div class="journey-icon"><i class="fa-solid fa-location-dot"></i></div><h3>Arrivée en Russie</h3><p>Sécuriser les premières heures, rejoindre le logement et retrouver les bons repères.</p><span>Arrivée · premiers jours</span></article>
+          <article class="journey-card reveal delay-2" data-step="9" tabindex="0" role="button" aria-label="Afficher les détails de l'étape Installation"><div class="journey-number">09</div><div class="journey-icon"><i class="fa-solid fa-house-circle-check"></i></div><h3>Installation</h3><p>Finaliser l’installation et conserver un canal de suivi pour les dernières actions.</p><span>Installation · suivi</span></article>
+        </div>
+        <div class="journey-inspector reveal" id="journeyInspector" aria-live="polite">
+          <div class="journey-inspector-kicker"><span id="journeyInspectorStep">01</span><span>ÉTAPE DU PARCOURS</span></div>
+          <div><h3 id="journeyInspectorTitle">Orientation</h3><p id="journeyInspectorText">Clarifier votre niveau, votre objectif, votre budget et la destination adaptée à votre projet.</p></div>
+          <span class="journey-inspector-tag" id="journeyInspectorTag">Diagnostic du projet</span>
+        </div>
       </div>
     </section>
 
     <section class="section section-dark" id="espace">
       <div class="container feature-split">
         <div class="feature-copy reveal">
-          <span class="eyebrow eyebrow-dark">ESPACE ÉTUDIANT</span>
+          <span class="eyebrow eyebrow-dark">Espace étudiant</span>
           <h2>Votre dossier ne devrait jamais être une boîte noire.</h2>
           <p>Le portail HEVAE donne à l'étudiant une vue claire sur son parcours et à l'équipe un cadre de suivi plus rigoureux.</p>
           <div class="feature-list">
@@ -271,40 +267,53 @@
           </div>
           <a class="btn btn-white" href="app.html">Ouvrir mon espace <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="dashboard-preview reveal delay-1">
-          <div class="dashboard-sidebar">
-            <div class="dash-logo"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" alt="">HEVAE</div>
-            <span class="active"><i class="fa-solid fa-grid-2"></i> Vue d'ensemble</span>
-            <span><i class="fa-regular fa-folder"></i> Mon dossier</span>
-            <span><i class="fa-regular fa-file-lines"></i> Documents</span>
-            <span><i class="fa-solid fa-award"></i> Opportunités</span>
-            <span><i class="fa-regular fa-circle-question"></i> Guide</span>
-            <span><i class="fa-regular fa-comment"></i> Support</span>
-            <div class="dash-side-bottom"><span><i class="fa-regular fa-user"></i> Mon profil</span><small>v5.0</small></div>
-          </div>
-          <div class="dashboard-content">
-            <div class="dash-head"><div><small>VUE D'ENSEMBLE</small><h3>Bonjour, Aïssata</h3></div><span class="dash-notif"><i class="fa-regular fa-bell"></i></span></div>
-            <div class="dash-progress"><div><span>Avancement de votre dossier</span><strong>Étape en cours</strong></div><div class="progress light"><span style="width:58%"></span></div><p><i class="fa-solid fa-bolt"></i> Votre prochaine action s’affichera dans votre espace.</p></div>
-            <div class="dash-cards"><div><small>Destination</small><strong>Krasnodar</strong></div><div><small>Filière</small><strong>Médecine</strong></div><div><small>Conseiller</small><strong>HEVAE</strong></div></div>
-            <div class="dash-block"><div class="dash-block-head"><strong>Votre parcours</strong><span>9 étapes · aperçu</span></div><div class="dash-timeline"><span class="done"></span><i></i><span class="done"></span><i></i><span class="current"></span><i></i><span></span><i></i><span></span></div><div class="dash-timeline-labels"><small>Orientation</small><small>Admission</small><small class="current">Visa</small><small>Voyage</small><small>Arrivée</small></div></div>
+        <div class="hv-dash-wrap reveal delay-1">
+        <div class="hv-dash" role="img" aria-label="Aperçu illustratif de l'espace étudiant HEVAE sur ordinateur">
+          <div class="hv-dash-bar" aria-hidden="true"><i></i><i></i><i></i><span>Espace étudiant HEVAE</span></div>
+          <div class="hv-dash-body" aria-hidden="true">
+            <aside class="hd-side">
+              <div class="hd-logo"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" alt="">HEVAE</div>
+              <span class="on"><i class="fa-solid fa-table-cells-large"></i>Vue d’ensemble</span>
+              <span><i class="fa-regular fa-folder"></i>Mon dossier</span>
+              <span><i class="fa-regular fa-file-lines"></i>Documents</span>
+              <span><i class="fa-regular fa-comment-dots"></i>Messages</span>
+              <span><i class="fa-regular fa-circle-question"></i>Guide</span>
+            </aside>
+            <div class="hd-main">
+              <div class="hd-head"><div><b>Bonjour, Aïssata</b><small>Voici l’état de votre dossier</small></div><span class="hd-bell"><i class="fa-regular fa-bell"></i></span></div>
+              <div class="hd-progress"><div class="hd-row"><span>Avancement du dossier</span><b>5 étapes sur 9</b></div><div class="hd-bar"><span></span></div><small>Étape en cours : visa et formalités</small></div>
+              <div class="hd-cards"><div><small>Destination</small><b>Krasnodar</b></div><div><small>Filière</small><b>Médecine</b></div><div><small>Suivi par</small><b>HEVAE ML</b></div></div>
+              <div class="hd-docs">
+                <div class="hd-row"><b>Documents</b><span>2 validés sur 4</span></div>
+                <ul>
+                  <li><i class="fa-solid fa-circle-check ok"></i>Passeport<em class="ok">Validé</em></li>
+                  <li><i class="fa-solid fa-circle-check ok"></i>Diplômes<em class="ok">Validé</em></li>
+                  <li><i class="fa-solid fa-hourglass-half wait"></i>Acte de naissance<em class="wait">En vérification</em></li>
+                  <li><i class="fa-regular fa-circle"></i>Photos d’identité<em class="todo">À fournir</em></li>
+                </ul>
+              </div>
+              <div class="hd-next"><span><i class="fa-regular fa-calendar-check"></i></span><div><b>Prochaine action</b><small>Déposer les pièces du visa</small></div></div>
+            </div>
           </div>
         </div>
+        <p class="hv-caption hv-caption-dark">Aperçu illustratif de l’espace étudiant</p>
       </div>
-    </section>
+    </div>
+  </section>
 
     <section class="section section-light" id="services">
       <div class="container">
         <div class="section-head section-head-row reveal">
-          <div><span class="eyebrow">UNE OFFRE PLUS CLAIRE</span><h2>Des services pensés autour du <em>parcours.</em></h2></div>
-          <p>Au lieu d'une longue liste de prestations, HEVAE structure l'accompagnement autour des moments qui comptent vraiment.</p>
+          <div><span class="eyebrow">Une offre plus claire</span><h2>Des services pensés autour du <em>parcours.</em></h2></div>
+          <p>Plutôt qu’une longue liste de prestations, HEVAE structure l’accompagnement autour des six moments qui comptent vraiment, de votre première question jusqu’à votre installation.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card reveal"><span><i class="fa-solid fa-compass"></i></span><small>01</small><h3>Orientation</h3><p>Choisir le niveau, la filière et la destination en fonction du projet.</p><a href="#contact">Parler à un conseiller <i class="fa-solid fa-arrow-right"></i></a></article>
-          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-folder-tree"></i></span><small>02</small><h3>Dossier</h3><p>Organiser les pièces et suivre les étapes d'admission.</p><a href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a></article>
-          <article class="service-card reveal delay-2"><span><i class="fa-solid fa-stamp"></i></span><small>03</small><h3>Visa</h3><p>Préparer le dossier de visa et les formalités associées.</p><a href="#visa">Voir les repères <i class="fa-solid fa-arrow-right"></i></a></article>
-          <article class="service-card reveal"><span><i class="fa-solid fa-suitcase-rolling"></i></span><small>04</small><h3>Pré-départ</h3><p>Checklist pratique, organisation du voyage et préparation personnelle.</p><a href="#contact">Obtenir ma checklist <i class="fa-solid fa-arrow-right"></i></a></article>
-          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-house-user"></i></span><small>05</small><h3>Arrivée</h3><p>Repères de première installation et démarches post-arrivée.</p><a href="#contact">Voir l'accompagnement <i class="fa-solid fa-arrow-right"></i></a></article>
-          <article class="service-card service-card-accent reveal delay-2"><span><i class="fa-solid fa-laptop"></i></span><small>06</small><h3>Portail étudiant</h3><p>Un espace personnel pour suivre le dossier, les documents et les notifications.</p><a href="app.html">Ouvrir l'espace <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card reveal"><span><i class="fa-solid fa-compass"></i></span><small>01</small><h3>Orientation</h3><p>Faire le point sur votre niveau, votre budget et vos objectifs pour choisir la filière, la ville et l’établissement qui vous correspondent.</p><a href="#contact">Parler à un conseiller <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-folder-tree"></i></span><small>02</small><h3>Dossier</h3><p>Rassembler, vérifier et organiser vos pièces, puis suivre la candidature étape par étape jusqu’à la réponse d’admission.</p><a href="#contact">Démarrer mon dossier <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card reveal delay-2"><span><i class="fa-solid fa-stamp"></i></span><small>03</small><h3>Visa</h3><p>Préparer les pièces du visa et les formalités associées, avec une checklist claire pour ne rien oublier avant le dépôt.</p><a href="#visa">Voir les repères <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card reveal"><span><i class="fa-solid fa-suitcase-rolling"></i></span><small>04</small><h3>Pré-départ</h3><p>Billets, bagages, documents à emporter, premiers contacts sur place : une préparation pratique pour partir sereinement.</p><a href="#contact">Obtenir ma checklist <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card reveal delay-1"><span><i class="fa-solid fa-house-user"></i></span><small>05</small><h3>Arrivée</h3><p>Premiers repères d’installation et démarches après l’arrivée, pour démarrer vos études dans de bonnes conditions.</p><a href="#contact">Voir l'accompagnement <i class="fa-solid fa-arrow-right"></i></a></article>
+          <article class="service-card service-card-accent reveal delay-2"><span><i class="fa-solid fa-laptop"></i></span><small>06</small><h3>Portail étudiant</h3><p>Un espace personnel pour suivre l’avancement du dossier, centraliser vos documents et recevoir les notifications importantes.</p><a href="app.html">Ouvrir l'espace <i class="fa-solid fa-arrow-right"></i></a></article>
         </div>
       </div>
     </section>
@@ -312,7 +321,7 @@
     <section class="section section-soft tourism-section" id="tourisme">
       <div class="container">
         <div class="section-head section-head-row reveal">
-          <div><span class="eyebrow">VOUS NE VENEZ PAS POUR LES ÉTUDES ?</span><h2>HEVAE accompagne aussi vos projets de <em>tourisme &amp; voyage.</em></h2></div>
+          <div><span class="eyebrow">Vous ne venez pas pour les études ?</span><h2>HEVAE accompagne aussi vos projets de <em>tourisme &amp; voyage.</em></h2></div>
           <p>Notre activité ne s’arrête pas à l’accompagnement étudiant. Pour les voyageurs et clients particuliers, HEVAE peut étudier un projet de séjour, de découverte ou de mobilité selon votre besoin.</p>
         </div>
         <div class="tourism-layout">
@@ -332,7 +341,39 @@
       </div>
     </section>
 
-    
+    <section class="section section-blue" id="destinations">
+      <div class="section-photo-bg" aria-hidden="true"><img class="site-photo" width="1600" height="900" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1600&q=82" src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+      <div class="container">
+        <div class="section-head light-head reveal">
+          <span class="eyebrow eyebrow-light">Destinations</span>
+          <h2>Choisir une ville, c'est aussi choisir un <em>quotidien.</em></h2>
+          <p>L'orientation ne se limite pas au nom de l'université. Nous mettons en regard votre formation, votre budget, vos objectifs et la ville visée. Nous orientons les candidatures vers les universités de ces quatre villes.</p>
+        </div>
+        <div class="city-grid">
+          <article class="city-card city-card-wide reveal">
+            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Moscow_Skyline.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1200&q=82" alt="Moscou, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+            <div class="city-overlay"></div>
+            <div class="city-content"><span>CAPITALE</span><h3>Moscou</h3><p>Grand écosystème universitaire et vie métropolitaine.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="city-card city-spb reveal delay-1">
+            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/35505-StPetersburg.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=1200&q=82" alt="Saint-Pétersbourg, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+            <div class="city-overlay"></div>
+            <div class="city-content"><span>VILLE UNIVERSITAIRE</span><h3>Saint-Pétersbourg</h3><p>Un cadre d'études avec une forte identité culturelle.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="city-card city-krasnodar reveal delay-2">
+            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Krasnodar.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1494522358652-f30e61a60313?auto=format&fit=crop&w=1200&q=82" alt="Krasnodar, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+            <div class="city-overlay"></div>
+            <div class="city-content"><span>DESTINATION ÉTUDIANTE</span><h3>Krasnodar</h3><p>Une option souvent étudiée pour son environnement étudiant.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="city-card city-sochi reveal">
+            <div class="city-media"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Sochi_view.jpg" class="site-photo" data-fallback="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=82" alt="Sotchi, Russie" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fallback;"></div>
+            <div class="city-overlay"></div>
+            <div class="city-content"><span>AUTRE OPTION</span><h3>Sotchi</h3><p>Une autre ville à envisager selon votre projet.</p><a href="#contact">Évaluer cette option <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+        </div>
+        <p class="photo-credits">Photos : <a href="https://commons.wikimedia.org/wiki/File:Moscow_Skyline.jpg" target="_blank" rel="noopener">Moscou</a> · <a href="https://commons.wikimedia.org/wiki/File:35505-StPetersburg.jpg" target="_blank" rel="noopener">Saint-Pétersbourg</a> · <a href="https://commons.wikimedia.org/wiki/File:Krasnodar.jpg" target="_blank" rel="noopener">Krasnodar</a> · <a href="https://commons.wikimedia.org/wiki/File:Sochi_view.jpg" target="_blank" rel="noopener">Sotchi</a> — licences indiquées sur leurs pages source.</p>
+      </div>
+    </section>
 
     <section class="section section-light" id="visa">
       <div class="container visa-layout">
@@ -364,7 +405,7 @@
     <section class="section section-soft" id="tarifs">
       <div class="container pricing-layout">
         <div class="pricing-copy reveal">
-          <span class="eyebrow">INVESTISSEMENT</span>
+          <span class="eyebrow">Investissement</span>
           <h2>Un accompagnement avec un périmètre <em>clair.</em></h2>
           <p>La présentation de l'offre doit permettre de comprendre ce qui est inclus, ce qui reste externe et à quel moment l'engagement intervient.</p>
           <div class="price-box"><small>OFFRE D'ACCOMPAGNEMENT</small><strong>2 500 000 <span>F CFA</span></strong><p>Tarif global communiqué avant engagement.</p></div>
@@ -384,7 +425,7 @@
     <section class="section partner-section" id="partenaire">
       <div class="container partner-card reveal">
         <div class="partner-copy">
-          <span class="eyebrow">PARTENAIRE VOYAGE</span>
+          <span class="eyebrow">Partenaire voyage</span>
           <h2>HEVAE accompagne le projet.<br><em>Heva Billets simplifie le trajet.</em></h2>
           <p>Pour les besoins de transport au départ ou au retour, le parcours HEVAE peut s'appuyer sur <strong>Heva Billets</strong>, la plateforme de réservation de MMD Farafinna Yiriwa, avec billets électroniques et réservation de transport.</p>
           <div class="partner-points"><span><i class="fa-solid fa-ticket"></i> Réservation de billets</span><span><i class="fa-solid fa-qrcode"></i> E-billet QR code</span><span><i class="fa-solid fa-mobile-screen"></i> Paiement mobile</span></div>
@@ -401,93 +442,21 @@
           </div>
         </div>
         <div class="partner-visual">
-          <div class="heva-mark-card"><img loading="lazy" decoding="async" width="217" height="217" src="Image/heva-billets-mark.JPG" alt="Heva Billets"></div>
-          <div class="phone-ticket">
-            <div class="ticket-top"><span>HEVA BILLETS</span><i class="fa-solid fa-qrcode"></i></div>
-            <div class="ticket-route"><strong>BKO</strong><span><i class="fa-solid fa-arrow-right"></i></span><strong>---</strong></div>
-            <div class="ticket-bottom"><small>e-billet · prêt pour le voyage</small><b>QR</b></div>
+        <div class="hv-ticket" role="img" aria-label="Exemple de billet électronique Heva Billets">
+          <div class="ht-top"><span class="ht-brand"><img loading="lazy" decoding="async" width="217" height="217" src="Image/heva-billets-mark.JPG" alt="">Heva Billets</span><span class="ht-tag">E-billet</span></div>
+          <div class="ht-route">
+            <div><small>Départ</small><b>Bamako</b><span>08:00</span></div>
+            <div class="ht-line" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            <div><small>Arrivée</small><b>Sikasso</b><span>13:30</span></div>
           </div>
+          <div class="ht-meta"><div><small>Passager</small><b>Aïssata D.</b></div><div><small>Date</small><b>12 janv.</b></div><div><small>Siège</small><b>14</b></div></div>
+          <div class="ht-cut" aria-hidden="true"></div>
+          <div class="ht-qr"><svg viewBox="0 0 21 21" width="104" height="104" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="0" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="1" y="20" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="20" y="1" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="20" y="5" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/></svg><small>Présentez ce QR code à l’embarquement</small></div>
         </div>
+        <p class="hv-caption hv-caption-dark">Exemple de billet électronique</p>
       </div>
-    </section>
-
-    <section class="section section-soft structure-section" id="mmd">
-      <div class="container structure-card reveal">
-        <div class="structure-brand-panel">
-          <div class="mmd-logo-wrap" aria-label="Logo officiel MMD FARAFINNA YIRIWA">
-            <img class="mmd-logo" src="Image/MMD.png" alt="Logo officiel MMD FARAFINNA YIRIWA" width="1814" height="1841" loading="lazy" decoding="async">
-          </div>
-          <span class="eyebrow">NOTRE STRUCTURE</span>
-          <h2>HEVAE ML est l’une des filiales de <em>MMD FARAFINNA YIRIWA.</em></h2>
-          <p>HEVAE ML conserve sa propre identité et son activité d’accompagnement des étudiants, de voyage et de tourisme, tout en faisant partie des filiales de <strong>MMD FARAFINNA YIRIWA</strong>.</p>
-          <div class="mmd-site-card">
-            <div class="mmd-site-icon"><i class="fa-solid fa-globe"></i></div>
-            <div><small>SITE OFFICIEL</small><strong>mmd-farafinna.com</strong><span>Digitalisation · Agro Business · Tracking · Commerce Général</span></div>
-            <a class="icon-link" href="https://mmd-farafinna.com/" target="_blank" rel="noopener noreferrer" aria-label="Visiter le site officiel de MMD FARAFINNA YIRIWA"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          </div>
-          <div class="mmd-actions"><a class="btn btn-outline" href="https://mmd-farafinna.com/" target="_blank" rel="noopener noreferrer">Visiter le site de MMD <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="text-btn" href="mentions-legales.html">Informations légales <i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-        <div class="structure-details">
-          <div class="structure-detail-head"><span>REPÈRES ADMINISTRATIFS</span><i class="fa-solid fa-building-columns"></i></div>
-          <div class="structure-grid">
-            <div><small>ENTREPRISE</small><strong>MMD FARAFINNA YIRIWA</strong><span>Entreprise individuelle</span></div>
-            <div><small>RCCM</small><strong>MA.SIK.2025.1.459</strong><span>Immatriculation communiquée</span></div>
-            <div><small>NIF</small><strong>031008067F</strong><span>Identifiant fiscal</span></div>
-            <div><small>DIRIGEANT</small><strong>Moustapha Massar Dicko</strong><span>Dirigeant de l’entreprise</span></div>
-            <div><small>AGENCE HEVAE</small><strong>M. Traore</strong><span>Chef de l’agence HEVAE</span></div>
-            <div><small>IMPLANTATION</small><strong>Faladié · Bamako, Mali</strong><span>Bureau indiqué sur le site</span></div>
-          </div>
-          <div class="structure-note"><i class="fa-solid fa-link"></i><span>HEVAE reste l’espace dédié à l’accompagnement des projets d’études et au parcours étudiant ; les prestations de transport de <strong>Heva Billets</strong> restent encadrées par les conditions propres à cette plateforme.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-light social-proof-section" id="temoignages" aria-labelledby="temoignages-title">
-      <div class="container">
-        <div class="section-heading split-heading reveal">
-          <div>
-            <span class="eyebrow">TÉMOIGNAGES</span>
-            <h2 id="temoignages-title">Des expériences réelles.<br><em>Des retours vérifiés.</em></h2>
-          </div>
-          <p>HEVAE publiera ici les retours d’expérience de clients ayant accepté de les partager. Aucun témoignage n’est inventé ou présenté sans l’accord de son auteur.</p>
-        </div>
-
-        <div class="testimonial-shell reveal delay-1">
-          <div class="testimonial-empty">
-            <div class="testimonial-quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
-            <div>
-              <span class="testimonial-status"><i class="fa-solid fa-circle-check"></i> Collection en cours</span>
-              <h3>Votre expérience peut aider un futur client à se décider.</h3>
-              <p>Vous avez été accompagné par HEVAE pour vos études, votre voyage ou un projet de mobilité ? Partagez votre expérience. Après validation, votre témoignage pourra être publié ici.</p>
-              <div class="testimonial-actions">
-                <a class="btn btn-primary" href="https://wa.me/22368818082?text=Bonjour%20HEVAE%2C%20je%20souhaite%20partager%20mon%20témoignage%20sur%20mon%20expérience%20avec%20vous." target="_blank" rel="noopener">Partager mon témoignage <i class="fa-brands fa-whatsapp"></i></a>
-                <span class="testimonial-note"><i class="fa-solid fa-shield-halved"></i> Publication uniquement avec accord</span>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-coming-grid" aria-label="Formats de témoignages à venir">
-            <article class="testimonial-placeholder">
-              <span><i class="fa-solid fa-graduation-cap"></i></span>
-              <small>ÉTUDES</small>
-              <strong>Projet étudiant</strong>
-              <p>Retour d’expérience sur l’orientation, le dossier et le départ.</p>
-            </article>
-            <article class="testimonial-placeholder">
-              <span><i class="fa-solid fa-plane-departure"></i></span>
-              <small>VOYAGE</small>
-              <strong>Projet de mobilité</strong>
-              <p>Retour d’expérience sur la préparation d’un voyage ou séjour.</p>
-            </article>
-            <article class="testimonial-placeholder">
-              <span><i class="fa-solid fa-comments"></i></span>
-              <small>ACCOMPAGNEMENT</small>
-              <strong>Relation avec HEVAE</strong>
-              <p>Retour sur la clarté des échanges et le suivi du projet.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
     <section class="section section-soft team-section" id="equipe" aria-labelledby="equipe-title">
       <div class="container">
@@ -522,22 +491,16 @@
       </div>
     </section>
 
-        <section class="v8-dark v8-faq" id="faq" aria-labelledby="v8-faq-title">
-      <div class="v8-wrap v8-faq-wrap">
-        <div class="v8-faq-intro">
-          <p class="v8-eyebrow">Questions fréquentes</p>
-          <h2 id="v8-faq-title" class="v8-title">Avant de démarrer</h2>
-          <p class="v8-lead-dark">Des réponses simples pour décider de la prochaine action.</p>
-          <a class="v8-btn" href="#contact">Poser ma question</a>
-        </div>
-        <div class="v8-faq-list">
-          <details name="faq"><summary>Quels documents dois-je préparer&nbsp;?</summary><p>La liste dépend du niveau, de la formation et de l’établissement visé. Le conseiller adapte ensuite la checklist à votre dossier.</p></details>
-          <details name="faq"><summary>Pouvez-vous m’aider à choisir une ville ou une université&nbsp;?</summary><p>Oui. L’orientation tient compte de votre filière, de votre niveau, de votre projet, de votre budget et des possibilités disponibles au moment de la démarche.</p></details>
-          <details name="faq"><summary>Faut-il déjà parler russe&nbsp;?</summary><p>Pas nécessairement. Une année préparatoire peut être envisagée selon votre profil et l’établissement.</p></details>
-          <details name="faq"><summary>Le visa est-il garanti&nbsp;?</summary><p>Non. Une agence ne peut pas garantir une décision consulaire. HEVAE accompagne la préparation du dossier et la compréhension des formalités.</p></details>
-          <details name="faq"><summary>Existe-t-il une voie bourse&nbsp;?</summary><p>Des programmes de bourses existent selon les campagnes et quotas. Les modalités et dates doivent être vérifiées sur les portails officiels concernés.</p></details>
-          <details name="faq"><summary>Comment démarrer mon dossier&nbsp;?</summary><p>Remplissez le formulaire de pré-orientation ci-dessous ou écrivez directement sur WhatsApp. Le premier échange sert à qualifier votre projet.</p></details>
-          <details name="faq"><summary>Comment vous joindre&nbsp;?</summary><p>Par e-mail à <a href="mailto:hevae4191@gmail.com">hevae4191@gmail.com</a>, ou par téléphone et WhatsApp au <a href="tel:+22368818082">+223&nbsp;68&nbsp;81&nbsp;80&nbsp;82</a>.</p></details>
+    <section class="section section-light" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal"><span class="eyebrow">FAQ</span><h2>Les questions avant le <em>premier pas.</em></h2><p>Des réponses simples pour décider de la prochaine action.</p><a class="btn btn-outline" href="#contact">Poser ma question <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="faq-list reveal delay-1">
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Quels documents dois-je préparer ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>La liste dépend du niveau, de la formation et de l'établissement visé. Le conseiller adapte ensuite la checklist à votre dossier.</p></div></article>
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Pouvez-vous m'aider à choisir une ville ou une université ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Oui. L'orientation tient compte de votre filière, de votre niveau, de votre projet, de votre budget et des possibilités disponibles au moment de la démarche.</p></div></article>
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Faut-il déjà parler russe ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Pas nécessairement. Une année préparatoire peut être envisagée selon votre profil et l'établissement.</p></div></article>
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Le visa est-il garanti ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Non. Une agence ne peut pas garantir une décision consulaire. HEVAE accompagne la préparation du dossier et la compréhension des formalités.</p></div></article>
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Existe-t-il une voie bourse ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Des programmes de bourses existent selon les campagnes et quotas. Les modalités et dates doivent être vérifiées sur les portails officiels concernés.</p></div></article>
+          <article class="faq-item"><button type="button" class="faq-trigger" aria-expanded="false">Comment démarrer mon dossier ?<i class="fa-solid fa-plus"></i></button><div class="faq-answer"><p>Remplissez le formulaire de pré-orientation ci-dessous ou écrivez directement sur WhatsApp. Le premier échange sert à qualifier votre projet.</p></div></article>
         </div>
       </div>
     </section>
@@ -546,7 +509,7 @@
       <div class="container cta-grid">
         <div class="cta-copy reveal">
           <div class="contact-copy-panel">
-            <span class="eyebrow eyebrow-dark">PROCHAINE ÉTAPE</span>
+            <span class="eyebrow eyebrow-dark">Prochaine étape</span>
             <h2>On commence par votre projet.<br><em>Pas par une montagne de formalités.</em></h2>
             <p>Quelques informations suffisent. Votre demande sera transformée en message WhatsApp clair pour faciliter le premier échange avec l'équipe.</p>
             <div class="contact-lines"><a href="tel:+22368818082"><i class="fa-solid fa-phone"></i><span><small>Téléphone</small><strong>+223 68 81 80 82</strong></span></a><a href="mailto:hevae4191@gmail.com"><i class="fa-regular fa-envelope"></i><span><small>Email</small><strong>hevae4191@gmail.com</strong></span></a><span><i class="fa-solid fa-location-dot"></i><span><small>Bureau</small><strong>Faladié, Bamako</strong></span></span></div>
@@ -578,8 +541,8 @@
   <footer class="site-footer">
     <div class="container footer-main">
       <div><a class="brand" href="#accueil"><img loading="lazy" decoding="async" width="800" height="800" src="Image/logo-hd.webp" class="brand-logo" alt="Logo HEVAE ML"><span class="brand-copy"><strong>HEVAE ML</strong><small>Travel &amp; Education</small></span></a><p>Accompagner un projet d'études, c'est aussi préparer le voyage et les premiers repères.</p></div>
-      <div><strong>Navigation</strong><a href="#parcours">Parcours</a><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#tourisme">Tourisme</a><a href="#destinations">Destinations</a><a href="#equipe">Équipe</a><a href="#temoignages">Témoignages</a><a href="#faq">FAQ</a></div>
-      <div><strong>Étudiant</strong><a href="app.html">Espace Étudiant</a><a href="#contact">Démarrer un dossier</a><a href="#partenaire">Heva Billets</a><a href="#mmd">Notre structure</a></div>
+      <div><strong>Navigation</strong><a href="#parcours">Parcours</a><a href="#services">Services</a><a href="#a-propos">À propos</a><a href="#tourisme">Tourisme</a><a href="#destinations">Destinations</a><a href="#equipe">Équipe</a><a href="#faq">FAQ</a></div>
+      <div><strong>Étudiant</strong><a href="app.html">Espace Étudiant</a><a href="#contact">Démarrer un dossier</a><a href="#partenaire">Heva Billets</a></div>
       <div><strong>Contact</strong><a href="tel:+22368818082">+223 68 81 80 82</a><a href="mailto:hevae4191@gmail.com">hevae4191@gmail.com</a><span>Faladié, Bamako</span></div>
     </div>
     <div class="container footer-bottom"><span>© 2026 HEVAE ML. Tous droits réservés.</span><div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">CGU</a><span class="site-credit" title="Signature ALT">ALT</span></div></div>
@@ -607,9 +570,6 @@
   <script src="public-v72.js?v=7.2.0"></script>
   <script src="public-v74.js?v=7.4.0" defer></script>
   <script src="public-v741.js?v=7.4.2" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
-  <script src="heva-v8.js" defer></script>
+  <script src="hevae-motion.js?v=8.4.0" defer></script>
 </body>
 </html>
