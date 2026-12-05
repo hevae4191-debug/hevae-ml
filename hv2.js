@@ -55,7 +55,7 @@
       const el = e.target; el.classList.add('in'); io.unobserve(el);
       if (el.dataset.rv === 'card') setTimeout(() => el.classList.add('done'), 1500);
     }), { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-    $$('[data-rv]').filter((el) => !el.closest('.slide')).forEach((el) => io.observe(el));
+    $$('[data-rv]').filter((el) => !el.closest('.slide,.cs-slide')).forEach((el) => io.observe(el));
   }
 
   /* ——— Compteurs ——— */
@@ -107,6 +107,8 @@
   const scenes = $$('[data-scene]'), pars = $$('[data-par],[data-parx]'), tl = $('.tl'), hs = $('[data-hs]');
   const slides = $$('.slide'), pager = $$('.pager span'), N = slides.length;
   const track = hs && $('.hs-track', hs), hcards = hs ? $$('.hs-card', hs) : [];
+  const cs = $('[data-cs]'), csL = cs ? $$('.cs-layer', cs) : [], csS = cs ? $$('.cs-slide', cs) : [], csI = cs ? $$('.cs-list button', cs) : [];
+  csI.forEach((b, k) => b.addEventListener('click', () => { const r = cs.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (cs.offsetHeight - innerHeight) * ((k + 0.5) / csL.length), behavior: 'smooth' }); }));
   let ticking = false;
   const planeAt = (p) => {
     const w = innerWidth, h = innerHeight;
@@ -157,6 +159,17 @@
         const i = Math.round(p * (hcards.length - 1));
         hcards.forEach((c, k) => c.classList.toggle('act', k === i));
         const b = $('.hs-count b', hs); if (b) b.textContent = String(Math.min(i + 1, 9)).padStart(2, '0');
+      }
+    }
+    if (cs) {
+      const r = cs.getBoundingClientRect();
+      if (r.bottom > -50 && r.top < vh + 50) {
+        const n = csL.length, p = clamp(-r.top / Math.max(1, r.height - vh), 0, 0.9999), i = Math.floor(p * n);
+        csL.forEach((e, k) => e.classList.toggle('on', k === i));
+        csS.forEach((e, k) => { e.classList.toggle('on', k === i); const h = $('[data-w]', e); if (h) h.classList.toggle('in', k === i); });
+        csI.forEach((e, k) => e.classList.toggle('on', k === i));
+        cs.style.setProperty('--c', csL[i].dataset.c);
+        const b = $('.cs-count b', cs); if (b) b.textContent = String(i + 1).padStart(2, '0');
       }
     }
     if (tl) {

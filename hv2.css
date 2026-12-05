@@ -520,3 +520,88 @@ html:not(.js) .hs-track,.hs.static .hs-track{overflow-x:auto}
   .fr.f1{right:5%;top:11%}.fr.f2{right:24%;top:87%}.fr.f3{left:5%;top:91%}
   .scrim{background:linear-gradient(180deg,rgba(3,11,31,.2),rgba(3,11,31,.62) 55%,rgba(3,11,31,.1) 92%)}
 }
+
+/* ═══════════ Pages Études, Destinations, Tourisme ═══════════ */
+.hmeta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hmeta span{display:inline-flex;gap:9px;align-items:center;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.86rem;font-weight:600}
+.hmeta i{color:var(--sky)}
+.sticky-l{position:sticky;top:112px;align-self:start}
+@media(max-width:960px){.sticky-l{position:static}}
+
+/* Études : principes et frise enrichie */
+.prin{border-top:1px solid var(--line)}
+.prin>div{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:30px 0;border-bottom:1px solid var(--line);transition:padding-left .5s var(--e)}
+.prin>div:hover{padding-left:14px}
+.prin .n{font:420 1.15rem var(--serif);color:var(--cobalt);padding-top:6px}
+.prin p{color:var(--muted);margin-top:8px;max-width:48ch}
+.st .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;text-align:left}
+.st .cols>div{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:.9rem;color:var(--muted);line-height:1.55}
+.st .cols small{display:block;font-weight:700;color:var(--cobalt);margin-bottom:4px;font-size:.78rem}
+@media(max-width:560px){.st .cols{grid-template-columns:1fr}}
+@media(min-width:960px){.st{max-width:none}}
+.tick{position:absolute!important;right:20px;top:20px;width:30px;height:30px}
+.tick path{stroke-dasharray:24;stroke-dashoffset:24}
+@media(prefers-reduced-motion:no-preference){.tick path{transition:stroke-dashoffset .9s .5s var(--e)}.card.in .tick path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.tick path{stroke-dashoffset:0}}
+
+/* Destinations : sélecteur de villes épinglé */
+.cs{position:relative;height:470vh;padding:0;overflow:clip}
+.cs-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;z-index:2}
+.cs-bg{position:absolute;inset:0;background:#030b1f}
+.cs-layer{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--e);background:var(--g)}
+.cs-layer.on{opacity:1}
+.cs-layer img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:scale(1.14);transition:transform 2.2s var(--e)}
+.cs-layer.on img{transform:scale(1.02)}
+.cs-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,11,31,.88),rgba(3,11,31,.4) 62%,rgba(3,11,31,.62)),linear-gradient(0deg,rgba(3,11,31,.75),transparent 55%)}
+.cs-blob{position:absolute;right:-12vmax;top:8vh;width:62vmax;height:62vmax;z-index:1;pointer-events:none;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:radial-gradient(circle,var(--c,#3b8cff),transparent 66%);opacity:.5;filter:blur(30px);transition:background 1.4s;animation:morph 14s ease-in-out infinite alternate}
+.cs-in{position:relative;z-index:3;height:100%;display:grid;align-content:center;padding-top:60px}
+.cs-slides{position:relative;min-height:min(66vh,560px)}
+.cs-slide{position:absolute;inset:0 auto auto 0;max-width:780px;opacity:0;transform:translateY(46px);filter:blur(10px);pointer-events:none;transition:opacity .9s var(--e),transform 1s var(--e),filter .9s}
+.cs-slide.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.cs-name{font:380 clamp(3.4rem,9.6vw,8.2rem)/.92 var(--serif);letter-spacing:-.05em;margin:8px 0 28px}
+.cs-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px}
+.cs-facts>div{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.92rem;line-height:1.5}
+.cs-facts small{display:block;font-weight:700;color:var(--sky);margin-bottom:6px;font-size:.76rem}
+.cs-list{position:absolute;z-index:4;right:max(20px,calc((100vw - var(--w))/2));top:50%;transform:translateY(-50%);display:grid;gap:6px;text-align:right}
+.cs-list button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 0;font:500 1rem var(--serif);opacity:.45;transition:opacity .5s,font-size .5s var(--e)}
+.cs-list button span{font:700 .72rem var(--sans)}
+.cs-list button.on{opacity:1;font-size:1.5rem}
+.cs-count{position:absolute;z-index:4;left:max(20px,calc((100vw - var(--w))/2));bottom:28px;font-weight:600;opacity:.85}
+.cs-count b{font:560 1.7rem var(--serif);font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .cs-slides{min-height:min(70vh,560px)}
+  .cs-facts{grid-template-columns:1fr}
+  .cs-list{top:auto;bottom:24px;left:20px;right:20px;transform:none;display:flex;justify-content:space-between;text-align:left;gap:4px}
+  .cs-list button{flex-direction:column;align-items:flex-start;gap:2px;font-size:.85rem}
+  .cs-list button.on{font-size:.95rem}
+  .cs-count{display:none}
+  .cs-in{align-content:start;padding-top:14vh}
+  .cs-name{font-size:clamp(3.2rem,16vw,5rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cs{height:auto}.cs-stick{position:relative;height:auto;padding:110px 0 70px}.cs-bg,.cs-list,.cs-count{display:none}
+  .cs-slide{position:relative;opacity:1;transform:none;filter:none;pointer-events:auto;margin-bottom:56px}.cs-slides{min-height:0}
+}
+html:not(.js) .cs{height:auto}html:not(.js) .cs-stick{position:relative;height:auto;padding:110px 0 70px}html:not(.js) .cs-bg,html:not(.js) .cs-list,html:not(.js) .cs-count{display:none}
+html:not(.js) .cs-slide{position:relative;opacity:1;transform:none;filter:none;margin-bottom:56px}html:not(.js) .cs-slides{min-height:0}
+
+/* Tourisme : lignes de services et parcours en trois temps */
+.rows{border-top:1px solid var(--line)}
+.row-i{position:relative;display:grid;grid-template-columns:clamp(46px,7vw,84px) 1fr 56px;gap:clamp(14px,3vw,34px);align-items:center;padding:clamp(24px,3.4vw,44px) 0;border-bottom:1px solid var(--line);transition:padding-left .6s var(--e)}
+.row-i::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(59,140,255,.12),transparent 70%);opacity:0;transition:opacity .5s;pointer-events:none}
+.row-i:hover{padding-left:clamp(10px,2vw,24px)}.row-i:hover::before{opacity:1}
+.row-i .rn{font:380 clamp(2rem,5vw,3.6rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1.2px rgba(18,96,245,.45);font-variant-numeric:tabular-nums}
+.row-i h3{font-size:clamp(1.5rem,3.6vw,2.7rem);font-weight:420;letter-spacing:-.03em}
+.row-i p{color:var(--muted);margin-top:8px;max-width:56ch;transition:color .4s}
+.row-i:hover p{color:var(--ink)}
+.row-i .ra{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--cobalt);transition:transform .5s var(--e),background .4s,color .4s,border-color .4s}
+.row-i:hover .ra{transform:rotate(-45deg);background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.how3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}
+.how3::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:linear-gradient(90deg,var(--azure),var(--cobalt));transform-origin:left;transform:scaleX(0);transition:transform 1.8s .4s var(--e);opacity:.5}
+.how3.in::before{transform:scaleX(1)}
+.hw{position:relative}
+.hn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:560 1.4rem var(--serif);color:#fff;background:linear-gradient(145deg,#3b8cff,#0a4fc4);box-shadow:0 12px 24px -8px rgba(18,96,245,.6);margin-bottom:22px;position:relative;z-index:1}
+.hw p{color:var(--muted);margin-top:10px;max-width:34ch}
+@media(max-width:800px){.how3{grid-template-columns:1fr}.how3::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;transform-origin:top;transform:scaleY(0)}.how3.in::before{transform:scaleY(1)}.hw{padding-left:80px}.hn{position:absolute;left:0;top:0}}
+@media(prefers-reduced-motion:reduce){.how3::before{transform:scaleX(1)}}
+@media(max-width:900px){.cs-list{right:84px}}
