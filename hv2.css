@@ -605,3 +605,89 @@ html:not(.js) .cs-slide{position:relative;opacity:1;transform:none;filter:none;m
 @media(max-width:800px){.how3{grid-template-columns:1fr}.how3::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;transform-origin:top;transform:scaleY(0)}.how3.in::before{transform:scaleY(1)}.hw{padding-left:80px}.hn{position:absolute;left:0;top:0}}
 @media(prefers-reduced-motion:reduce){.how3::before{transform:scaleX(1)}}
 @media(max-width:900px){.cs-list{right:84px}}
+
+/* ═══════════ v10 — fonds photo, performance, chiffres modernes ═══════════ */
+:root{--num:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif}
+
+/* Fonds photo : peu de calques, aucun flou animé (la scène vectorielle précédente saturait la mémoire des téléphones) */
+.cloud,.sk,.hills,.stars,.fog,.vlines,.scene-bg{display:none!important}
+.hbg{position:absolute;inset:0;background:#030b1f;overflow:hidden}
+.hl{position:absolute;inset:0;background:var(--g,linear-gradient(160deg,#17408a,#030b1f))}
+.stage .hl{opacity:0;visibility:hidden}.stage .hl.on,.phero .hl{opacity:1;visibility:visible}
+.hl img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;transform:translate3d(0,0,0) scale(1.06)}
+.tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,11,31,.82),rgba(6,26,61,.5) 55%,rgba(3,11,31,.55)),linear-gradient(180deg,rgba(3,11,31,.55),transparent 38%,rgba(3,11,31,.85))}
+.stage>.ring,.phero>.ring{z-index:2}
+.ring{transform:translate3d(0,0,0)}
+.ring i{filter:none;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.ring::before{display:none}
+.stage>.plane{z-index:3}
+.scrim{display:none}
+.phero .wrap,.stage>.wrap{z-index:5}
+
+/* Plus de flou de fond sur les éléments qui bougent : fonds plus opaques à la place */
+.pass,.chip,.pts li,.hmeta span,.cs-facts>div,.hs-card,.btn-g,.note,.dash,.ticket{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pass{background:linear-gradient(150deg,rgba(24,70,150,.92),rgba(8,36,84,.9))}
+.chip{background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.12))}
+.chip.blur{filter:none;opacity:.75}
+.pts li{background:rgba(6,26,61,.6)}
+.hmeta span{background:rgba(6,26,61,.55)}
+.cs-facts>div{background:rgba(6,26,61,.6)}
+.hs-card{background:linear-gradient(160deg,rgba(16,52,120,.8),rgba(6,26,61,.75))}
+.btn-g{background:rgba(6,26,61,.5)}
+.hd-in{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:900px){
+  .hd-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,26,61,.8)}
+  .hd.sc .hd-in{background:rgba(255,255,255,.95)}
+}
+.slide,.cs-slide{filter:none!important}
+.dark::before,.stats::before{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.morph{filter:none;border-radius:50%;animation:spin 80s linear infinite;background:radial-gradient(circle,rgba(59,140,255,.28),rgba(155,208,255,.12) 46%,transparent 68%)}
+.cs-blob{filter:none;border-radius:50%;animation:spin 90s linear infinite;background:radial-gradient(circle,var(--c,#3b8cff),transparent 66%);opacity:.38}
+.front,.fr{will-change:transform}
+
+/* Chiffres : police géométrique moderne, remplissage dégradé (fini les contours serif) */
+.num,.rn,.hs-card .num,.stat b,.pass-route b,.price b.amt,.hs-count b,.cs-count b,.pager b,.prin .n,.hn,.pnum,.dn,.cnt{font-family:var(--num)!important;font-feature-settings:"tnum" 1,"lnum" 1}
+.num{font-weight:300;letter-spacing:-.05em;background:linear-gradient(180deg,var(--cobalt) 15%,rgba(18,96,245,.12));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.dark .num,.hs-card .num{background:linear-gradient(180deg,#bfe0ff 10%,rgba(155,208,255,.08));-webkit-background-clip:text;background-clip:text}
+.hs-card .num{font-weight:300;font-size:clamp(5.2rem,15vw,9.5rem);line-height:.9}
+.row-i .rn{font-weight:300;letter-spacing:-.05em;background:linear-gradient(180deg,var(--cobalt),rgba(18,96,245,.15));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.stat b{font-weight:500;letter-spacing:-.045em}
+.price b.amt{font-weight:500;letter-spacing:-.04em}
+.pass-route b{font-weight:500;letter-spacing:.02em}
+.hs-count b,.cs-count b{font-weight:500;letter-spacing:-.02em}
+.prin .n{font-weight:500;font-size:1rem}
+.hn{font-weight:600}
+
+/* Bandeau des villes : texte plein, défilement continu (remplace le texte en contour) */
+.mq{overflow:hidden;padding:clamp(30px,5vw,60px) 0;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,80px)}
+.mq-t{display:flex;align-items:center;gap:clamp(22px,4vw,54px);width:max-content;font:600 clamp(3rem,9vw,7.4rem)/1 var(--num);letter-spacing:-.045em;color:#dce7f8;animation:mq 46s linear infinite;will-change:transform}
+.mq-t i{font-style:normal;font-size:.36em;color:var(--azure)}
+@keyframes mq{to{transform:translate3d(-25%,0,0)}}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none}}
+
+/* Pied de page : mot HEVAE plein, dégradé qui s'estompe */
+.ft .big{font:700 clamp(5.5rem,24vw,21rem)/.82 var(--num);letter-spacing:-.07em;text-align:center;margin-top:56px;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.02) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;user-select:none}
+
+/* Globe pointillé et liste des destinations */
+.globe{position:relative;width:min(100%,640px);margin-inline:auto;aspect-ratio:1}
+.globe-svg{width:100%;height:100%;overflow:visible}
+.land{fill:none;stroke:#a9d6ff;stroke-width:3.3;stroke-linecap:round;opacity:.72}
+.grat{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1}
+.globe .arc{fill:none;stroke:url(#ag);stroke-width:2;stroke-linecap:round;opacity:.45;transition:opacity .5s,stroke-width .5s,stroke-dashoffset 2.4s var(--e)}
+.globe .arc.on{opacity:1;stroke-width:3.4}
+.globe.in .arc{stroke-dashoffset:0!important}
+.globe .pin{fill:#fff}.globe .pin.b{fill:#3b8cff;stroke:#fff;stroke-width:2.5}
+.globe .pnum{font-size:10px;font-weight:700;fill:#061a3d;text-anchor:middle}
+.globe .halo{fill:rgba(155,208,255,.28);transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
+.globe .pin-g.on .pin{fill:#9bd0ff}
+.globe .pin-g:not(.bko):not(.on) .halo{animation:none;opacity:0}
+.globe .mlabel{fill:#fff;font:700 15px var(--sans)}
+.dl{display:grid;gap:10px;margin-top:30px}
+.dr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#fff;transition:background .4s,border-color .4s,transform .5s var(--e)}
+.dr .dn{font-size:.82rem;font-weight:600;color:var(--sky)}
+.dr b{font:500 1.15rem var(--serif);letter-spacing:-.01em}
+.dr em{font-style:normal;font-size:.86rem;opacity:.7;font-family:var(--num)}
+.dr.on{background:rgba(59,140,255,.2);border-color:rgba(155,208,255,.55);transform:translateX(8px)}
+.dr:focus-visible{outline:3px solid var(--azure)}
+.ring{position:absolute}
