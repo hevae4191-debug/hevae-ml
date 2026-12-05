@@ -1,5 +1,7 @@
+# Publication : on copie directement les fichiers du site dans « dist ».
+# Cette commande ne dépend d'aucune liste de fichiers : tout nouveau .html, .css ou .js à la racine est publié.
 [build]
-  command = "npm run build"
+  command = "rm -rf dist && mkdir dist && cp -r *.html *.css *.js *.json *.txt *.xml _headers Image dist/"
   publish = "dist"
 
 [build.environment]
