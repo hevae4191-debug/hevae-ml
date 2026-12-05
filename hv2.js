@@ -1,4 +1,4 @@
-/* HEVAE ML — hv2 : scène au scroll, parallax, révélations, menu, formulaire */
+/* HEVAE ML — hv2 v9.1 : défilement fluide, scène continue, chapitres horizontaux, parallax */
 (() => {
   const d = document, root = d.documentElement;
   const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
@@ -20,11 +20,11 @@
   d.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   /* ——— Images : secours si la source échoue ——— */
-  $$('img[data-fb]').forEach((img) => {
-    img.addEventListener('error', () => { if (img.dataset.fb && img.src !== img.dataset.fb) { img.src = img.dataset.fb; img.dataset.fb = ''; } }, { once: true });
-  });
+  $$('img[data-fb]').forEach((img) => img.addEventListener('error', () => {
+    if (img.dataset.fb && img.src !== img.dataset.fb) { img.src = img.dataset.fb; img.dataset.fb = ''; }
+  }, { once: true }));
 
-  /* ——— Découpage des titres mot par mot ——— */
+  /* ——— Titres découpés mot par mot ——— */
   const split = (el) => {
     el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
     let i = 0;
@@ -44,16 +44,18 @@
     walk(el);
   };
 
-  /* ——— Révélations ——— */
-  if (!reduce && 'IntersectionObserver' in window) {
+  /* ——— Révélations au scroll ——— */
+  const animated = !reduce && 'IntersectionObserver' in window;
+  if (animated) {
     $$('[data-rv=words]').forEach(split);
+    $$('[data-w]').forEach((h) => { split(h); h.dataset.rv = 'words'; });
     $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', Math.min(i, 8) * 90 + 'ms')));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; el.classList.add('in'); io.unobserve(el);
       if (el.dataset.rv === 'card') setTimeout(() => el.classList.add('done'), 1500);
     }), { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-    $$('[data-rv]').forEach((el) => io.observe(el));
+    $$('[data-rv]').filter((el) => !el.closest('.slide,.cs-slide')).forEach((el) => io.observe(el));
   }
 
   /* ——— Compteurs ——— */
@@ -70,18 +72,47 @@
     cnt.forEach((el) => { if (!reduce) el.textContent = '0'; cio.observe(el); });
   }
 
-  /* ——— Lueur qui suit le curseur sur les cartes ——— */
-  if (fine) $$('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
-    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-  }));
+  /* ——— Interactions au pointeur : lueur des cartes, boutons magnétiques ——— */
+  if (fine && !reduce) {
+    $$('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+    }));
+    $$('.btn-p,.btn-g').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + 'px'; });
+      b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
+    });
+  }
 
-  /* ——— Scènes, parallax et frise (une seule boucle, au scroll) ——— */
-  const scenes = $$('[data-scene]'), pars = $$('[data-par],[data-parx]'), tl = $('.tl'), map = $('.map');
-  const slides = $$('.slide'), pager = $$('.pager span');
+  /* ——— Défilement fluide à inertie (souris et pavé tactile) ——— */
+  if (fine && !reduce) {
+    root.classList.add('sm');
+    let target = scrollY, cur = scrollY, run = false;
+    const max = () => root.scrollHeight - innerHeight;
+    const loop = () => {
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.4) { cur = target; run = false; scrollTo(0, cur); return; }
+      scrollTo(0, cur); requestAnimationFrame(loop);
+    };
+    addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.target.closest('textarea,select,.menu') || (menu && menu.classList.contains('open'))) return;
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      target = clamp(target + dy, 0, max());
+      if (!run) { cur = scrollY; run = true; requestAnimationFrame(loop); }
+    }, { passive: false });
+    addEventListener('scroll', () => { if (!run) { target = scrollY; cur = scrollY; } }, { passive: true });
+  }
+
+  /* ——— Scènes, parallax, chapitres, frise : une seule boucle au scroll ——— */
+  const scenes = $$('[data-scene]'), pars = $$('[data-par],[data-parx]'), tl = $('.tl'), hs = $('[data-hs]');
+  const slides = $$('.slide'), pager = $$('.pager span'), N = slides.length;
+  const track = hs && $('.hs-track', hs), hcards = hs ? $$('.hs-card', hs) : [];
+  const cs = $('[data-cs]'), csL = cs ? $$('.cs-layer', cs) : [], csS = cs ? $$('.cs-slide', cs) : [], csI = cs ? $$('.cs-list button', cs) : [];
+  csI.forEach((b, k) => b.addEventListener('click', () => { const r = cs.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (cs.offsetHeight - innerHeight) * ((k + 0.5) / csL.length), behavior: 'smooth' }); }));
   let ticking = false;
   const planeAt = (p) => {
     const w = innerWidth, h = innerHeight;
-    const pos = (q) => [-140 + q * (w + 280), h * 0.64 - Math.sin(Math.PI * q) * h * 0.3 - q * h * 0.1];
+    const pos = (q) => [-140 + q * (w + 280), h * 0.62 - Math.sin(Math.PI * q) * h * 0.28 - q * h * 0.1];
     const [x, y] = pos(p), [x2, y2] = pos(Math.min(1, p + 0.012));
     return [x, y, Math.atan2(y2 - y, x2 - x) * 180 / Math.PI];
   };
@@ -95,34 +126,71 @@
       const p = hero ? clamp(-r.top / Math.max(1, r.height - vh), 0, 1) : clamp(-r.top / Math.max(1, r.height), 0, 1);
       s.style.setProperty('--p', p.toFixed(4));
       s.style.setProperty('--sy', String(Math.round(Math.max(0, -r.top))));
-      if (hero) {
-        const i = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
-        slides.forEach((el, k) => el.classList.toggle('on', k === i));
-        pager.forEach((el, k) => el.classList.toggle('on', k === i));
+      if (hero && N) {
+        let best = 0, bo = -1;
+        slides.forEach((el, i) => {
+          const t = (p - i / (N - 1)) * (N - 1), a = Math.abs(t);
+          const o = clamp(1 - (a - 0.22) * 3.6, 0, 1);
+          el.style.opacity = o.toFixed(3);
+          el.style.transform = `translate3d(0,${(-t * 80).toFixed(1)}px,0) scale(${(1 - Math.min(a, 1) * 0.05).toFixed(3)})`;
+          el.style.filter = a > 0.22 ? `blur(${((a - 0.22) * 9).toFixed(1)}px)` : 'none';
+          el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
+          const h1 = $('[data-w]', el); if (h1) h1.classList.toggle('in', o > 0.55);
+          if (o > bo) { bo = o; best = i; }
+        });
+        pager.forEach((el, k) => el.classList.toggle('on', k === best));
         const pl = $('.plane', s);
         if (pl) { const [x, y, a] = planeAt(p); pl.style.setProperty('--px', x.toFixed(1) + 'px'); pl.style.setProperty('--py', y.toFixed(1) + 'px'); pl.style.setProperty('--pr', a.toFixed(1) + 'deg'); }
       }
     });
     pars.forEach((el) => {
       const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
+      if (r.bottom < -240 || r.top > vh + 240) return;
       const c = r.top + r.height / 2 - vh / 2;
-      if (el.dataset.par) el.style.transform = `translate3d(0,${(-c * parseFloat(el.dataset.par)).toFixed(1)}px,0)`;
-      else el.style.transform = `translate3d(${(-c * parseFloat(el.dataset.parx)).toFixed(1)}px,0,0)`;
+      el.style.transform = el.dataset.par ? `translate3d(0,${(-c * parseFloat(el.dataset.par)).toFixed(1)}px,0)` : `translate3d(${(-c * parseFloat(el.dataset.parx)).toFixed(1)}px,0,0)`;
     });
+    if (hs && track) {
+      const r = hs.getBoundingClientRect();
+      if (r.bottom > -50 && r.top < vh + 50) {
+        const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        const total = Math.max(0, track.scrollWidth - innerWidth);
+        track.style.transform = `translate3d(${(-p * total).toFixed(1)}px,0,0)`;
+        hs.style.setProperty('--hp', p.toFixed(4));
+        const i = Math.round(p * (hcards.length - 1));
+        hcards.forEach((c, k) => c.classList.toggle('act', k === i));
+        const b = $('.hs-count b', hs); if (b) b.textContent = String(Math.min(i + 1, 9)).padStart(2, '0');
+      }
+    }
+    if (cs) {
+      const r = cs.getBoundingClientRect();
+      if (r.bottom > -50 && r.top < vh + 50) {
+        const n = csL.length, p = clamp(-r.top / Math.max(1, r.height - vh), 0, 0.9999), i = Math.floor(p * n);
+        csL.forEach((e, k) => e.classList.toggle('on', k === i));
+        csS.forEach((e, k) => { e.classList.toggle('on', k === i); const h = $('[data-w]', e); if (h) h.classList.toggle('in', k === i); });
+        csI.forEach((e, k) => e.classList.toggle('on', k === i));
+        cs.style.setProperty('--c', csL[i].dataset.c);
+        const b = $('.cs-count b', cs); if (b) b.textContent = String(i + 1).padStart(2, '0');
+      }
+    }
     if (tl) {
       const r = tl.getBoundingClientRect();
       tl.style.setProperty('--tp', clamp((vh * 0.62 - r.top) / r.height, 0, 1).toFixed(4));
       $$('.st', tl).forEach((st) => st.classList.toggle('on', st.getBoundingClientRect().top < vh * 0.64));
     }
+    root.style.setProperty('--hr', String(Math.round(clamp(scrollY / 40, 0, 90))));
     hd && hd.classList.toggle('sc', scrollY > 40);
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   if (!reduce) { addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); }
-  else scenes.forEach((s) => s.style.setProperty('--p', '.12'));
+  else {
+    scenes.forEach((s) => s.style.setProperty('--p', '.12'));
+    pars.forEach((el) => { el.style.transform = 'none'; });
+    $$('.tl').forEach((t) => t.style.setProperty('--tp', '1')); $$('.st').forEach((s) => s.classList.add('on'));
+    hcards.forEach((c) => c.classList.add('act'));
+    hd && addEventListener('scroll', () => hd.classList.toggle('sc', scrollY > 40), { passive: true });
+  }
   update();
-  if (reduce && hd) addEventListener('scroll', () => hd.classList.toggle('sc', scrollY > 40), { passive: true });
-  if (reduce) { pars.forEach((el) => { el.style.transform = 'none'; }); $$('.tl').forEach((t) => t.style.setProperty('--tp', '1')); $$('.st').forEach((s) => s.classList.add('on')); }
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(update);
 
   /* ——— Parallax au pointeur sur les objets flottants ——— */
   const fl = $$('.fl[data-d]');
@@ -132,7 +200,10 @@
   }, { passive: true });
 
   /* ——— Carte du trajet ——— */
+  const map = $('.map');
   if (map) {
+    const svg = $('svg', map);
+    if (innerWidth < 700) svg.setAttribute('viewBox', '110 40 820 440');
     const arcs = $$('.arc', map);
     arcs.forEach((a) => { const l = a.getTotalLength(); a.style.strokeDasharray = l; a.style.strokeDashoffset = l; });
     const main = $('#route'), dot = $('#dot');
@@ -155,10 +226,7 @@
   const form = $('#leadForm');
   if (form) {
     const type = form.elements.requestType, study = $$('[data-for=study]', form), tour = $$('[data-for=tourism]', form);
-    const sync = () => {
-      const t = type.value === 'tourisme';
-      study.forEach((e) => { e.hidden = t; }); tour.forEach((e) => { e.hidden = !t; });
-    };
+    const sync = () => { const t = type.value === 'tourisme'; study.forEach((e) => { e.hidden = t; }); tour.forEach((e) => { e.hidden = !t; }); };
     if (/type=tourisme/.test(location.search)) type.value = 'tourisme';
     type.addEventListener('change', sync); sync();
     form.addEventListener('submit', (e) => {
