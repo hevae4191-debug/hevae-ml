@@ -2,12 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root = process.cwd();
-const htmlFiles = ['index.html', 'a-propos.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html', 'mentions-legales.html'];
-const jsFiles = ['heva-extras.js', 'public-v71.js', 'public-v72.js', 'public-v74.js', 'public-v741.js', 'public-v744.js', 'hevae-motion.js', 'app.js', 'admin.js'];
+const htmlFiles = ['index.html', 'etudes.html', 'destinations.html', 'tourisme.html', 'espace-etudiant.html', 'contact.html', 'a-propos.html', 'app.html', 'admin.html', 'cgu.html', 'confidentialite.html', 'mentions-legales.html'];
+const jsFiles = ['heva-extras.js', 'public-v71.js', 'public-v72.js', 'public-v74.js', 'public-v741.js', 'public-v744.js', 'hevae-motion.js', 'hv2.js', 'app.js', 'admin.js'];
 
 const required = [
   'index.html', 'a-propos.html', 'app.html', 'admin.html',
-  'styles.css', 'public-v72.css', 'public-v74.css', 'public-v741.css', 'public-v743.css', 'public-v744.css', 'hevae-design.css', 'app.css', 'app-theme.css', 'admin.css',
+  'styles.css', 'public-v72.css', 'public-v74.css', 'public-v741.css', 'public-v743.css', 'public-v744.css', 'hevae-design.css', 'hv2.css', 'app.css', 'app-theme.css', 'admin.css',
   'heva-extras.js', 'public-v71.js', 'public-v72.js', 'app.js', 'admin.js', 'supabase-config.js',
   'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'Image/logo.JPG', 'Image/logo-hd.webp', 'Image/MMD.png', 'Image/heva-billets-mark.JPG'
 ];
