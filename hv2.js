@@ -75,11 +75,18 @@
   if (fine && !reduce) {
     $$('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
       const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+      c.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg'); c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + 'deg');
     }));
     $$('.btn-p,.btn-g').forEach((b) => {
       b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.32).toFixed(1) + 'px'; });
       b.addEventListener('pointerleave', () => { b.style.translate = '0 0'; });
     });
+    $$('.card').forEach((c) => c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }));
+    const cg = d.createElement('div'); cg.className = 'cg'; d.body.appendChild(cg);
+    let gx = -999, gy = -999, tx = -999, ty = -999;
+    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    const glow = () => { gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12; cg.style.transform = `translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`; requestAnimationFrame(glow); };
+    requestAnimationFrame(glow);
     /* défilement fluide à inertie */
     root.classList.add('sm');
     let target = scrollY, cur = scrollY, run = false;
@@ -116,7 +123,7 @@
       const nx = s.cards[i + 1].getBoundingClientRect(), r0 = c.getBoundingClientRect();
       if (r0.bottom < -50 || r0.top > innerHeight + 200) return;
       const t = clamp(1 - (nx.top - s.tops[i + 1]) / Math.max(1, nx.height), 0, 1);
-      c.style.transform = `translate3d(0,${(-t * 8).toFixed(1)}px,0) scale(${(1 - t * 0.055).toFixed(4)})`;
+      c.style.transform = `translate3d(0,${(-t * 8).toFixed(1)}px,0) rotateX(${(t * 3).toFixed(2)}deg) scale(${(1 - t * 0.055).toFixed(4)})`;
       c.style.setProperty('--sh', t.toFixed(3));
     });
   });
@@ -165,6 +172,11 @@
   addEventListener('load', () => { buildJr(); initStacks(); req(); });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { buildJr(); initStacks(); req(); });
   if (jr && 'ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { buildJr(); req(); }, 120); }).observe($('.jr-box', jr));
+  /* barre de lecture et bandeau des villes qui accélère avec le défilement */
+  const sp = d.createElement('div'); sp.className = 'sp'; d.body.appendChild(sp);
+  let lastY = scrollY, vel = 0;
+  const mqEl = $('.mq-t'), mqA = mqEl && mqEl.getAnimations ? mqEl.getAnimations()[0] : null;
+  if (mqA && !reduce) { const mqLoop = () => { mqA.playbackRate += (1 + Math.min(vel / 5, 9) - mqA.playbackRate) * 0.12; vel *= 0.9; requestAnimationFrame(mqLoop); }; requestAnimationFrame(mqLoop); }
   let ticking = false;
   const planeAt = (p) => {
     const w = innerWidth, h = innerHeight;
@@ -195,6 +207,7 @@
         if (o > 0.01) el.firstElementChild.style.transform = `translate3d(0,${(-lp * 36).toFixed(1)}px,0) scale(${(1.1 - Math.abs(lp) * 0.05).toFixed(3)})`;
       });
       $$('.fr', s).forEach((el, i) => { const f = FR[i % 3]; el.style.transform = `translate3d(${(p * f[0]).toFixed(1)}vw,${(p * f[1]).toFixed(1)}vh,0) rotate(${(p * f[2]).toFixed(1)}deg)`; });
+      $$('.bo', s).forEach((el, i) => { const f = [[-5, -36], [7, -58]][i % 2]; el.style.transform = `translate3d(${(p * f[0]).toFixed(1)}vw,${(p * f[1]).toFixed(1)}vh,0)`; });
       const fl = $('.floats', s); if (fl) fl.style.transform = `translate3d(0,${(-p * 60).toFixed(1)}px,0)`;
       if (N) {
         let best = 0, bo = -1;
@@ -245,6 +258,8 @@
       $$('.st', tl).forEach((st) => st.classList.toggle('on', st.getBoundingClientRect().top < vh * 0.64));
     }
     updateStacks(); updateJr(vh);
+    if (sp) sp.style.transform = `scaleX(${clamp(scrollY / Math.max(1, root.scrollHeight - vh), 0, 1).toFixed(4)})`;
+    vel = Math.max(vel, Math.abs(scrollY - lastY)); lastY = scrollY;
     hd && hd.classList.toggle('sc', scrollY > 40);
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
