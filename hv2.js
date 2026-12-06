@@ -105,6 +105,66 @@
   const cs = $('[data-cs]'), csL = cs ? $$('.cs-layer', cs) : [], csS = cs ? $$('.cs-slide', cs) : [], csI = cs ? $$('.cs-list button', cs) : [];
   csI.forEach((b, k) => b.addEventListener('click', () => { const r = cs.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (cs.offsetHeight - innerHeight) * ((k + 0.5) / csL.length), behavior: 'smooth' }); }));
   const FR = [[0, -55, 40], [6, -70, 0], [10, -90, -30]];
+
+  /* ——— Panneaux empilés : le précédent se tasse quand le suivant arrive ——— */
+  const stacks = $$('[data-stack]').map((st) => ({ cards: [...st.children], tops: [] }));
+  const initStacks = () => stacks.forEach((s) => { s.tops = s.cards.map((c) => parseFloat(getComputedStyle(c).top) || 0); });
+  const updateStacks = () => stacks.forEach((s) => {
+    const n = s.cards.length;
+    s.cards.forEach((c, i) => {
+      if (i === n - 1) return;
+      const nx = s.cards[i + 1].getBoundingClientRect(), r0 = c.getBoundingClientRect();
+      if (r0.bottom < -50 || r0.top > innerHeight + 200) return;
+      const t = clamp(1 - (nx.top - s.tops[i + 1]) / Math.max(1, nx.height), 0, 1);
+      c.style.transform = `translate3d(0,${(-t * 8).toFixed(1)}px,0) scale(${(1 - t * 0.055).toFixed(4)})`;
+      c.style.setProperty('--sh', t.toFixed(3));
+    });
+  });
+  initStacks();
+
+  /* ——— Parcours : la ligne se dessine d'une étape à la suivante ——— */
+  const jr = $('[data-jr]'); let J = null;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, cls, parent) => { const e = d.createElementNS(NS, tag); e.setAttribute('class', cls); parent.appendChild(e); return e; };
+  const buildJr = () => {
+    if (!jr) return;
+    const box = $('.jr-box', jr), svg = $('.jr-svg', jr), nodes = $$('.jr-n', jr), br = box.getBoundingClientRect();
+    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+    const pts = nodes.map((n) => { const r = $('.jr-dot', n).getBoundingClientRect(); return [r.left - br.left + r.width / 2, r.top - br.top + r.height / 2]; });
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], k = (y2 - y1) * 0.55;
+      const dd = `M${x1.toFixed(1)} ${y1.toFixed(1)}C${x1.toFixed(1)} ${(y1 + k).toFixed(1)} ${x2.toFixed(1)} ${(y2 - k).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      mk('path', 'jr-track', svg).setAttribute('d', dd);
+      const pg = mk('path', 'jr-prog', svg); pg.setAttribute('d', dd);
+      const len = pg.getTotalLength(); pg.style.strokeDasharray = len; pg.style.strokeDashoffset = reduce ? 0 : len;
+      segs.push({ el: pg, len, y1, y2, f: reduce ? 1 : 0 });
+    }
+    const halo = mk('circle', 'jr-halo', svg), head = mk('circle', 'jr-head', svg);
+    halo.setAttribute('r', 15); head.setAttribute('r', 7); halo.style.opacity = head.style.opacity = 0;
+    J = { box, nodes, pts, segs, head, halo };
+    if (reduce) nodes.forEach((n) => n.classList.add('on'));
+  };
+  const updateJr = (vh) => {
+    if (!J || reduce) return;
+    const r = J.box.getBoundingClientRect();
+    if (r.bottom < -120 || r.top > vh + 120) return;
+    const Y = vh * 0.66 - r.top;
+    let last = -1;
+    J.segs.forEach((s, i) => { const f = clamp((Y - s.y1) / Math.max(1, s.y2 - s.y1), 0, 1); s.f = f; s.el.style.strokeDashoffset = (s.len * (1 - f)).toFixed(1); if (f > 0) last = i; });
+    J.nodes.forEach((n, i) => n.classList.toggle('on', Y >= J.pts[i][1] - 24));
+    if (last >= 0) {
+      const s = J.segs[last], pt = s.el.getPointAtLength(s.f * s.len), vis = s.f < 1 || last < J.segs.length - 1 ? 1 : 0;
+      J.head.setAttribute('cx', pt.x); J.head.setAttribute('cy', pt.y); J.halo.setAttribute('cx', pt.x); J.halo.setAttribute('cy', pt.y);
+      J.head.style.opacity = J.halo.style.opacity = s.f >= 1 && last === J.segs.length - 1 ? 0 : 1;
+    } else { J.head.style.opacity = J.halo.style.opacity = 0; }
+  };
+  buildJr();
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildJr(); initStacks(); req(); }, 150); });
+  addEventListener('load', () => { buildJr(); initStacks(); req(); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { buildJr(); initStacks(); req(); });
+  if (jr && 'ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { buildJr(); req(); }, 120); }).observe($('.jr-box', jr));
   let ticking = false;
   const planeAt = (p) => {
     const w = innerWidth, h = innerHeight;
@@ -184,6 +244,7 @@
       tl.style.setProperty('--tp', clamp((vh * 0.62 - r.top) / r.height, 0, 1).toFixed(4));
       $$('.st', tl).forEach((st) => st.classList.toggle('on', st.getBoundingClientRect().top < vh * 0.64));
     }
+    updateStacks(); updateJr(vh);
     hd && hd.classList.toggle('sc', scrollY > 40);
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };

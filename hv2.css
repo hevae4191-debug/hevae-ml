@@ -691,3 +691,79 @@ html:not(.js) .cs-slide{position:relative;opacity:1;transform:none;filter:none;m
 .dr.on{background:rgba(59,140,255,.2);border-color:rgba(155,208,255,.55);transform:translateX(8px)}
 .dr:focus-visible{outline:3px solid var(--azure)}
 .ring{position:absolute}
+
+/* ═══════════ v10.1 — sans tirets décoratifs, cadres empilés, parcours qui se dessine ═══════════ */
+.eyebrow::before{display:none}
+.pager span::after,.pager span.on b::after{display:none!important}
+.dark{overflow:clip}
+
+/* Panneaux qui s'empilent au scroll (mobile et ordinateur) */
+.stack{position:relative;margin-top:clamp(10px,2vw,24px)}
+.pn{position:sticky;top:calc(88px + var(--i,0)*16px);margin-bottom:clamp(16px,3vh,30px);min-height:clamp(230px,36vh,340px);padding:clamp(24px,4vw,52px);border-radius:var(--r3);overflow:hidden;display:grid;grid-template-columns:minmax(110px,.32fr) 1fr;gap:clamp(18px,4vw,60px);align-items:center;transform-origin:50% 0;will-change:transform;box-shadow:0 30px 60px -30px rgba(3,11,31,.55)}
+.pn::after{content:"";position:absolute;inset:0;pointer-events:none;background:#030b1f;opacity:calc(var(--sh,0)*.4)}
+.pn.a{color:#fff;background:linear-gradient(150deg,#0e3a86,#061a3d)}
+.pn.b{color:#fff;background:linear-gradient(150deg,#1b6bff,#0a3fb5)}
+.pn.c{color:var(--ink);background:linear-gradient(150deg,#ffffff,#e4eefc);border:1px solid var(--line)}
+.pn-num{font:300 clamp(4.4rem,11vw,8.4rem)/.9 var(--num);letter-spacing:-.06em;background:linear-gradient(180deg,rgba(255,255,255,.95) 10%,rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pn.c .pn-num{background:linear-gradient(180deg,var(--cobalt) 10%,rgba(18,96,245,.08));-webkit-background-clip:text;background-clip:text}
+.pn-body .ic{margin-bottom:16px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.pn.c .pn-body .ic{background:linear-gradient(145deg,#3b8cff,#0a4fc4)}
+.pn h3{font:420 clamp(1.7rem,3.4vw,2.6rem)/1.08 var(--serif);letter-spacing:-.025em}
+.pn p{margin-top:12px;max-width:50ch;opacity:.86;line-height:1.65}
+.pn .more{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-weight:700;color:inherit;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media(max-width:700px){.pn{grid-template-columns:1fr;gap:8px;min-height:0;top:calc(80px + var(--i,0)*12px)}.pn-num{font-size:3.4rem}}
+@media(prefers-reduced-motion:reduce){.pn{position:relative;top:auto}}
+
+/* Balayage : autre révélation pour les listes de pièces */
+@media(prefers-reduced-motion:no-preference){
+  .js [data-rv=wipe]:not(.in){clip-path:inset(0 0 100% 0 round 22px);transform:translateY(26px) rotate(1.4deg)}
+  .js [data-rv=wipe]{transition:clip-path 1s var(--e),transform 1.1s var(--e);transition-delay:var(--d,0ms)}
+}
+
+/* Parcours : une ligne se dessine d'une étape à la suivante, de part et d'autre de l'écran */
+.jr{position:relative;padding:clamp(76px,10vw,140px) 0;--jt:rgba(155,208,255,.16);--jp:#8fc9ff;--jc:#0e3a86}
+.jr.dark{color:#e9f1fd;background:radial-gradient(1000px 520px at 88% -10%,rgba(59,140,255,.34),transparent 60%),linear-gradient(170deg,#0a2a5e,#061a3d 55%,#030b1f)}
+.jr.light{background:linear-gradient(180deg,var(--paper),var(--mist));--jt:rgba(18,96,245,.14);--jp:#1260f5}
+.jr-box{position:relative}
+.jr-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.jr-track,.jr-prog{fill:none;stroke-linecap:round}
+.jr-track{stroke:var(--jt);stroke-width:2;stroke-dasharray:3 9}
+.jr-prog{stroke:var(--jp);stroke-width:3}
+.jr-head{fill:#fff;stroke:var(--jp);stroke-width:3}
+.jr-halo{fill:var(--jp);opacity:.28}
+.jr-list{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:clamp(36px,8vh,84px)}
+.jr-n{position:relative;display:flex}
+.jr-n:nth-child(even){justify-content:flex-end}
+.jr-card{position:relative;width:min(560px,58%);padding:clamp(22px,2.6vw,32px);border-radius:var(--r2);margin-left:max(64px,8%)}
+.jr-n:nth-child(even) .jr-card{margin-left:0;margin-right:max(64px,8%)}
+.jr.dark .jr-card{background:linear-gradient(160deg,rgba(18,58,130,.92),rgba(6,26,61,.94));border:1px solid rgba(155,208,255,.22);color:#fff}
+.jr.light .jr-card{background:#fff;border:1px solid var(--line);box-shadow:var(--sh2)}
+.jr-card .num{font-size:clamp(3.4rem,6vw,5rem);margin-bottom:6px}
+.jr-card .tag{display:block;font-size:.78rem;font-weight:700;color:var(--cobalt)}
+.jr.dark .jr-card .tag{color:var(--sky)}
+.jr-card .h3{margin-top:4px}
+.jr-card p{margin-top:8px;color:var(--muted)}
+.jr.dark .jr-card p{color:rgba(233,241,253,.8)}
+.jr-card .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.jr-card .cols>div{padding:12px 14px;border-radius:14px;font-size:.88rem;line-height:1.55;color:var(--muted);background:var(--mist);border:1px solid var(--line)}
+.jr-card .cols small{display:block;font-weight:700;color:var(--cobalt);margin-bottom:4px;font-size:.76rem}
+.jr-card .btn{margin-top:18px}
+.jr-dot{position:absolute;top:50%;left:6px;width:20px;height:20px;margin-top:-10px;border-radius:50%;z-index:3;background:var(--paper);border:3px solid var(--jt);transition:background .5s,border-color .5s,box-shadow .6s var(--e),transform .6s var(--e)}
+.jr.dark .jr-dot{background:#0a2a5e}
+.jr-n:nth-child(even) .jr-dot{left:auto;right:6px}
+.jr-n.on .jr-dot{background:var(--jp);border-color:#fff;transform:scale(1.2);box-shadow:0 0 0 8px rgba(143,201,255,.22)}
+.jr.light .jr-n.on .jr-dot{border-color:#fff;box-shadow:0 0 0 8px rgba(18,96,245,.16)}
+@media(prefers-reduced-motion:no-preference){
+  .js .jr-card{opacity:0;transform:translate3d(-34px,26px,0) scale(.96);transition:opacity .8s var(--e),transform .95s var(--e)}
+  .js .jr-n:nth-child(even) .jr-card{transform:translate3d(34px,26px,0) scale(.96)}
+  .js .jr-n.on .jr-card{opacity:1;transform:none}
+}
+html:not(.js) .jr-svg{display:none}
+@media(max-width:900px){
+  .jr-card{width:calc(100% - 46px);margin-left:46px}
+  .jr-n:nth-child(even) .jr-card{margin-right:46px}
+  .jr-dot{left:4px}.jr-n:nth-child(even) .jr-dot{right:4px}
+  .jr-card .cols{grid-template-columns:1fr}
+}
+.grid2 .pn{grid-template-columns:1fr;gap:10px;min-height:0}
+.grid2 .pn-num{font-size:clamp(3.2rem,6vw,4.6rem)}
