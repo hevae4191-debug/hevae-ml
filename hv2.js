@@ -128,6 +128,7 @@
     });
   });
   initStacks();
+  const fol = $('[data-follow]'), fst = fol ? stacks.find((x) => x.cards[0] && fol.closest('.grid2') && fol.closest('.grid2').contains(x.cards[0])) : null;
 
   /* ——— Parcours : la ligne se dessine d'une étape à la suivante ——— */
   const jr = $('[data-jr]'); let J = null;
@@ -258,6 +259,11 @@
       $$('.st', tl).forEach((st) => st.classList.toggle('on', st.getBoundingClientRect().top < vh * 0.64));
     }
     updateStacks(); updateJr(vh);
+    if (fol && fst) {
+      let a = 0; fst.cards.forEach((c, i) => { if (c.getBoundingClientRect().top <= fst.tops[i] + 40) a = i; });
+      $$('.scr', fol).forEach((e, k) => e.classList.toggle('on', k === a));
+      $$('.tabs span', fol).forEach((e, k) => e.classList.toggle('on', k === Math.min(a, 2)));
+    }
     if (sp) sp.style.transform = `scaleX(${clamp(scrollY / Math.max(1, root.scrollHeight - vh), 0, 1).toFixed(4)})`;
     vel = Math.max(vel, Math.abs(scrollY - lastY)); lastY = scrollY;
     hd && hd.classList.toggle('sc', scrollY > 40);
@@ -319,15 +325,15 @@
   /* ——— Formulaire de pré-orientation → WhatsApp ——— */
   const form = $('#leadForm');
   if (form) {
-    const type = form.elements.requestType, study = $$('[data-for=study]', form), tour = $$('[data-for=tourism]', form);
-    const sync = () => { const t = type.value === 'tourisme'; study.forEach((e) => { e.hidden = t; }); tour.forEach((e) => { e.hidden = !t; }); };
-    if (/type=tourisme/.test(location.search)) type.value = 'tourisme';
-    type.addEventListener('change', sync); sync();
+    const typeVal = () => (form.querySelector('[name=requestType]:checked') || {}).value, study = $$('[data-for=study]', form), tour = $$('[data-for=tourism]', form);
+    const sync = () => { const t = typeVal() === 'tourisme'; study.forEach((e) => { e.hidden = t; }); tour.forEach((e) => { e.hidden = !t; }); };
+    if (/type=tourisme/.test(location.search)) { const r = form.querySelector('[name=requestType][value=tourisme]'); if (r) r.checked = true; }
+    form.addEventListener('change', (e) => { if (e.target.name === 'requestType') sync(); }); sync();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const f = form.elements, v = (n) => (f[n] && f[n].value || '').trim();
-      const tourism = type.value === 'tourisme';
+      const tourism = typeVal() === 'tourisme';
       const L = ['Bonjour HEVAE, je m’appelle ' + v('firstName') + ' ' + v('lastName') + '.', tourism ? 'Projet : tourisme / voyage.' : 'Projet : études en Russie.'];
       if (tourism) { v('tourismDestination') && L.push('Destination souhaitée : ' + v('tourismDestination')); v('tourismService') && L.push('Type de projet : ' + v('tourismService')); }
       else { v('level') && L.push('Niveau : ' + v('level')); v('field') && L.push('Filière : ' + v('field')); v('city') && L.push('Destination envisagée : ' + v('city')); }
