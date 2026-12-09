@@ -35,7 +35,7 @@
           if (!t) return;
           if (/^\s+$/.test(t)) { f.appendChild(d.createTextNode(' ')); return; }
           const w = d.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-          const s = d.createElement('span'); s.textContent = t; s.style.transitionDelay = Math.min(i++, 16) * 55 + 'ms';
+          const s = d.createElement('span'); s.textContent = t; s.style.transitionDelay = (80 + Math.min(i++, 14) * 85) + 'ms';
           w.appendChild(s); f.appendChild(w);
         });
         c.replaceWith(f);
@@ -48,7 +48,9 @@
   if (!reduce && 'IntersectionObserver' in window) {
     $$('[data-rv=words]').forEach(split);
     $$('[data-w]').forEach((h) => { split(h); h.dataset.rv = 'words'; });
-    $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', Math.min(i, 8) * 90 + 'ms')));
+    $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', Math.min(i, 8) * 130 + 'ms')));
+    $$('.head').forEach((hd2) => { let k = 0; [...hd2.children].forEach((c) => { if (c.dataset && c.dataset.rv === 'up') c.style.setProperty('--d', (420 + (k++) * 160) + 'ms'); }); });
+    $$('.row[data-rv=up],.phero .lead[data-rv=up]').forEach((e) => e.style.setProperty('--d', '620ms'));
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target; el.classList.add('in'); io.unobserve(el);

@@ -869,3 +869,23 @@ html:not(.js) .jr-svg{display:none}
 .cdark>a,.cdark>div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:none;color:#fff}
 .cdark small{color:rgba(233,241,253,.7)}
 .form{box-shadow:inset 0 1px 0 #fff,0 40px 70px -34px rgba(6,26,61,.35)}
+
+/* ═══════════ v11 — fonds animés (WebGL, TypeScript), rythme des animations ═══════════ */
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fx-toggle{position:fixed;left:16px;bottom:16px;z-index:45;padding:9px 15px;border-radius:99px;font:600 .78rem var(--sans);color:#fff;background:rgba(6,26,61,.74);border:1px solid rgba(255,255,255,.22);cursor:pointer;transition:background .3s,transform .3s var(--e)}
+.fx-toggle:hover{background:rgba(18,96,245,.85);transform:translateY(-2px)}
+.fx-toggle[aria-pressed=true]{background:rgba(255,255,255,.92);color:var(--ink)}
+@media(max-width:900px){.fx-toggle{padding:8px 12px;font-size:.72rem}}
+
+/* Rythme : un seul réglage (--tempo) pilote la durée de toutes les apparitions.
+   1 = normal, 1.3 = plus posé, 0.8 = plus vif. Courbe plus douce (décélération longue). */
+:root{--tempo:1.15;--e:cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:no-preference){
+  .js [data-rv=up]{transition-duration:calc(1.2s*var(--tempo)),calc(1.2s*var(--tempo))}
+  .js [data-rv=card]:not(.done){transition-duration:calc(1s*var(--tempo)),calc(1.2s*var(--tempo))}
+  .js [data-rv=wipe]{transition-duration:calc(1.2s*var(--tempo)),calc(1.3s*var(--tempo))}
+  .js .w>span{transition-duration:calc(1.25s*var(--tempo)),calc(.9s*var(--tempo))}
+  .js [data-rv=clip]{transition-duration:calc(1.4s*var(--tempo)),calc(.9s*var(--tempo))}
+  .js .jr-card{transition-duration:calc(.9s*var(--tempo)),calc(1.1s*var(--tempo))}
+  .pn,.card{transition-timing-function:var(--e)}
+}
